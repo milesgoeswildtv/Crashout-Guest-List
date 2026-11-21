@@ -70,7 +70,7 @@ npm install
 npx wrangler deploy
 ```
 
-Set the Discord application's **Interactions Endpoint URL** to the deployed Worker URL.
+Set the Discord application's **Interactions Endpoint URL** to the deployed Worker URL. Keep the Application ID and bot token available locally for the command-registration step.
 
 ### 3. Register slash commands
 
