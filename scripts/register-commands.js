@@ -21,7 +21,6 @@ const commands = [
     .addSubcommand(s => s.setName("view").setDescription("Show the active theme"))
     .addSubcommand(s => s.setName("set").setDescription("Set the active server theme")
       .addStringOption(o => o.setName("theme").setDescription("Choose a theme").setRequired(true).addChoices(...themeChoices))
-)
 ].map(c => c.toJSON());
 
 const rest = new REST({ version: "10" }).setToken(token);
