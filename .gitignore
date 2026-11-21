@@ -1,1 +1,7 @@
-node_modules/\n.wrangler/\n.dev.vars\n.env\n.env.*\n!.env.example\n
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example

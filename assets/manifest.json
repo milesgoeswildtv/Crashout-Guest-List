@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "baseUrl": null,
+  "placeholder": { "label": "Temporary fighter slot · artwork pending", "portrait": null, "fullBody": null },
+  "characters": {},
+  "requiredCharacterAssets": [
+    "master", "portrait", "fullBody", "idle", "high", "mid", "low",
+    "block", "hit", "victory", "defeat"
+  ]
+}
