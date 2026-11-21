@@ -16,3 +16,14 @@ enabled = true
 [observability.traces]
 enabled = true
 head_sampling_rate = 0.1
+
+[[previews.d1_databases]]
+binding = "DB"
+database_name = "crashout-guest-list-preview"
+database_id = "492109bb-5a15-4e07-bc55-1f2bfd2b460d"
+
+# Override the existing Cloudflare Preview base alias as well.
+[[previews.d1_databases]]
+binding = "crashout-guest-list"
+database_name = "crashout-guest-list-preview"
+database_id = "492109bb-5a15-4e07-bc55-1f2bfd2b460d"

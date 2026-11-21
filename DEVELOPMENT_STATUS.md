@@ -22,7 +22,7 @@
 ## Verification evidence
 
 - The 12-test regression suite and syntax checks passed. Wrangler built the Worker and applied all seven migrations locally.
-- [Isolated Cloudflare Preview](https://codex-guest-list-playable-crashout-guest-list.afterdarklabs.workers.dev) deployment `579f0bc9-cb0d-4db2-9190-45ba86758f17` uses `crashout-guest-list-preview`. The Cloudflare API confirmed all seven migrations on that binding.
+- [Isolated Cloudflare Preview](https://codex-guest-list-playable-crashout-guest-list.afterdarklabs.workers.dev) deployment `3dfaa103-1671-4bba-a960-310e38de8795` uses `crashout-guest-list-preview`. The Cloudflare API confirmed all seven migrations on that binding.
 - Signed preview smoke passed for registration, roster persistence, shop and equip, manual move privacy, public fight message anchoring, wager settlement, automated commit/reveal, spectator reads, and giveaway completion and payout. The slowest response in that run was 713 ms from the managed development workspace. These requests exercised Discord interaction payloads with synthetic accounts and checked component limits.
 
 ## Known defects and verification gaps
