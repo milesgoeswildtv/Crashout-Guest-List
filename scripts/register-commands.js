@@ -1,4 +1,4 @@
-import { REST, Routes, SlashCommandBuilder, PermissionFlagsBits } from "discord.js";
+import { REST, Routes, SlashCommandBuilder } from "discord.js";
 
 const token = process.env.DISCORD_BOT_TOKEN;
 const appId = process.env.DISCORD_APPLICATION_ID;
