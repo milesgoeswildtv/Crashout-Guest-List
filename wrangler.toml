@@ -5,4 +5,4 @@ compatibility_date = "2026-11-20"
 [[d1_databases]]
 binding = "DB"
 database_name = "crashout-guest-list"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "aad76514-2a08-4d09-9d66-5e74bb4c94d8"
