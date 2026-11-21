@@ -24,5 +24,10 @@ const commands = [
 ].map(c => c.toJSON());
 
 const rest = new REST({ version: "10" }).setToken(token);
-await rest.put(Routes.applicationCommands(appId), { body: commands });
+const route = Routes.applicationCommands(appId);
+// Discord rejects bulk command updates that omit an existing Entry Point command.
+// Preserve that app-owned command while replacing this bot's slash-command set.
+const existingCommands = await rest.get(route);
+const entryPointCommands = existingCommands.filter(command => command.type === 4);
+await rest.put(route, { body: [...entryPointCommands, ...commands] });
 console.log("Registered CRASHOUT GUEST LIST commands.");
