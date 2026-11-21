@@ -10,7 +10,9 @@ const reply = (content, ephemeral = true, extra = {}) => ({
   data: { content, ...(ephemeral ? { flags: 64 } : {}), ...extra }
 });
 const option = (interaction, name) => {
-  const options = interaction.data?.options ?? [];\n  return options.find(x => x.name === name)?.value ?? options.flatMap(x => x.options ?? []).find(x => x.name === name)?.value;\n};
+  const options = interaction.data?.options ?? [];
+  return options.find(x => x.name === name)?.value ?? options.flatMap(x => x.options ?? []).find(x => x.name === name)?.value;
+};
 const button = (label, customId, style) => ({ type: 2, style, label, custom_id: customId });
 const actionRow = (...components) => ({ type: 1, components });
 const safe = value => String(value ?? "").replace(/[@`*_~|>]/g, "").slice(0, 80);
