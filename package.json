@@ -7,7 +7,8 @@
     "test": "node --test",
     "register-commands": "node scripts/register-commands.js",
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "check": "node --check src/worker.js && node --check src/engine/combat.js && node --check src/themes/index.js && node --check scripts/register-commands.js"
   },
   "dependencies": {
     "discord.js": "^14.22.1",
