@@ -13,6 +13,24 @@ CREATE TABLE IF NOT EXISTS fighters (
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS guild_settings (
+  guild_id TEXT PRIMARY KEY,
+  theme TEXT NOT NULL DEFAULT 'underground',
+  updated_by TEXT,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS challenges (
+  id TEXT PRIMARY KEY,
+  guild_id TEXT NOT NULL,
+  challenger_id TEXT NOT NULL,
+  opponent_id TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','accepted','declined','completed')),
+  theme TEXT NOT NULL DEFAULT 'underground',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  completed_at TEXT
+);
+
 CREATE TABLE IF NOT EXISTS matches (
   id TEXT PRIMARY KEY,
   guild_id TEXT NOT NULL,
@@ -25,14 +43,6 @@ CREATE TABLE IF NOT EXISTS matches (
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE IF NOT EXISTS challenges (
-  id TEXT PRIMARY KEY,
-  guild_id TEXT NOT NULL,
-  challenger_id TEXT NOT NULL,
-  opponent_id TEXT NOT NULL,
-  status TEXT NOT NULL DEFAULT 'pending',
-  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE INDEX IF NOT EXISTS idx_fighters_wins ON fighters(wins DESC);
-CREATE INDEX IF NOT EXISTS idx_challenges_opponent ON challenges(opponent_id, status);
+CREATE INDEX IF NOT EXISTS idx_fighters_wins ON fighters(wins DESC, xp DESC);
+CREATE INDEX IF NOT EXISTS idx_challenges_opponent ON challenges(guild_id, opponent_id, status);
+CREATE INDEX IF NOT EXISTS idx_matches_guild ON matches(guild_id, created_at DESC);
