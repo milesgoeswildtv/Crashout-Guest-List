@@ -6,3 +6,13 @@ compatibility_date = "2026-11-20"
 binding = "DB"
 database_name = "crashout-guest-list"
 database_id = "aad76514-2a08-4d09-9d66-5e74bb4c94d8"
+
+[triggers]
+crons = ["* * * * *"]
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.1

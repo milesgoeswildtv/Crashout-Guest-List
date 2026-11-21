@@ -1,0 +1,33 @@
+# Development status
+
+`TESTED` denotes local evidence. `DEPLOYED` denotes a Cloudflare preview release unless indicated otherwise. `VERIFIED` requires the actual Discord end-to-end experience, including iPhone where relevant.
+
+| Feature | Status | Implementation and dependencies | Tests and release evidence | Outstanding work |
+| --- | --- | --- | --- | --- |
+| Repository and environment audit | TESTED | [Audit](REPOSITORY_AUDIT.md), existing Worker and D1 | GitHub Actions, Cloudflare deployment metadata and read-only schema inspection | Compare current production client behavior on iPhone |
+| Migrations and player identity | DEPLOYED | `migrations/0000–0006`, `src/game/players.js`, D1 | SQLite suite and local Wrangler migrations passed. Preview migrations applied | Apply to production at release and verify migrated Discord profiles |
+| Fighter registry, selection and moves | DEPLOYED | `src/game/characters.js`, `assets/manifest.json`, D1 and roster components | All ten slots exercised locally | Approved identities, authored moves and artwork |
+| Manual combat and 1v1 challenges | DEPLOYED | `src/engine/combat.js`, `src/game/fights.js`, Discord battle panels | Full matrix, KOs, draw, lock, replay prevention, timeout and late submission tests pass | Real Discord interactions and mobile QA |
+| Seeded automation and verification | DEPLOYED | `src/game/proof.js`, `scripts/verify-fight.js`, D1 and fight cards | Commitment, replay and tampering tests pass | Live Discord UI verification |
+| Quick queue and spectators | DEPLOYED | `src/game/fights.js`, `src/discord/battle.js`, D1 | Queue pairing and spectator privacy tests pass | Live public card editing and recovery |
+| Discord menu, fighter, shop and profile navigation | DEPLOYED | `src/discord/` and the command registration script | Signed local Worker smoke and component limit checks pass | Test app, command registration and iPhone test |
+| Narration and asset rendering | DEPLOYED | `src/game/narration.js`, `src/themes`, `assets/manifest.json` | Theme and battle presentation tests pass | Approved character dialogue, portraits, poses, animations and custom sponsor-authored dialogue |
+| Giveaway registration, bracket, placements and payout approval | DEPLOYED | `src/game/tournaments.js`, `src/discord/giveaways.js`, D1 | Odd bracket with byes, third place, replay and idempotent payout passes | Live organizer flow and non-cash fulfillment |
+| Profiles, progression, rankings and rivalries | DEPLOYED | `src/game/records.js`, `migrations/0004_records.sql` | Ranking eligibility, history and head-to-head assertions pass | Live profile and rankings navigation |
+| Shop, inventory, currency and wagers | DEPLOYED | `src/game/economy.js`, `migrations/0002_economy.sql` | Purchases, duplicate grants, equipment, rollback, wager reservation and settlement pass | Expand approved cosmetic catalog |
+| Permissions, auditing and fight of the day | DEPLOYED | `src/game/admin.js`, `src/discord/guest-list.js` | Permission guard tested. Server admin can manually feature a finished match | Configure global operator IDs. Add automatic featured selection if desired |
+| Approved launch character art and mobile release QA | NOT STARTED | Approved asset packages, Discord test application and two test accounts | Pending approved assets and test app | Launch blockers |
+| Production release | NOT STARTED | Existing production Worker, D1, Discord app | Baseline deployment is live. New code is preview-only | Preview Discord QA, then production migrations, rollout and verification |
+
+## Verification evidence
+
+- The 12-test regression suite and syntax checks passed. Wrangler built the Worker and applied all seven migrations locally.
+- [Isolated Cloudflare Preview](https://codex-guest-list-playable-crashout-guest-list.afterdarklabs.workers.dev) deployment `579f0bc9-cb0d-4db2-9190-45ba86758f17` uses `crashout-guest-list-preview`. The Cloudflare API confirmed all seven migrations on that binding.
+- Signed preview smoke passed for registration, roster persistence, shop and equip, manual move privacy, public fight message anchoring, wager settlement, automated commit/reveal, spectator reads, and giveaway completion and payout. The slowest response in that run was 713 ms from the managed development workspace. These requests exercised Discord interaction payloads with synthetic accounts and checked component limits.
+
+## Known defects and verification gaps
+
+- Discord-native signed requests have been simulated. Real iPhone rendering, delivery of ephemeral feedback, and Discord bot-token edits of public cards are unverified.
+- The isolated preview uses a synthetic signing key. It does not exercise Discord’s live app credentials or production Cron. Local timeout behavior is covered by tests.
+- Roster content and presentation accessories use temporary fixtures. Sponsor-specific narration, approved pose and animation presentation, custom sponsor-authored dialogue and character-specific cosmetics are pending.
+- Non-cash prize approvals record the recipient. Delivery is handled by the organizer.

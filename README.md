@@ -1,96 +1,51 @@
-# CRASHOUT GUEST LIST
+# CRASHØUT GUEST ŁIST
 
-An automated Discord fighting league. Players create fighters, call each other out, and the bot runs the entire match. One shared combat engine supports interchangeable theme packs.
+A Discord-native fighting league with manual and seeded automated matches. Open `/guestlist` in a server to register, browse free fighter slots, start a fight, enter a giveaway, inspect records or shop. The roster uses ten temporary slots while the final adult characters and artwork go through approval.
 
-## Included in this first playable slice
-
-- Fighter registration and profiles
-- Callouts with **Accept Fight / Decline** buttons
-- Fully automated turn-based combat (players do not choose attacks)
-- Three theme packs: Underground, Bad Girls Club, Street
-- Per-server active theme, changed by a server manager
-- Fight narration, health bars, winner, XP, records, streaks and leaderboard
-- Cloudflare Worker + D1 persistence
-- Node test suite and GitHub Actions test workflow
-
-## Commands
-
-| Command | What it does |
+| Discord entry point | What it opens |
 | --- | --- |
-| `/register [name]` | Create your fighter |
-| `/profile [player]` | View fighter stats |
-| `/challenge opponent` | Call out a registered player |
-| `/leaderboard` | View the top 10 fighters |
-| `/theme view` | Show this server's active theme |
-| `/theme set theme` | Change the server's theme (Manage Server required) |
+| `/guestlist` | Main menu and help |
+| `/register` and `/profile` | Player identity, selected fighter, recent matches and cosmetics |
+| `/challenge` and `/match` | Callouts, live fight cards, battle logs and automated proofs |
+| `/rivalry` and `/leaderboard` | Head-to-head records and server rankings |
+| `/giveaway` | Draft, publish, seed, replay, cancel and approve giveaways |
+| `/theme` and `/arena-admin` | Server themes, moderation and operator tools |
 
-The opponent accepts or declines from the challenge message. Accepting starts the automated fight immediately.
+Manual fighters privately lock one position per exchange. MID beats HIGH, LOW beats MID, and HIGH beats LOW. Identical picks deal zero. Both fighters take damage simultaneously. Under the default rules one missing lock forfeits and two missing locks end in timeout. Double knockouts draw. Automated matches use the same rules. The commitment is visible before either fighter can run an automated match. In a completed match, **Verify fight** provides a replayable record.
 
-## Architecture
+Wagers use non-redeemable credits. Both stakes are reserved at acceptance. The winner receives the pot and no-winner results refund both players. The shop starts with profile titles. Giveaways use single-elimination brackets with optional third place and audited replay of unresolved matches. Organizers fund credit prizes from their own balances when opening registration. Sponsor items are fulfilled by the sponsor after approval is recorded.
 
-- `src/engine` — Discord-independent combat rules.
-- `src/themes` — theme-specific moves and narration only.
-- `src/worker.js` — Discord interactions endpoint.
-- `database/schema.sql` — D1 schema.
-- `tests` — deterministic combat tests.
+## Development
 
-Themes do not duplicate or fork the combat engine.
+Requires Node 22 or newer. The Wrangler configuration contains the established production Worker name and D1 binding. Run local commands with the local binding.
 
-## Deploy
-
-### 1. Create the D1 database
-
-From the repository root:
-
-```bash
-npx wrangler d1 create crashout-guest-list
-```
-
-Copy the returned database UUID into `wrangler.toml` in place of `REPLACE_WITH_D1_DATABASE_ID`. Then apply the schema:
-
-```bash
-npx wrangler d1 execute crashout-guest-list --remote --file=database/schema.sql
-```
-
-### 2. Configure Discord
-
-Create a Discord application and bot in the Discord Developer Portal. Enable the bot and install it to your server with the `applications.commands` scope. The bot needs permission to view channels and send messages; slash commands and buttons are handled through interactions.
-
-In the application, copy the **Public Key** and **Application ID**. Set these Worker secrets:
-
-```bash
-npx wrangler secret put DISCORD_PUBLIC_KEY
-npx wrangler secret put DISCORD_APPLICATION_ID
-```
-
-Deploy the Worker:
-
-```bash
-npm install
-npx wrangler deploy
-```
-
-Set the Discord application's **Interactions Endpoint URL** to the deployed Worker URL. Keep the Application ID and bot token available locally for the command-registration step.
-
-### 3. Register slash commands
-
-On a trusted local machine, set the bot token as an environment variable and run:
-
-```bash
-DISCORD_BOT_TOKEN=your_bot_token DISCORD_APPLICATION_ID=your_application_id npm run register-commands
-```
-
-Do not commit bot tokens, public keys, or other credentials. Never paste them into chat.
-
-### 4. Run tests
-
-```bash
-npm install
+```sh
+npm ci
+npm run check
 npm test
+npx wrangler d1 migrations apply DB --local
+npm run dev
+npm run build
 ```
 
-GitHub Actions runs the same test suite on pushes to `main` and pull requests.
+`database/schema.sql` is the legacy schema snapshot. `migrations/` is the source for applying schema changes. The first migration establishes the legacy schema for clean databases. Subsequent migrations preserve existing player and match rows and introduce the current game tables. `src/engine` and `src/game` implement game services. `src/discord` owns command and component rendering. `assets/manifest.json` owns artwork references.
 
-## Current scope / next production work
+### Preview and release
 
-This is the initial playable Discord slice, not a fully launched production service. Before opening it to a large server, add automated interaction-load tests, challenge expiry/cleanup, moderation controls, rate limits, richer visual battle cards, tournament brackets, move unlocks and full progression balancing. D1 must be provisioned and the Worker must be deployed with the Discord application's real credentials before the bot can answer interactions.
+Use a Cloudflare Worker Preview with a separate D1 binding. See [the recorded implementation decisions](IMPLEMENTATION_LOG.md) and [status](DEVELOPMENT_STATUS.md). A synthetic signing key can exercise the preview Worker with `node scripts/smoke-preview.js PREVIEW_URL PRIVATE_KEY_FILE`. Use a separately installed Discord test application for actual client QA because an application uses a single Interactions Endpoint URL. Set the preview's `DISCORD_PUBLIC_KEY` and `DISCORD_TOKEN` from that test application and use `DISCORD_TEST_GUILD_ID` to register test-guild commands. Keep credentials in the Wrangler secret store or git-ignored local files.
+
+The production Discord app and D1 database already exist. Before release, verify preview flows from two Discord accounts on iPhone, including public card edits, private locks, tournament completion, wallet changes and the battle proof. The production bindings include the Discord signing key and bot token. Configure `GLOBAL_ADMIN_IDS` with approved Discord user IDs for cross-server ledger, balance, moderation and catalog actions. Those actions also require administrator permission in the invoking server. Dispatch the production command registration workflow from main after the schema and Worker are released. The command script preserves the app’s global Entry Point.
+
+### Verify an automated fight
+
+Copy the JSON from Discord's **Verify fight** to a file and run:
+
+```sh
+node scripts/verify-fight.js fight-proof.json
+```
+
+Protocol `crashout-auto-v1` uses a 32-byte random seed. The commitment is the hex-encoded SHA-256 of the raw seed bytes. For each player slot, compute HMAC-SHA-256 keyed by the seed over the UTF-8 JSON array `["crashout-auto-v1", matchId, participantA, participantB, round, slot, counter]`. Slots are `a` and `b`, rounds start at one and the rejection counter starts at zero. Scan the HMAC output for the first byte below 255. If every byte is 255, increment the counter. Index `[HIGH, MID, LOW]` using the accepted byte modulo three. Compare the commitment with the value shown before the match and replay each exchange with the rules included in the record.
+
+### Replace temporary art
+
+Add approved definitions to `assets/characters.json`. Populate the ten existing slot IDs to preserve player selections, and use the manifest’s versioned HTTPS URLs for their artwork. The asset slots cover master, portrait, full body, idle, each position, block, hit, victory and defeat. The current Discord surfaces use portrait and full body when present. Missing assets fall back to a labeled fighter slot.

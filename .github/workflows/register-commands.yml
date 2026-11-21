@@ -1,9 +1,6 @@
 name: Register Discord commands
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
@@ -12,6 +9,7 @@ permissions:
 jobs:
   register:
     name: Register slash commands
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -21,7 +19,7 @@ jobs:
         with:
           node-version: 22
       - name: Install dependencies
-        run: npm install
+        run: npm ci
       - name: Register global slash commands
         run: npm run register-commands
         env:
