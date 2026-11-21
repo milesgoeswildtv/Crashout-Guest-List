@@ -10,7 +10,8 @@
     "deploy": "wrangler deploy"
   },
   "dependencies": {
-    "discord.js": "^14.22.1"
+    "discord.js": "^14.22.1",
+    "discord-interactions": "^4.3.0"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"
