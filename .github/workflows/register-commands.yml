@@ -26,4 +26,4 @@ jobs:
         run: npm run register-commands
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
-          DISCORD_CLIENT_ID: ${{ secrets.DISCORD_CLIENT_ID }}
+          DISCORD_CLIENT_ID: "1504705110926823434"
