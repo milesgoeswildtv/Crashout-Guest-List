@@ -1,8 +1,8 @@
 import { REST, Routes, SlashCommandBuilder } from "discord.js";
 
-const token = process.env.DISCORD_BOT_TOKEN;
-const appId = process.env.DISCORD_APPLICATION_ID;
-if (!token || !appId) throw new Error("Set DISCORD_BOT_TOKEN and DISCORD_APPLICATION_ID.");
+const token = process.env.DISCORD_TOKEN || process.env.DISCORD_BOT_TOKEN;
+const appId = process.env.DISCORD_CLIENT_ID || process.env.DISCORD_APPLICATION_ID;
+if (!token || !appId) throw new Error("Set DISCORD_TOKEN and DISCORD_CLIENT_ID (or the legacy variable names).");
 
 const themeChoices = [
   { name: "Underground", value: "underground" },
