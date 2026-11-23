@@ -27,3 +27,7 @@ database_id = "492109bb-5a15-4e07-bc55-1f2bfd2b460d"
 binding = "crashout-guest-list"
 database_name = "crashout-guest-list-preview"
 database_id = "492109bb-5a15-4e07-bc55-1f2bfd2b460d"
+
+[assets]
+directory = "./public"
+html_handling = "none"

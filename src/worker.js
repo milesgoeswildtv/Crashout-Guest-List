@@ -34,7 +34,11 @@ function logError(event,error) {
 
 export default {
   async fetch(request,env,ctx) {
-    if (request.method==="GET") return new Response("CRASHØUT GUEST ŁIST is online.");
+    const url = new URL(request.url);
+    if (request.method==="GET") {
+      if (url.pathname.startsWith("/roster/")) return new Response("Artwork unavailable",{status:404});
+      return new Response("CRASHØUT GUEST ŁIST is online.");
+    }
     if (request.method!=="POST") return new Response("Method not allowed",{status:405});
     const signature = request.headers.get("x-signature-ed25519");
     const timestamp = request.headers.get("x-signature-timestamp");
@@ -59,8 +63,8 @@ export default {
     try {
       const db = env.DB.withSession("first-primary");
       const operators = (env.GLOBAL_ADMIN_IDS ?? "").split(",").map(id=>id.trim()).filter(Boolean);
-      const result = await dispatch({i,user,db,guild:i.guild_id,defer,operators,background:id=>{
-        defer(publishChanged(env,id));
+      const result = await dispatch({i,user,db,guild:i.guild_id,defer,operators,assetOrigin:url.origin,background:id=>{
+        defer(publishChanged(env,id,url.origin));
         defer(syncFightEvent(env.DB.withSession("first-primary"),id));
       }});
       return Response.json(result);

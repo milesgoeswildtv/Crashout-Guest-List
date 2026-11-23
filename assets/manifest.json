@@ -1,10 +1,96 @@
 {
   "version": 1,
-  "baseUrl": null,
-  "placeholder": { "label": "Temporary fighter slot · artwork pending", "portrait": null, "fullBody": null },
-  "characters": {},
+  "baseUrl": "https://crashout-guest-list.afterdarklabs.workers.dev",
+  "placeholder": {
+    "label": "Temporary fighter slot · artwork pending",
+    "portrait": null,
+    "fullBody": null
+  },
+  "characters": {
+    "slot-02": {
+      "portrait": "/roster/the-babydoll/portrait.e6b1a544ab91.webp",
+      "fullBody": "/roster/the-babydoll/full.3a650b8e57fc.webp"
+    },
+    "slot-03": {
+      "portrait": "/roster/the-mama/portrait.5f2aeccd6b69.webp",
+      "fullBody": "/roster/the-mama/full.e830507ba6db.webp"
+    },
+    "slot-04": {
+      "portrait": "/roster/the-worker/portrait.8bbc4c90fb47.webp",
+      "fullBody": "/roster/the-worker/full.af1518b132b0.webp"
+    },
+    "slot-05": {
+      "portrait": "/roster/the-reroxy/portrait.23851aa02296.webp",
+      "fullBody": "/roster/the-reroxy/full.dca7d587eefc.webp"
+    },
+    "slot-06": {
+      "portrait": "/roster/the-pixel/portrait.deca05811d9a.webp",
+      "fullBody": "/roster/the-pixel/full.7709cd6e842b.webp"
+    },
+    "slot-07": {
+      "portrait": "/roster/the-angel/portrait.5d5ff013a838.webp",
+      "fullBody": "/roster/the-angel/full.3d68ade94627.webp"
+    },
+    "slot-08": {
+      "portrait": "/roster/the-ex/portrait.a79170cb7bc0.webp",
+      "fullBody": "/roster/the-ex/full.331f8c33c176.webp"
+    },
+    "slot-09": {
+      "portrait": "/roster/the-romeo/portrait.3b0d9c40e56b.webp",
+      "fullBody": "/roster/the-romeo/full.97469550918e.webp"
+    },
+    "slot-10": {
+      "portrait": "/roster/the-pretty-boy/portrait.bb1c28e89eae.webp",
+      "fullBody": "/roster/the-pretty-boy/full.8784aea767e9.webp"
+    },
+    "the-mechanic": {
+      "portrait": "/roster/the-mechanic/portrait.8965a114a379.webp",
+      "fullBody": "/roster/the-mechanic/full.7dd75059a7ad.webp"
+    },
+    "the-saint": {
+      "portrait": "/roster/the-saint/portrait.293b68d8a7ca.webp",
+      "fullBody": "/roster/the-saint/full.74f53796414a.webp"
+    },
+    "the-cousin": {
+      "portrait": "/roster/the-cousin/portrait.97ca49da8891.webp",
+      "fullBody": "/roster/the-cousin/full.80be267a7f46.webp"
+    },
+    "the-velvet": {
+      "portrait": "/roster/the-velvet/portrait.62d8eaa8797e.webp",
+      "fullBody": "/roster/the-velvet/full.fcd76ab71fc9.webp"
+    },
+    "the-cricket": {
+      "portrait": "/roster/the-cricket/portrait.b7e50057bd94.webp",
+      "fullBody": "/roster/the-cricket/full.540a66ccd304.webp"
+    },
+    "the-behavior": {
+      "portrait": "/roster/the-behavior/portrait.6bb005244213.webp",
+      "fullBody": "/roster/the-behavior/full.81e809571520.webp"
+    },
+    "the-class": {
+      "portrait": "/roster/the-class/portrait.8b2d5df6571e.webp",
+      "fullBody": "/roster/the-class/full.8280c39d1ea2.webp"
+    },
+    "the-dealer": {
+      "portrait": "/roster/the-dealer/portrait.a88646033e91.webp",
+      "fullBody": "/roster/the-dealer/full.1468740d722a.webp"
+    },
+    "the-baddie": {
+      "portrait": "/roster/the-baddie/portrait.33312b51358d.webp",
+      "fullBody": "/roster/the-baddie/full.9431d875346b.webp"
+    }
+  },
   "requiredCharacterAssets": [
-    "master", "portrait", "fullBody", "idle", "high", "mid", "low",
-    "block", "hit", "victory", "defeat"
+    "master",
+    "portrait",
+    "fullBody",
+    "idle",
+    "high",
+    "mid",
+    "low",
+    "block",
+    "hit",
+    "victory",
+    "defeat"
   ]
 }

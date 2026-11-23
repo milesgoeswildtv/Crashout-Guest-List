@@ -1,5 +1,11 @@
 # Implementation log
 
+## 2026-11-23
+
+- Added the 21-fighter roster from the numbered move handoff. Entries 01–10 use existing `slot-01` through `slot-10` IDs. Existing D1 selections and fight references resolve without a migration.
+- Added the roster picker, move details, matchup cards and longer private move buttons. MED appears in Discord and MID remains the stored combat position. Suggested effects and draft prop descriptions are presentation metadata.
+- Imported 18 static artworks from the approved source folder. Cloudflare serves content-versioned WebP portraits and full bodies. The Dealer's SVG is the source for both of his rendered images. The remaining fighters keep a complete text and button interface while art is pending.
+
 ## 2026-11-21
 
 - Reused the audited Worker, D1 binding, existing Discord endpoint contract and global Entry Point. Kept the legacy tables and existing fight histories. New callouts and legacy pending challenge buttons transition through the shared combat engine.

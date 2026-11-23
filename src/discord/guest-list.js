@@ -1,4 +1,4 @@
-import { roster, fighterFor, character, assetUrl } from "../game/characters.js";
+import { roster, fighterFor, character } from "../game/characters.js";
 import { getPlayer, register, selectCharacter } from "../game/players.js";
 import { balance, buy, claimStarter, equip, inventory, shop } from "../game/economy.js";
 import { totals, history, leaderboard, rankingMetrics, featured } from "../game/records.js";
@@ -7,31 +7,20 @@ import { audit, permission } from "../game/admin.js";
 import { fightById } from "../game/fights.js";
 import { battle, fightList, guildTheme, makeChallenge, showRivalry } from "./battle.js";
 import { giveaways, eventAction, organize } from "./giveaways.js";
-import { brand, button, row, select, userSelect, reply, update, panel, menu, safe } from "./ui.js";
+import { brand, button, row, select, userSelect, reply, update, panel, menu, safe, artwork } from "./ui.js";
+import { fighterMoves, rosterPanel, rosterPageSize } from "./roster.js";
 
 function home() {
   return panel(brand,"Everybody’s invited. Pick where you’re headed.",[
-    row(button("Fight","nav:fight",1),button("Giveaways","nav:giveaways"),button("Challenges","nav:challenges")),
-    row(button("My fighter","nav:fighter"),button("Shop","nav:shop"),button("Leaderboards","nav:leaderboard")),
-    row(button("Help","nav:help"),button("Register","nav:register"))
+    row(button("Fight","nav:fight",1),button("Fighters","nav:fighter",1),button("Challenges","nav:challenges")),
+    row(button("Giveaways","nav:giveaways"),button("Shop","nav:shop"),button("Leaderboards","nav:leaderboard")),
+    row(button("Profile","nav:profile"),button("Help","nav:help"),button("Register","nav:register"))
   ]);
 }
 
 const modes = (prefix,target="") => row(button("Manual",`${prefix}:manual${target}`,1),button("Automated",`${prefix}:automated${target}`,3));
 const modeHelp = "Manual gives each fighter private move buttons. Automated uses a committed seed to select both moves.";
 const rankings = {wins:"Overall wins",rate:"Win percentage · 5 matches minimum",crowns:"Tournament victories",reputation:"Reputation",streak:"Win streak",played:"Matches played"};
-
-function fighterPanel(id,page = Math.max(0,Math.floor(roster.findIndex(f=>f.id===id)/20))) {
-  const fighter = fighterFor(id);
-  const pageButtons = [];
-  if (page>0) pageButtons.push(button("Previous fighters",`roster-page:${page-1}`));
-  if ((page+1)*20<roster.length) pageButtons.push(button("More fighters",`roster-page:${page+1}`));
-  return panel(safe(fighter.displayName),`${safe(fighter.description)}\n\n**HIGH** · ${safe(fighter.moves.HIGH.name)}\n**MID** · ${safe(fighter.moves.MID.name)}\n**LOW** · ${safe(fighter.moves.LOW.name)}\n\nAll ten roster slots are free.`,[
-    select("roster:show","Browse roster",roster.slice(page*20,page*20+20).map(f => ({label:f.displayName.slice(0,100),value:f.id,default:f.id===fighter.id}))),
-    row(button("Select fighter",`choose:${fighter.id}`,3),button("Profile","nav:profile"),button("Inventory","nav:inventory")),...(pageButtons.length ? [row(...pageButtons)] : []),menu
-  ],{...(assetUrl(fighter,"portrait") ? {thumbnail:{url:assetUrl(fighter,"portrait")}} : {}),
-    ...(assetUrl(fighter,"fullBody") ? {image:{url:assetUrl(fighter,"fullBody")}} : {})});
-}
 
 async function profile(c,id) {
   const p = await getPlayer(c.db,id);
@@ -56,7 +45,7 @@ async function profile(c,id) {
     ...matches.slice(0,3).map(f=>`Recent · <@${f.a===id ? f.b : f.a}> · ${f.winner ? f.winner===id ? "win" : "loss" : safe(f.reason)}`)
   ];
   return reply(panel(safe(p.display_name),lines.join("\n"),id===c.user.id ? [row(button("Match history","nav:history"),button("My fighter","nav:fighter")),menu] : [menu],
-    {thumbnail:{url:avatar}}));
+    {thumbnail:{url:avatar},...artwork(fighter,"portrait",c.assetOrigin,"image")}));
 }
 
 async function showShop(c,owned) {
@@ -157,13 +146,17 @@ async function admin(c,sub,option) {
   return reply(result[0].meta.changes ? "Action recorded." : "No records changed.");
 }
 
+async function registerPlayer(c) {
+  const display = c.i.member?.nick ?? c.user.global_name ?? c.user.username;
+  await register(c.db,c.user,display,options(c.i)("name"));
+}
+
 async function navigate(c,name) {
   if (name==="menu") return reply(home());
   if (name==="register") {
-    const display = c.i.member?.nick ?? c.user.global_name ?? c.user.username;
-    await register(c.db,c.user,display,options(c.i)("name"));
+    await registerPlayer(c);
     const p = await getPlayer(c.db,c.user.id);
-    return reply(fighterPanel(p?.character_id));
+    return reply(rosterPanel(p,null,c.assetOrigin));
   }
   if (name==="fight") {
     const f = await featured(c.db,c.guild,new Date().toISOString().slice(0,10));
@@ -176,18 +169,18 @@ async function navigate(c,name) {
   if (name==="challenges") return reply(panel("Challenge a player","Choose an opponent. For a friendly match or a wager, use /challenge.",[userSelect("opponent:pick"),menu]));
   if (name==="fighter") {
     const player = await getPlayer(c.db,c.user.id);
-    return reply(player ? fighterPanel(player.character_id) : panel("My fighter","Register to save a selection.",[row(button("Register","nav:register")),menu]));
+    return reply(rosterPanel(player,null,c.assetOrigin));
   }
   if (name==="profile") return profile(c,c.user.id);
   if (name==="giveaways") return giveaways(c);
   if (name==="leaderboard") return showRankings(c);
   if (name==="shop" || name==="inventory") return showShop(c,name==="inventory");
   if (name==="active" || name==="history") return fightList(c,name==="active");
-  if (name==="help") return reply(panel("Guest list help",`Register, select a free fighter, then open Fight. ${modeHelp}\nMID beats HIGH, LOW beats MID, HIGH beats LOW. Matching picks deal zero.\nWagers use non-redeemable credits. Leaderboards count one ranked 1v1 per pairing each UTC day.`));
+  if (name==="help") return reply(panel("Guest list help",`Register, select a free fighter, then open Fight. ${modeHelp}\nMED beats HIGH, LOW beats MED, HIGH beats LOW. Matching picks deal zero.\nWagers use non-redeemable credits. Leaderboards count one ranked 1v1 per pairing each UTC day.`));
   return reply("That menu is unavailable.");
 }
 
-const battleActions = ["answer","moves","lock","auto","concede","refresh","details","proof","log","queue","unqueue"];
+const battleActions = ["answer","moves","lock","auto","concede","refresh","details","matchup","proof","log","queue","unqueue"];
 export async function dispatch(c) {
   const i = c.i, option = options(i), sub = i.data.options?.[0]?.name;
   if (i.type===2) {
@@ -211,13 +204,20 @@ export async function dispatch(c) {
   if (action==="pickfight") return battle(c,"details",picked);
   if (action==="opponent" && /^\d{17,20}$/.test(picked ?? "")) return reply(panel("Choose a combat mode",modeHelp,[modes("callout",`:${picked}`),menu]));
   if (action==="callout" && ["manual","automated"].includes(id) && /^\d{17,20}$/.test(value ?? "")) return makeChallenge(c,value,id,true,0);
-  if (action==="roster" && character(picked)?.availability==="free") return update(fighterPanel(picked));
-  if (action==="roster-page" && /^\d{1,3}$/.test(id) && roster[Number(id)*20]) {
-    return update(fighterPanel(roster[Number(id)*20].id,Number(id)));
+  if (action==="roster" || action==="browse-fighter" || action==="roster-page") {
+    const fighter = action==="roster-page" ? roster[Number(id)*rosterPageSize] : character(action==="roster" ? picked : id);
+    if (fighter?.availability!=="free") return reply("That fighter is unavailable.");
+    return update(rosterPanel(await getPlayer(c.db,c.user.id),fighter.id,c.assetOrigin));
   }
-  if (action==="choose") {
-    if (!await selectCharacter(c.db,c.user.id,id)) return reply("Register and select one of the listed fighters.");
-    return reply(panel("Fighter selected",`${safe(fighterFor(id).displayName)} will represent you in new matches.`,[row(button("Fight","nav:fight",1),button("My fighter","nav:fighter")),menu]));
+  if (action==="fighter-moves" && character(id)?.availability==="free") return update(fighterMoves(character(id),c.assetOrigin));
+  if (action==="choose" || action==="register-fighter") {
+    const fighter = character(id);
+    if (fighter?.availability!=="free") return reply("That fighter is unavailable.");
+    if (action==="register-fighter") await registerPlayer(c);
+    const selected = await selectCharacter(c.db,c.user.id,id);
+    if (!selected) return reply(panel("Join the Guest List",`Register and select **${safe(fighter.displayName)}**.`,
+      [row(button("Register and select",`register-fighter:${id}`,1)),menu]));
+    return update(rosterPanel(selected,id,c.assetOrigin));
   }
   if (action==="pickevent") return eventAction(c,"event",picked);
   if (["event","enter","bracket"].includes(action)) return eventAction(c,action,id,Number(value ?? 0));

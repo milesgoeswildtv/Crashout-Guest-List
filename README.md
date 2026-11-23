@@ -1,6 +1,6 @@
 # CRASHØUT GUEST ŁIST
 
-A Discord-native fighting league with manual and seeded automated matches. Open `/guestlist` in a server to register, browse free fighter slots, start a fight, enter a giveaway, inspect records or shop. The roster uses ten temporary slots while the final adult characters and artwork go through approval.
+A Discord-native fighting league with manual and seeded automated matches. Open `/guestlist` in a server to register, browse free fighter slots, start a fight, enter a giveaway, inspect records or shop. The roster interface supports 21 free fighters. It reuses the first ten fighter slot IDs from the original release.
 
 | Discord entry point | What it opens |
 | --- | --- |
@@ -46,6 +46,14 @@ node scripts/verify-fight.js fight-proof.json
 
 Protocol `crashout-auto-v1` uses a 32-byte random seed. The commitment is the hex-encoded SHA-256 of the raw seed bytes. For each player slot, compute HMAC-SHA-256 keyed by the seed over the UTF-8 JSON array `["crashout-auto-v1", matchId, participantA, participantB, round, slot, counter]`. Slots are `a` and `b`, rounds start at one and the rejection counter starts at zero. Scan the HMAC output for the first byte below 255. If every byte is 255, increment the counter. Index `[HIGH, MID, LOW]` using the accepted byte modulo three. Compare the commitment with the value shown before the match and replay each exchange with the rules included in the record.
 
-### Replace temporary art
+### Update roster artwork
 
-Add approved definitions to `assets/characters.json`. Populate the ten existing slot IDs to preserve player selections, and use the manifest’s versioned HTTPS URLs for their artwork. The asset slots cover master, portrait, full body, idle, each position, block, hit, victory and defeat. The current Discord surfaces use portrait and full body when present. Missing assets fall back to a labeled fighter slot.
+Download approved exports from the roster's `GUEST LIST SVG` folder into a local directory. Keep the original character name in each filename. Run the importer with Python, Pillow, and Inkscape installed.
+
+```sh
+python3 scripts/import-roster-art.py /path/to/downloaded-roster
+```
+
+The importer prefers SVG when both source formats are supplied. It builds versioned WebP portraits and full-body images under `public/roster/` and updates `assets/manifest.json`. Workers Static Assets serves these files from the existing game hostname. Discord cards keep the text and move controls available when artwork is missing. Keep work-in-progress animations in the source folder until they are approved for use.
+
+`assets/characters.json` follows the numbered [roster move handoff](docs/CRASHOUT_ROSTER_MOVE_LIST_CODEX.md). Entries 01–10 retain their original slot IDs and entries 11–21 use stable named IDs. MED is the player-facing label for the engine's MID position. Draft move descriptions appear on the optional move-details card.

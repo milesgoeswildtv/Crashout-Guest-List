@@ -2,7 +2,14 @@ import { fighterFor, assetUrl } from "../game/characters.js";
 import { positions } from "../engine/combat.js";
 
 export const brand = "CRASHØUT GUEST ŁIST";
-export const safe = value => String(value ?? "").replace(/[@`*_~|<>\\]/g,"").slice(0,120);
+export const discordText = value => String(value ?? "").replace(/[@`*_~|<>\\]/g,"");
+export const safe = value => discordText(value).slice(0,120);
+export const positionLabel = category => category==="MID" ? "MED" : category;
+
+export function artwork(fighter,key,origin,display = key==="portrait" ? "thumbnail" : "image") {
+  const url = assetUrl(fighter,key,origin);
+  return url ? {[display]:{url}} : {};
+}
 const names = { challenge_expired:"Callout expired", forfeit:"Forfeit", timeout:"Timeout · neither player locked",
   knockout:"Knockout", simultaneous_knockout:"Simultaneous knockout", decision:"Decision", draw:"Draw",
   declined:"Callout declined", admin_cancelled:"Cancelled by an administrator", automation_expired:"Automated fight expired",
@@ -30,17 +37,18 @@ function bar(hp,max) {
   return `${"▰".repeat(count)}${"▱".repeat(8-count)}  **${hp}/${max} HP**`;
 }
 
-export function fightCard(fight,rounds = [],intro = "") {
+export function fightCard(fight,rounds = [],intro = "",origin) {
   const a = fighterFor(fight.a_character), b = fighterFor(fight.b_character);
+  const featured = fight.winner===fight.b ? b : a;
   const rules = JSON.parse(fight.rules);
   const latest = rounds.at(-1);
   const mode = fight.mode==="manual" ? "Manual" : "Automated";
   const terminal = !["pending","active"].includes(fight.state);
   const lines = [
-    `**Side A** · <@${fight.a}> · ${safe(a.displayName)}\n${bar(fight.hp_a,rules.startingHealth)}`,
-    `**Side B** · <@${fight.b}> · ${safe(b.displayName)}\n${bar(fight.hp_b,rules.startingHealth)}`,
+    `**Side A** · ${safe(a.displayName)} · <@${fight.a}>\n${bar(fight.hp_a,rules.startingHealth)}`,
+    `**Side B** · ${safe(b.displayName)} · <@${fight.b}>\n${bar(fight.hp_b,rules.startingHealth)}`,
     `${mode} · ${fight.ranked ? "Competitive" : "Friendly"}${fight.wager ? ` · ${fight.wager} credits per player` : ""}`,
-    latest ? `**Exchange ${latest.round}** · ${latest.pick_a} / ${latest.pick_b}\n${latest.narration}` : intro
+    latest ? `**Exchange ${latest.round}** · ${positionLabel(latest.pick_a)} / ${positionLabel(latest.pick_b)}\n${discordText(latest.narration)}` : intro
   ];
   const buttons = [];
   if (fight.state==="pending") {
@@ -58,23 +66,41 @@ export function fightCard(fight,rounds = [],intro = "") {
   }
   if (terminal) {
     lines.push(`**${names[fight.reason] ?? fight.state}**${fight.winner ? ` · <@${fight.winner}> wins` : ""}`);
-
   }
-  if (rounds.length) buttons.push(row(button("Battle log",`log:${fight.id}:0`)));
+  const secondary = [button("Matchup",`matchup:${fight.id}`)];
+  if (rounds.length) secondary.push(button("Battle log",`log:${fight.id}:0`));
   if (fight.commitment) {
     lines.push(`Seed commitment\n\`${fight.commitment}\``);
-    if (terminal) buttons.push(row(button("Verify fight",`proof:${fight.id}`)));
+    if (terminal) secondary.push(button("Verify fight",`proof:${fight.id}`));
   }
+  buttons.push(row(...secondary));
   return panel(fight.state==="pending" ? "Official callout" : "The back room",lines.filter(Boolean).join("\n\n"),
-    buttons,{footer:{text:`Match ${fight.id}`},...(assetUrl(a,"portrait") ? {thumbnail:{url:assetUrl(a,"portrait")}} : {})});
+    buttons,{footer:{text:`Match ${fight.id}`},...artwork(featured,"portrait",origin)});
 }
 
-export function movesPanel(fight,user) {
+export function matchupPanel(fight,origin) {
+  const sides = [[fight.a,fight.a_character],[fight.b,fight.b_character]];
+  const embeds = sides.map(([player,id],index) => {
+    const fighter = fighterFor(id);
+    return {
+      title:safe(fighter.displayName),color:0xb12b44,
+      description:`Side ${index===0 ? "A" : "B"} · <@${player}>`,
+      fields:positions.map(category=>({
+        name:positionLabel(category),value:safe(fighter.moves[category].name)
+      })),
+      ...artwork(fighter,"portrait",origin)
+    };
+  });
+  return {embeds,components:[row(button("Back to fight",`details:${fight.id}`))]};
+}
+
+export function movesPanel(fight,user,origin) {
   const fighter = fighterFor(user===fight.a ? fight.a_character : fight.b_character);
   return panel(`Exchange ${fight.round} · choose your move`,
-    `${safe(fighter.displayName)}\nYour move locks once and stays private until both players lock.`,
-    [row(...positions.map((category,i) => {
-      const name = fighter.moves[category].name;
-      return button((name===category ? name : `${category} · ${name}`).slice(0,80),`lock:${fight.id}:${fight.round}:${category}`,[4,1,3][i]);
-    }))]);
+    `**${safe(fighter.displayName)}**\nYour choice stays private until both players lock.`,
+    positions.map((category,i) => {
+      const name = safe(fighter.moves[category].name);
+      return row(button(`${positionLabel(category)} · ${name}`.slice(0,80),
+        `lock:${fight.id}:${fight.round}:${category}`,[4,1,3][i]));
+    }),artwork(fighter,"portrait",origin));
 }

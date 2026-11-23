@@ -5,8 +5,8 @@
 | Feature | Status | Implementation and dependencies | Tests and release evidence | Outstanding work |
 | --- | --- | --- | --- | --- |
 | Repository and environment audit | TESTED | [Audit](REPOSITORY_AUDIT.md), existing Worker and D1 | GitHub Actions, Cloudflare deployment metadata and read-only schema inspection | Compare current production client behavior on iPhone |
-| Migrations and player identity | DEPLOYED | `migrations/0000–0006`, `src/game/players.js`, D1 | SQLite suite and local Wrangler migrations passed. Preview migrations applied | Apply to production at release and verify migrated Discord profiles |
-| Fighter registry, selection and moves | DEPLOYED | `src/game/characters.js`, `assets/manifest.json`, D1 and roster components | All ten slots exercised locally | Approved identities, authored moves and artwork |
+| Migrations and player identity | DEPLOYED | `migrations/0000–0006`, `src/game/players.js`, D1 | All seven migrations were confirmed in production D1 | Verify migrated Discord profiles |
+| 21-fighter roster and 63 move names | TESTED | `assets/characters.json`, `src/discord/roster.js`, existing D1 selections | Completeness, legacy slots, move details, selection and register-and-select covered | Live Discord review and release |
 | Manual combat and 1v1 challenges | DEPLOYED | `src/engine/combat.js`, `src/game/fights.js`, Discord battle panels | Full matrix, KOs, draw, lock, replay prevention, timeout and late submission tests pass | Real Discord interactions and mobile QA |
 | Seeded automation and verification | DEPLOYED | `src/game/proof.js`, `scripts/verify-fight.js`, D1 and fight cards | Commitment, replay and tampering tests pass | Live Discord UI verification |
 | Quick queue and spectators | DEPLOYED | `src/game/fights.js`, `src/discord/battle.js`, D1 | Queue pairing and spectator privacy tests pass | Live public card editing and recovery |
@@ -16,10 +16,12 @@
 | Profiles, progression, rankings and rivalries | DEPLOYED | `src/game/records.js`, `migrations/0004_records.sql` | Ranking eligibility, history and head-to-head assertions pass | Live profile and rankings navigation |
 | Shop, inventory, currency and wagers | DEPLOYED | `src/game/economy.js`, `migrations/0002_economy.sql` | Purchases, duplicate grants, equipment, rollback, wager reservation and settlement pass | Expand approved cosmetic catalog |
 | Permissions, auditing and fight of the day | DEPLOYED | `src/game/admin.js`, `src/discord/guest-list.js` | Permission guard tested. Server admin can manually feature a finished match | Configure global operator IDs. Add automatic featured selection if desired |
-| Approved launch character art and mobile release QA | NOT STARTED | Approved asset packages, Discord test application and two test accounts | Pending approved assets and test app | Launch blockers |
-| Production release | NOT STARTED | Existing production Worker, D1, Discord app | Baseline deployment is live. New code is preview-only | Preview Discord QA, then production migrations, rollout and verification |
+| Roster art integration | TESTED | `assets/manifest.json`, `public/roster/`, `scripts/import-roster-art.py` | 18 source exports converted and 36 versioned WebP references verified | Art for The Moneyshot, The Bear and The Big.T, approved animation files, iPhone review |
+| Foundation production release | DEPLOYED | Existing production Worker, D1, Discord app | Owner confirmed `/guestlist` responds. [Command registration](https://github.com/milesgoeswildtv/Crashout-Guest-List/actions/runs/44975253053) passed | Roster update review and release |
 
 ## Verification evidence
+
+- The roster update passed 14 tests with coverage for Discord roster components, asset paths, all combat positions, and automated proof replay.
 
 - The 12-test regression suite and syntax checks passed. Wrangler built the Worker and applied all seven migrations locally.
 - [Isolated Cloudflare Preview](https://codex-guest-list-playable-crashout-guest-list.afterdarklabs.workers.dev) deployment `3dfaa103-1671-4bba-a960-310e38de8795` uses `crashout-guest-list-preview`. The Cloudflare API confirmed all seven migrations on that binding.
@@ -29,5 +31,5 @@
 
 - Discord-native signed requests have been simulated. Real iPhone rendering, delivery of ephemeral feedback, and Discord bot-token edits of public cards are unverified.
 - The isolated preview uses a synthetic signing key. It does not exercise Discord’s live app credentials or production Cron. Local timeout behavior is covered by tests.
-- Roster content and presentation accessories use temporary fixtures. Sponsor-specific narration, approved pose and animation presentation, custom sponsor-authored dialogue and character-specific cosmetics are pending.
+- Current roster review uses 18 provided artworks and a text-only card for the remaining three fighters. Approved gameplay animations and character-specific cosmetics are pending.
 - Non-cash prize approvals record the recipient. Delivery is handled by the organizer.

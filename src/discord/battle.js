@@ -5,7 +5,7 @@ import { verifyProof } from "../game/proof.js";
 import { offerFight, answerFight, fightById, fightRounds, lockMove, runAutomated, expireFight, joinQueue, concedeFight, acceptLegacyFight } from "../game/fights.js";
 import { history, rivalry } from "../game/records.js";
 import { rememberMessage, publishChanged } from "./messages.js";
-import { reply, update, row, button, panel, safe, select, menu, timestamp, fightCard, movesPanel } from "./ui.js";
+import { reply, update, row, button, panel, safe, select, menu, timestamp, fightCard, movesPanel, matchupPanel, positionLabel, discordText } from "./ui.js";
 
 export async function guildTheme(db,guild) {
   return await db.prepare("SELECT theme FROM guild_settings WHERE guild_id=?").bind(guild).first("theme") ?? "underground";
@@ -17,7 +17,7 @@ export async function makeChallenge(c,target,mode,ranked,wager) {
   if (!a || !b || a.moderated || b.moderated) return reply("Both players need an active guest list registration.");
   const fight = await offerFight(c.db,{id:c.i.id,guild:c.guild,a,b,mode,ranked,theme,wager});
   if (!fight) return reply("This pairing has a pending callout or you’ve sent five challenges in the past minute.");
-  return reply(fightCard(fight,[],entrance(fight,{a:safe(a.display_name),b:safe(b.display_name)})),
+  return reply(fightCard(fight,[],entrance(fight,{a:safe(a.display_name),b:safe(b.display_name)}),c.assetOrigin),
     {allowed_mentions:{parse:[],users:[target]}},false);
 }
 
@@ -30,6 +30,7 @@ export async function fightList(c,active) {
 }
 
 export async function battle(c,action,id,value,last) {
+  const cardFor = (fight,rounds,intro) => fightCard(fight,rounds,intro,c.assetOrigin);
   if (action==="queue") {
     if (!["manual","automated"].includes(id)) return reply("Choose a combat mode.");
     const player = await getPlayer(c.db,c.user.id);
@@ -37,7 +38,7 @@ export async function battle(c,action,id,value,last) {
     const fight = await joinQueue(c.db,{id:c.i.id,guild:c.guild,player,mode:id,theme:await guildTheme(c.db,c.guild)});
     if (!fight) return reply(panel("Waiting for a fighter",`Joined the ${id} queue for ten minutes. Check Active matches if you leave this screen.`,
       [row(button("Leave queue","unqueue:now"),button("Active matches","nav:active")),menu]));
-    return reply(fightCard(fight),{},false);
+    return reply(cardFor(fight),{},false);
   }
   if (action==="unqueue") {
     await c.db.prepare("DELETE FROM quick_queue WHERE guild_id=? AND player_id=?").bind(c.guild,c.user.id).run();
@@ -58,12 +59,12 @@ export async function battle(c,action,id,value,last) {
     const accepted = await answerFight(c.db,fight,c.user.id,value==="yes");
     if (!accepted) return reply("This callout expired, was already handled, or one player is ineligible or short on credits.");
     c.background(accepted.id);
-    return update(fightCard(accepted,[],accepted.state==="active" ? getTheme(accepted.theme).opening({name:"Side A"},{name:"Side B"}) : ""));
+    return update(cardFor(accepted,[],accepted.state==="active" ? getTheme(accepted.theme).opening({name:"Side A"},{name:"Side B"}) : ""));
   }
   if (action==="moves") {
     if (fight.state!=="active" || fight.mode!=="manual" || fight.round!==Number(value)) return reply("That exchange has ended. Refresh the fight card.");
     if (fight[c.user.id===fight.a ? "pick_a" : "pick_b"]) return reply("Your move is already locked.");
-    return reply(movesPanel(fight,c.user.id));
+    return reply(movesPanel(fight,c.user.id,c.assetOrigin));
   }
   if (action==="lock") {
     const resolved = await lockMove(c.db,fight,c.user.id,Number(value),last);
@@ -71,7 +72,7 @@ export async function battle(c,action,id,value,last) {
     if (resolved.round!==fight.round) c.background(fight.id);
     if (resolved.round===fight.round) return update(panel("Move locked","Your choice stays private while the other fighter decides.",
       [row(button("Fight status",`details:${fight.id}`))]));
-    const card = fightCard(resolved,(await fightRounds(c.db,id)).slice(0,resolved.round-1));
+    const card = cardFor(resolved,(await fightRounds(c.db,id)).slice(0,resolved.round-1));
     if (resolved.state==="active") card.components.push(menu);
     return update(card);
   }
@@ -82,17 +83,18 @@ export async function battle(c,action,id,value,last) {
     const result = await concedeFight(c.db,id,c.guild,c.user.id);
     if (!result) return reply("The fight has already moved on.");
     c.background(id);
-    return update(fightCard(result,await fightRounds(c.db,id)));
+    return update(cardFor(result,await fightRounds(c.db,id)));
   }
   if (action==="auto") {
     const result = await runAutomated(c.db,fight,c.user.id);
     const resolved = result ?? fight;
     c.background(fight.id);
-    return update(fightCard(resolved,await fightRounds(c.db,id)));
+    return update(cardFor(resolved,await fightRounds(c.db,id)));
   }
+  if (action==="matchup") return reply(matchupPanel(fight,c.assetOrigin));
   if (action==="proof") return proofPanel(c,fight);
   if (action==="log") return logPanel(c,fight,Number(value));
-  const data = fightCard(fight,await fightRounds(c.db,id));
+  const data = cardFor(fight,await fightRounds(c.db,id));
   if (action==="refresh") return update(data);
   return reply(data);
 }
@@ -110,7 +112,7 @@ async function bridgeLegacy(c,id,accept) {
   const activated = await acceptLegacyFight(c.db,old,a,b);
   if (!activated) return reply("This callout was already handled or another callout is pending.");
   await rememberMessage(c.db,activated,c.i);
-  return update(fightCard(activated));
+  return update(fightCard(activated,[],undefined,c.assetOrigin));
 }
 
 async function legacyDetails(c,id) {
@@ -123,7 +125,7 @@ async function legacyDetails(c,id) {
 async function logPanel(c,fight,page) {
   const rounds = await fightRounds(c.db,fight.id);
   if (!Number.isInteger(page) || page<0 || page*4>=rounds.length) return reply("No exchanges on this page.");
-  const lines = rounds.slice(page*4,page*4+4).map(r => `**Exchange ${r.round}** · ${r.pick_a} / ${r.pick_b}\n${r.narration}\nHealth ${r.hp_a} / ${r.hp_b}`);
+  const lines = rounds.slice(page*4,page*4+4).map(r => `**Exchange ${r.round}** · ${positionLabel(r.pick_a)} / ${positionLabel(r.pick_b)}\n${discordText(r.narration)}\nHealth ${r.hp_a} / ${r.hp_b}`);
   const buttons = [];
   if (page>0) buttons.push(button("Previous",`log:${fight.id}:${page-1}`));
   if ((page+1)*4<rounds.length) buttons.push(button("Next",`log:${fight.id}:${page+1}`));
