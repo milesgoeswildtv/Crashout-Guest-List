@@ -1,7 +1,7 @@
 import { audit } from "./admin.js";
 import { themeKeys } from "../themes/index.js";
 import { defaultRules } from "../engine/combat.js";
-import { fightDraft, insertFight } from "./fights.js";
+import { fightById, fightDraft, insertFight, runAutomated } from "./fights.js";
 
 const day = 86_400_000;
 
@@ -32,7 +32,7 @@ export async function listEvents(db,guild) {
 }
 
 export async function createEvent(db,options) {
-  const {id,guild,owner,name,description,sponsor,artwork,mode,capacity,hours,third,theme = "underground",now = Date.now()} = options;
+  const {id,guild,owner,name,description,sponsor,artwork,mode,capacity,hours,third,theme = "underground",hybrid = false,now = Date.now()} = options;
   if (!name || !sponsor || !description || !themeKeys.includes(theme) || !["manual","automated"].includes(mode)
       || !Number.isInteger(capacity) || capacity<2 || capacity>32 || (third && capacity<4)
       || !Number.isInteger(hours) || hours<1 || hours>168) throw new RangeError("Invalid giveaway configuration");
@@ -41,7 +41,7 @@ export async function createEvent(db,options) {
     db.prepare(`INSERT INTO tournaments (id,guild_id,owner,name,description,sponsor,artwork,mode,capacity,entry_ends,
       third_place,state,rules,created_at,theme) VALUES (?,?,?,?,?,?,?,?,?,?,?,'draft',?,?,?) ON CONFLICT(id) DO NOTHING`)
       .bind(id,guild,owner,name,description,sponsor,artwork ?? null,mode,capacity,now+hours*3_600_000,
-        Number(third),JSON.stringify({...defaultRules,turnMs:day}),now,theme),
+        Number(third),JSON.stringify({...defaultRules,turnMs:day,...(hybrid ? {hybrid:true} : {})}),now,theme),
     audit(db,guild,owner,"giveaway.create",{id},`create:${id}`,now)
   ]);
   return eventById(db,guild,id);
@@ -122,6 +122,9 @@ export async function startEvent(db,event,actor,request,now = Date.now()) {
   statements.push(db.prepare(`INSERT INTO administrative_audit_logs SELECT ?,?,?,?,?,?
     WHERE EXISTS(SELECT 1 FROM tournaments WHERE id=? AND state='active' AND started_at=?)
     ON CONFLICT DO NOTHING`).bind(request,event.guild_id,actor,"giveaway.start",JSON.stringify({id:event.id}),now,event.id,now));
+  if (JSON.parse(event.rules).hybrid) statements.push(db.prepare(`INSERT INTO mini_tournament_round_modes
+    SELECT id,CASE WHEN round>=? THEN 'manual' ELSE 'automated' END FROM tournament_brackets WHERE tournament_id=?
+    ON CONFLICT DO NOTHING`).bind(rounds-1,event.id));
   const batch = await db.batch(statements);
   return batch[0].meta.changes === 1;
 }
@@ -151,13 +154,16 @@ export async function syncEvent(db,event,now = Date.now()) {
   ]);
   const nodes = await bracket(db,event.id);
   const rules = JSON.parse(event.rules);
+  const phaseModes = rules.hybrid ? new Map((await db.prepare(`SELECT m.bracket_id,m.mode FROM mini_tournament_round_modes m
+    JOIN tournament_brackets b ON b.id=m.bracket_id WHERE b.tournament_id=?`).bind(event.id).all()).results
+    .map(row=>[row.bracket_id,row.mode])) : new Map();
   const fightStatements = [];
   for (const node of nodes.filter(n => n.state === "ready")) {
     const id = `${node.id}-${node.attempt}`;
     if (!node.player_a || !node.player_b) continue;
     const a = {discord_id:node.player_a,character_id:node.character_a};
     const b = {discord_id:node.player_b,character_id:node.character_b};
-    const draft = await fightDraft({ id,guild:event.guild_id,a,b,mode:event.mode,ranked:true,theme:event.theme,now,rules });
+    const draft = await fightDraft({ id,guild:event.guild_id,a,b,mode:phaseModes.get(node.id) ?? event.mode,ranked:true,theme:event.theme,now,rules });
     // The conditional link and insert share one transaction. Deterministic IDs make retries safe.
     fightStatements.push(
       // The tournament is checked again under the write transaction, before any fight is made.
@@ -171,6 +177,16 @@ export async function syncEvent(db,event,now = Date.now()) {
     );
   }
   if (fightStatements.length) await db.batch(fightStatements);
+  if (rules.hybrid) {
+    const pending = await db.prepare(`SELECT f.id FROM fights f JOIN tournament_matches tm ON tm.fight_id=f.id
+      JOIN tournament_brackets b ON b.id=tm.bracket_id AND b.fight_id=f.id
+      WHERE b.tournament_id=? AND f.mode='automated' AND f.state='active' AND f.deadline>?
+      ORDER BY b.round,b.position LIMIT 2`).bind(event.id,now).all();
+    for (const row of pending.results) {
+      const fight = await fightById(db,row.id,event.guild_id);
+      if (fight) await runAutomated(db,fight,fight.a,now);
+    }
+  }
   const finals = nodes.filter(node => node.round === nodes.at(-1)?.round);
   if (!finals.length || finals.some(node => node.state !== "finished")) return;
   const podium = [finals[0].winner,finals[0].loser,finals[1]?.winner].filter(Boolean);
@@ -205,14 +221,14 @@ export async function cancelEvent(db,event,actor,request,now = Date.now()) {
   return result[0].meta.changes===1;
 }
 
-export async function approvePayout(db,event,place,actor,request,now = Date.now()) {
+export async function approvePayout(db,event,place,actor,request,now = Date.now(),evidence = null) {
   const results = await db.batch([
     db.prepare(`INSERT INTO tournament_payouts SELECT t.id,p.place,p.player_id,?,?
       FROM tournaments t JOIN tournament_placements p ON p.tournament_id=t.id
       JOIN tournament_prizes r ON r.tournament_id=t.id AND r.place=p.place
       WHERE t.id=? AND t.state='finished' AND p.place=? ON CONFLICT DO NOTHING`).bind(actor,now,event.id,place),
     db.prepare(`INSERT INTO administrative_audit_logs SELECT ?,?,?,?,?,? WHERE changes()=1
-      ON CONFLICT DO NOTHING`).bind(request,event.guild_id,actor,"giveaway.payout",JSON.stringify({id:event.id,place}),now)
+      ON CONFLICT DO NOTHING`).bind(request,event.guild_id,actor,"giveaway.payout",JSON.stringify({id:event.id,place,...(evidence ? {evidence} : {})}),now)
   ]);
   return results[0].meta.changes===1;
 }

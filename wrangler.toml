@@ -31,3 +31,7 @@ database_id = "492109bb-5a15-4e07-bc55-1f2bfd2b460d"
 [assets]
 directory = "./public"
 html_handling = "none"
+
+[build]
+command = "npm run build:mini"
+watch_dir = "miniapp"

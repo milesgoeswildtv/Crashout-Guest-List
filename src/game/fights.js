@@ -43,12 +43,14 @@ export async function offerFight(db, options) {
   return fightById(db,draft.id,draft.guild);
 }
 
-export async function answerFight(db, fight, player, accept, now = Date.now()) {
+export async function answerFight(db, fight, player, accept, now = Date.now(), arcadeRules = false) {
   if (fight.b !== player || fight.state !== "pending" || fight.deadline <= now) return null;
   const rules = JSON.parse(fight.rules);
+  const pairAllowed = arcadeRules ? `AND NOT EXISTS(SELECT 1 FROM mini_blocks x
+    WHERE (x.owner=fights.a AND x.other=fights.b) OR (x.owner=fights.b AND x.other=fights.a))` : "";
   return db.prepare(`UPDATE fights SET state=?, deadline=?, reason=?, finished_at=?
     WHERE id=? AND b=? AND state='pending' AND deadline>? AND (?=0 OR (
-      NOT EXISTS (SELECT 1 FROM players WHERE discord_id IN (a,b) AND moderated=1)
+      NOT EXISTS (SELECT 1 FROM players WHERE discord_id IN (a,b) AND moderated=1) ${pairAllowed}
       AND (?=0 OR 2=(SELECT count(*) FROM currency_accounts WHERE player_id IN (a,b) AND balance>=?))))
     RETURNING *`).bind(accept ? "active" : "declined",now+rules.turnMs,accept ? null : "declined",
       accept ? null : now,fight.id,player,now,Number(accept),fight.wager,fight.wager).first();
@@ -131,21 +133,33 @@ export async function expireDue(db, now = Date.now()) {
   }
 }
 
-export async function joinQueue(db,{id,guild,player,mode,theme,now = Date.now()}) {
+export async function joinQueue(db,{id,guild,player,mode,theme,arcadeRules = false,now = Date.now()}) {
   const prior = await fightById(db,id,guild);
   if (prior) return prior;
-  await db.prepare(`INSERT INTO quick_queue SELECT ?,discord_id,?,? FROM players WHERE discord_id=? AND moderated=0
+  const ticket = db.prepare(`INSERT INTO quick_queue SELECT ?,discord_id,?,? FROM players WHERE discord_id=? AND moderated=0
     ON CONFLICT(guild_id,player_id) DO UPDATE SET mode=excluded.mode,expires_at=excluded.expires_at`)
-    .bind(guild,mode,now+defaultRules.challengeMs,player.discord_id).run();
-  const candidate = await db.prepare(`SELECT p.* FROM quick_queue q JOIN players p ON p.discord_id=q.player_id
+    .bind(guild,mode,now+defaultRules.challengeMs,player.discord_id);
+  const blocked = `NOT EXISTS(SELECT 1 FROM mini_blocks x
+    WHERE (x.owner=? AND x.other=q.player_id) OR (x.other=? AND x.owner=q.player_id))`;
+  if (arcadeRules) await db.batch([ticket,db.prepare(`INSERT INTO mini_queue_choices VALUES (?,?)
+    ON CONFLICT(player_id) DO UPDATE SET fighter_id=excluded.fighter_id`).bind(player.discord_id,fighterFor(player.character_id).id)]);
+  else await ticket.run();
+  const candidate = await db.prepare(`SELECT p.*${arcadeRules ? ", c.fighter_id AS queued_character" : ""}
+    FROM quick_queue q JOIN players p ON p.discord_id=q.player_id
+    ${arcadeRules ? "JOIN mini_queue_choices c ON c.player_id=q.player_id" : ""}
     WHERE q.guild_id=? AND q.mode=? AND q.expires_at>? AND q.player_id<>? AND p.moderated=0
-    ORDER BY q.expires_at,q.player_id LIMIT 1`).bind(guild,mode,now,player.discord_id).first();
+    ${arcadeRules ? "AND "+blocked : ""}
+    ORDER BY q.expires_at,q.player_id LIMIT 1`).bind(guild,mode,now,player.discord_id,
+      ...(arcadeRules ? [player.discord_id,player.discord_id] : [])).first();
   if (!candidate) return null;
-  const draft = await fightDraft({id,guild,a:candidate,b:player,mode,ranked:false,theme,now});
+  const challenger = arcadeRules ? {...candidate,character_id:candidate.queued_character} : candidate;
+  const draft = await fightDraft({id,guild,a:challenger,b:player,mode,ranked:false,theme,now});
+  const pairAllowed = arcadeRules ? `AND NOT EXISTS(SELECT 1 FROM mini_blocks x WHERE
+    (x.owner=? AND x.other=?) OR (x.other=? AND x.owner=?))` : "";
   await db.batch([
     insertFight(db,draft,"active",
-      `2=(SELECT count(*) FROM quick_queue WHERE guild_id=? AND mode=? AND expires_at>? AND player_id IN (?,?))`,
-      [guild,mode,now,draft.a,draft.b]),
+      `2=(SELECT count(*) FROM quick_queue WHERE guild_id=? AND mode=? AND expires_at>? AND player_id IN (?,?)) ${pairAllowed}`,
+      [guild,mode,now,draft.a,draft.b,...(arcadeRules ? [draft.a,draft.b,draft.a,draft.b] : [])]),
     db.prepare(`DELETE FROM quick_queue WHERE guild_id=? AND player_id IN (?,?) AND changes()=1`).bind(guild,draft.a,draft.b)
   ]);
   return fightById(db,id,guild);

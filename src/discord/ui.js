@@ -32,6 +32,8 @@ export const panel = (title,description,components = [menu],extra = {}) => ({
   embeds:[{title,description,color:0xb12b44,...extra}],components
 });
 
+const mention = id => /^\d{17,20}$/.test(id) ? `<@${id}>` : "Arcade player";
+
 function bar(hp,max) {
   const count = Math.ceil(8*hp/max);
   return `${"▰".repeat(count)}${"▱".repeat(8-count)}  **${hp}/${max} HP**`;
@@ -45,14 +47,14 @@ export function fightCard(fight,rounds = [],intro = "",origin) {
   const mode = fight.mode==="manual" ? "Manual" : "Automated";
   const terminal = !["pending","active"].includes(fight.state);
   const lines = [
-    `**Side A** · ${safe(a.displayName)} · <@${fight.a}>\n${bar(fight.hp_a,rules.startingHealth)}`,
-    `**Side B** · ${safe(b.displayName)} · <@${fight.b}>\n${bar(fight.hp_b,rules.startingHealth)}`,
+    `**Side A** · ${safe(a.displayName)} · ${mention(fight.a)}\n${bar(fight.hp_a,rules.startingHealth)}`,
+    `**Side B** · ${safe(b.displayName)} · ${mention(fight.b)}\n${bar(fight.hp_b,rules.startingHealth)}`,
     `${mode} · ${fight.ranked ? "Competitive" : "Friendly"}${fight.wager ? ` · ${fight.wager} credits per player` : ""}`,
     latest ? `**Exchange ${latest.round}** · ${positionLabel(latest.pick_a)} / ${positionLabel(latest.pick_b)}\n${discordText(latest.narration)}` : intro
   ];
   const buttons = [];
   if (fight.state==="pending") {
-    lines.push(`<@${fight.b}> has until ${timestamp(fight.deadline)} to answer.`);
+    lines.push(`${mention(fight.b)} has until ${timestamp(fight.deadline)} to answer.`);
     buttons.push(row(button("Accept",`answer:${fight.id}:yes`,3),button("Decline",`answer:${fight.id}:no`,4)));
   }
   if (fight.state==="active") {
@@ -65,7 +67,7 @@ export function fightCard(fight,rounds = [],intro = "",origin) {
     }
   }
   if (terminal) {
-    lines.push(`**${names[fight.reason] ?? fight.state}**${fight.winner ? ` · <@${fight.winner}> wins` : ""}`);
+    lines.push(`**${names[fight.reason] ?? fight.state}**${fight.winner ? ` · ${mention(fight.winner)} wins` : ""}`);
   }
   const secondary = [button("Matchup",`matchup:${fight.id}`)];
   if (rounds.length) secondary.push(button("Battle log",`log:${fight.id}:0`));
@@ -84,7 +86,7 @@ export function matchupPanel(fight,origin) {
     const fighter = fighterFor(id);
     return {
       title:safe(fighter.displayName),color:0xb12b44,
-      description:`Side ${index===0 ? "A" : "B"} · <@${player}>`,
+      description:`Side ${index===0 ? "A" : "B"} · ${mention(player)}`,
       fields:positions.map(category=>({
         name:positionLabel(category),value:safe(fighter.moves[category].name)
       })),

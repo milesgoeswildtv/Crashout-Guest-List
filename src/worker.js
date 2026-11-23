@@ -1,3 +1,4 @@
+import { miniApp, expireMiniApp } from "./miniapp/api.js";
 import { verifyKey } from "discord-interactions";
 import { dispatch } from "./discord/guest-list.js";
 import { reply } from "./discord/ui.js";
@@ -35,7 +36,12 @@ function logError(event,error) {
 export default {
   async fetch(request,env,ctx) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/miniapp/")) return miniApp(request,env);
     if (request.method==="GET") {
+      if (["/arcade","/arcade/"].includes(url.pathname)) {
+        url.pathname = "/arcade/index.html";
+        return Response.redirect(url,302);
+      }
       if (url.pathname.startsWith("/roster/")) return new Response("Artwork unavailable",{status:404});
       return new Response("CRASHØUT GUEST ŁIST is online.");
     }
@@ -79,6 +85,7 @@ export default {
   async scheduled(_event,env) {
     const db = env.DB.withSession("first-primary");
     await expireDue(db);
+    if (env.MINIAPP_PUBLIC_ORIGIN) await expireMiniApp(db);
     await db.prepare("DELETE FROM quick_queue WHERE expires_at<=?").bind(Date.now()).run();
     await db.prepare("UPDATE tournaments SET state='closed' WHERE state='open' AND entry_ends<=?").bind(Date.now()).run();
     const {results} = await db.prepare("SELECT * FROM tournaments WHERE state='active' ORDER BY started_at LIMIT 25").all();

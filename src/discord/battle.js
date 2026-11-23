@@ -1,3 +1,4 @@
+import { arena as arcadeGuild, eligible } from "../miniapp/arena.js";
 import { getPlayer } from "../game/players.js";
 import { getTheme } from "../themes/index.js";
 import { entrance } from "../game/narration.js";
@@ -46,6 +47,12 @@ export async function battle(c,action,id,value,last) {
   }
   if (action==="legacy") return bridgeLegacy(c,id,value==="yes");
   let fight = await fightById(c.db,id,c.guild);
+  if (!fight && /^[a-f0-9-]{32,90}$/.test(id ?? "")) {
+    const crossPlatform = await fightById(c.db,id,arcadeGuild);
+    if (crossPlatform && !crossPlatform.b.startsWith("bot:") && [crossPlatform.a,crossPlatform.b].includes(c.user.id)
+        && await c.db.prepare("SELECT player_id FROM mini_identities WHERE provider='discord' AND subject=? AND player_id=?")
+          .bind(c.user.id,c.user.id).first()) fight = crossPlatform;
+  }
   if (!fight && action==="details") return legacyDetails(c,id);
   if (!fight) return reply("This match is unavailable in this server.");
   const participant = [fight.a,fight.b].includes(c.user.id);
@@ -56,7 +63,9 @@ export async function battle(c,action,id,value,last) {
   fight = await expireFight(c.db,fight);
   if (fight.state !== initial.state || fight.round !== initial.round) c.background(fight.id);
   if (action==="answer") {
-    const accepted = await answerFight(c.db,fight,c.user.id,value==="yes");
+    const arcade = fight.guild_id===arcadeGuild;
+    if (arcade && value==="yes" && !await eligible(c.db,c.user.id,fight.a)) return reply("The arcade challenger is unavailable.");
+    const accepted = await answerFight(c.db,fight,c.user.id,value==="yes",Date.now(),arcade);
     if (!accepted) return reply("This callout expired, was already handled, or one player is ineligible or short on credits.");
     c.background(accepted.id);
     return update(cardFor(accepted,[],accepted.state==="active" ? getTheme(accepted.theme).opening({name:"Side A"},{name:"Side B"}) : ""));
@@ -80,7 +89,7 @@ export async function battle(c,action,id,value,last) {
     if (fight.state!=="active" || fight.mode!=="manual") return reply("Only active manual fights can be forfeited.");
     if (value!=="yes") return reply(panel("Forfeit this fight?","Your opponent wins. Any reserved wager goes to them.",
       [row(button("Confirm forfeit",`concede:${id}:yes`,4),button("Back to fight",`details:${id}`))]));
-    const result = await concedeFight(c.db,id,c.guild,c.user.id);
+    const result = await concedeFight(c.db,id,fight.guild_id,c.user.id);
     if (!result) return reply("The fight has already moved on.");
     c.background(id);
     return update(cardFor(result,await fightRounds(c.db,id)));

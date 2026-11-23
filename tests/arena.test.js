@@ -370,3 +370,100 @@ test("every roster artwork reference points to a versioned local WebP",()=>{
     }
   }
 });
+
+test("Telegram Web App data authenticates once and forged or stale data is rejected",async()=>{
+  const {createHmac} = await import("node:crypto");
+  const {checkTelegram} = await import("../src/miniapp/auth.js");
+  const {miniApp} = await import("../src/miniapp/api.js");
+  const db=database();
+  const origin="https://arcade.example";
+  const token="telegram-local-verification-fixture";
+  const secret=createHmac("sha256","WebAppData").update(token).digest();
+  function init(user,seconds=Math.floor(Date.now()/1000),query="signed") {
+    const values=new URLSearchParams({user:JSON.stringify(user),auth_date:String(seconds),query_id:query});
+    values.sort();
+    const hash=createHmac("sha256",secret).update([...values].map(x=>x.join("=")).join("\n")).digest("hex");
+    values.set("hash",hash);
+    return values.toString();
+  }
+  const fresh=init({id:901,first_name:"Riot"});
+  assert.equal((await checkTelegram(fresh,token)).subject,"901");
+  await assert.rejects(checkTelegram(fresh.replace("Riot","Other"),token),{code:"telegram_invalid"});
+  await assert.rejects(checkTelegram(init({id:901},1),token),{code:"telegram_expired"});
+  const env={MINIAPP_PUBLIC_ORIGIN:origin,TELEGRAM_BOT_TOKEN:token,DB:{withSession:()=>db}};
+  const call=(route,body,cookie,from=origin)=>miniApp(new Request(origin+"/api/miniapp"+route,{
+    method:body ? "POST":"GET",headers:{origin:from,...(body?{"content-type":"application/json"}:{}),...(cookie?{cookie}:{})},
+    body:body ? JSON.stringify(body):undefined
+  }),env);
+  assert.equal((await call("/auth/telegram",{initData:fresh},null,"https://elsewhere.example")).status,403);
+  const response=await call("/auth/telegram",{initData:fresh});
+  assert.equal(response.status,200);
+  const cookie=response.headers.get("set-cookie").split(";")[0];
+  assert.match(response.headers.get("set-cookie"),/HttpOnly.*Secure/);
+  assert.equal((await call("/auth/telegram",{initData:fresh})).status,409);
+  const session=await (await call("/session",null,cookie)).json();
+  assert.equal(session.profile.name,"Riot");
+  assert.match(session.profile.id,/^mini:/);
+  assert.deepEqual(session.profile.linked,["telegram"]);
+  const wrong=await call("/auth/telegram",{link:true,initData:init({id:902},undefined,"different")},cookie);
+  assert.equal(wrong.status,409);
+});
+
+test("hybrid tournament persists automatic opening rounds and manual championship rounds",async()=>{
+  const db=database();
+  const entrants=await players(db,6);
+  await register(db,{id:"extra-a",username:"Extra A"},"Extra A");
+  await register(db,{id:"extra-b",username:"Extra B"},"Extra B");
+  const people=[...entrants.map(p=>p.discord_id),"extra-a","extra-b"];
+  const id="hybrid-rounds";
+  let event=await createEvent(db,{id,guild,owner:people[0],name:"Hybrid",description:"Rules",sponsor:"Guest List",
+    mode:"automated",hybrid:true,capacity:8,hours:24,third:true});
+  assert.equal(await changeEventState(db,event,people[0],"open","hybrid-open"),true);
+  event=await eventById(db,guild,id);
+  for(const id of people) assert.ok(await enterEvent(db,event,id));
+  assert.equal(await changeEventState(db,event,people[0],"close","hybrid-close"),true);
+  assert.equal(await startEvent(db,await eventById(db,guild,id),people[0],"hybrid-start"),true);
+  const phases=(await db.prepare(`SELECT b.round,m.mode,count(*) AS quantity FROM tournament_brackets b
+    JOIN mini_tournament_round_modes m ON m.bracket_id=b.id WHERE b.tournament_id=? GROUP BY b.round,m.mode ORDER BY b.round`).bind(id).all()).results;
+  assert.deepEqual(phases.map(x=>[x.round,x.mode,x.quantity]),[[1,"automated",4],[2,"manual",2],[3,"manual",2]]);
+  await syncEvent(db,await eventById(db,guild,id));
+  const matches=(await db.prepare("SELECT mode,count(*) AS quantity FROM fights WHERE guild_id=? GROUP BY mode").bind(guild).all()).results;
+  assert.deepEqual(matches.map(x=>[x.mode,x.quantity]),[["automated",4]]);
+});
+
+test("verified Discord identities can resume an arcade match without creating a second combat record",async()=>{
+  const {createMatch, arena, fightAction} = await import("../src/miniapp/arena.js");
+  const db=database();
+  const [discord,spectator]=await players(db);
+  const telegram="mini:telegram-synthetic";
+  await register(db,{id:telegram,username:"Arena fighter"},"Arena fighter");
+  await db.prepare("INSERT INTO mini_identities VALUES ('discord',?,?,?)").bind(discord.discord_id,discord.discord_id,1).run();
+  await db.prepare("INSERT INTO mini_identities VALUES ('telegram',?,?,?)").bind("123",telegram,1).run();
+  const created=await createMatch(db,await getPlayer(db,telegram),{
+    kind:"target",key:crypto.randomUUID(),mode:"manual",opponent:discord.discord_id
+  });
+  const component=(player,custom_id)=>dispatch({db,user:user(player),guild,operators:[],defer:()=>{},background:()=>{},
+    i:{id:"112222222222222222",type:3,data:{custom_id}}});
+  assert.match((await component(spectator.discord_id,`moves:${created.fight}:1`)).data.content,/unavailable/);
+  assert.equal((await component(discord.discord_id,`answer:${created.fight}:yes`)).type,7);
+  let fight=await fightById(db,created.fight,arena);
+  const pending=await fightAction(db,fight,telegram,{action:"lock",round:1,move:"LOW"});
+  assert.equal(pending.ownPick,"LOW");
+  assert.equal(pending.rounds.length,0);
+  await component(discord.discord_id,`lock:${created.fight}:1:HIGH`);
+  fight=await fightById(db,created.fight,arena);
+  assert.deepEqual([fight.hp_a,fight.hp_b,fight.round],[50,75,2]);
+});
+
+test("arcade queue respects blocks and preserves the queued fighter",async()=>{
+  const {createMatch, arena}=await import("../src/miniapp/arena.js");
+  const db=database(),[a,b]=await players(db);
+  const queue=(p,fighter)=>createMatch(db,p,{kind:"queue",key:crypto.randomUUID(),mode:"manual",fighter});
+  await db.prepare("INSERT INTO mini_blocks VALUES (?,?)").bind(a.discord_id,b.discord_id).run();
+  assert.equal((await queue(a,"slot-02")).queued,true);
+  assert.equal((await queue(b,"slot-06")).queued,true);
+  await db.prepare("DELETE FROM mini_blocks WHERE owner=?").bind(a.discord_id).run();
+  const matched=await queue(b,"slot-06");
+  const f=await fightById(db,matched.fight,arena);
+  assert.deepEqual([f.a_character,f.b_character],["slot-02","slot-06"]);
+});

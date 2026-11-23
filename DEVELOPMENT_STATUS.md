@@ -33,3 +33,7 @@
 - The isolated preview uses a synthetic signing key. It does not exercise Discord’s live app credentials or production Cron. Local timeout behavior is covered by tests.
 - Current roster review uses 18 provided artworks and a text-only card for the remaining three fighters. Approved gameplay animations and character-specific cosmetics are pending.
 - Non-cash prize approvals record the recipient. Delivery is handled by the organizer.
+
+## Telegram Mini App
+
+The implementation adds an opt-in arcade API, React frontend, and additive D1 identity and tournament tables. See the [Mini App checklist and verification scope](docs/TELEGRAM_MINI_APP.md). Production Discord remains on its existing deployment.
