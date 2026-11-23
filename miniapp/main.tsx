@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { createRoot } from "react-dom/client";
-import { Activity, ArrowDownLeft, ArrowRight, ArrowUpRight, AudioLines, Bell, ChevronRight, CircleHelp, Coins, Crosshair, Eye, Gamepad2, Globe, IdCard, Radio, Settings2, ShieldCheck, Skull, Swords, Trophy, User, Users, Volume2, VolumeX } from "lucide-react";
+import { Activity, ArrowDownLeft, ArrowRight, ArrowUpRight, AudioLines, Bell, ChevronRight, CircleHelp, Coins, Crosshair, Eye, Globe, IdCard, Settings2, ShieldCheck, Skull, Swords, Trophy, User, Users, Volume2, VolumeX } from "lucide-react";
 import { api, useRead } from "./api";
 import { FightScreen, Sprite } from "./arena";
 import { ActiveScreen, CreateEventScreen, CreateScreen, EventScreen, FighterScreen, Header, JoinScreen, RosterScreen, SpectateScreen, Tournaments } from "./screens";
@@ -45,13 +45,12 @@ function Auth({config,fighters,session,started,onStart,notice,setNotice}:{
     if (busy) return;
     setBusy(true);setNotice("");
     try {
-      if (provider==="telegram") {
-        if (telegram()?.initData) await api("/auth/telegram",{initData:telegram()?.initData});
-        else if (config?.botUsername) {window.location.assign(`https://t.me/${config.botUsername}?startapp`);return;}
-        else {setNotice("Open the configured bot in Telegram to continue.");return;}
-      } else if (provider==="discord") {
-        const result=await api<{authorize:string}>("/auth/discord",{});window.location.assign(result.authorize);return;
-      } else await api("/auth/development",{player:value});
+      if (provider==="network") {
+        const result=await api<{authorize:string}>("/auth/network",{});
+        window.location.assign(result.authorize);
+        return;
+      }
+      await api("/auth/development",{player:value});
       await session();
     } catch(e){setNotice(e instanceof Error?e.message:"Sign-in failed.");}
     finally{setBusy(false);}
@@ -67,9 +66,12 @@ function Auth({config,fighters,session,started,onStart,notice,setNotice}:{
     {started && <section className="auth-grid" aria-label="Sign in options">
       <div><span className="eyebrow">PLAYER CHECK-IN</span><h2>GET IN THE ROOM.</h2><p>Sign in to save your fighter and enter a match.</p></div>
       <div className="auth-options">
-        <button className="primary" disabled={!config?.telegram || busy} onClick={()=>login("telegram")}><Radio/> Continue with Telegram <ArrowRight/></button>
-        <button disabled={!config?.discord || busy} onClick={()=>login("discord")}><Gamepad2/> Continue with Discord {!config?.discord && <small>Setup pending</small>}</button>
-        <button disabled><Globe/> Continue with CRASHØUT Network <small>Setup pending</small></button>
+        <button className="primary" disabled={!config?.networkSignIn || busy} onClick={()=>login("network")}>
+          <Globe/> Sign in with CrashØut Network <ArrowRight/>
+        </button>
+        {config?.networkSignIn && <button disabled={busy} onClick={()=>login("network")}>Sign up with CrashØut Network</button>}
+        {config && !config.networkSignIn && <p className="muted">Network sign-in is awaiting setup.</p>}
+        {config?.telegram && config.botUsername && <a href={`https://t.me/${config.botUsername}?startapp`}>Play in Telegram</a>}
         {config?.development && <div className="control-panel"><p className="eyebrow">LOCAL DEVELOPMENT</p><div className="action-row">
           <button disabled={busy} onClick={()=>login("development","player-one")}>Local player one</button>
           <button disabled={busy} onClick={()=>login("development","player-two")}>Local player two</button>
@@ -159,12 +161,7 @@ function Settings({profile,config,prefs,setPrefs,back,logout,change,report,refre
           <label>Display name<input value={name} onChange={e=>setName(e.target.value)} minLength={2} maxLength={40}/></label><button>Save name</button></form>}
         <label className="toggle"><input type="checkbox" checked={profile.discoverable}
           onChange={e=>void change("/privacy",{discoverable:e.target.checked})}/> Allow display-name search</label>
-        {config.telegram && telegram()?.initData && !profile.linked.includes("telegram") && <button onClick={()=>change("/auth/telegram",{link:true,initData:telegram()?.initData})}>Link Telegram</button>}
-        {config.discord && !profile.linked.includes("discord") && <button onClick={async()=>{
-          try{const r=await api<{authorize:string}>("/auth/discord",{link:true});location.assign(r.authorize);}catch(e){report(String(e));}
-        }}>Link Discord</button>}
-        {profile.linked.length>1 && profile.linked.filter(p=>p!=="development").map(p=><button key={p} onClick={()=>void change("/links/unlink",{provider:p})}>Unlink {p}</button>)}
-        <p className="muted">Network linking is pending. Sign in to a different verified account to access its separate record.</p>
+        {profile.linked.includes("network") && <a href={config.network+"#account"}>Manage Network sign-in methods</a>}
       </fieldset>
       <fieldset><legend>Player safety</legend>
         {profile.blocks.map(p=><div className="action-row" key={p.id}><span>{p.name}</span><button onClick={async()=>{
@@ -203,7 +200,7 @@ function App() {
   const [config,setConfig]=useState<Config|null>(null);
   const [fighters,setFighters]=useState<Fighter[]>([]);
   const [started,setStarted]=useState(()=>sessionStorage.getItem("arcade-intro")==="yes" || query.has("auth"));
-  const [notice,setNotice]=useState(query.has("auth")?"Discord sign-in needs another attempt.":"");
+  const [notice,setNotice]=useState(query.has("auth")?"Restart CrashØut Network sign-in to try again.":"");
   const [pref,setPref]=useState(readPrefs);
   const [route,setRoute]=useState<Route>(sharedFight ? {screen:"arena",id:sharedFight}:startCode ? {screen:"join",code:startCode}:{screen:"lobby"});
   const [trail,setTrail]=useState<Route[]>([]);
@@ -258,12 +255,8 @@ function App() {
         const [settings,roster]=await Promise.all([api<Config>("/config"),api<{fighters:Fighter[]}>("/roster")]);
         if (!open) return;
         setConfig(settings);setFighters(roster.fighters);
-        if (!settings.telegram && !settings.discord && !settings.development) return;
-        let response=await api<{profile:Profile|null}>("/session");
-        if (!response.profile && settings.telegram && telegram()?.initData) {
-          await api("/auth/telegram",{initData:telegram()?.initData});
-          response=await api<{profile:Profile|null}>("/session");
-        }
+        if (!settings.networkSignIn && !settings.development) return;
+        const response=await api<{profile:Profile|null}>("/session");
         if (open) setProfile(response.profile);
       } catch(e) {if(open)setNotice(e instanceof Error?e.message:"The arcade is temporarily unavailable.");}
       finally{if(open)setAuthLoading(false);}

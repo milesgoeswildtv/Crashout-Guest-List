@@ -3,7 +3,7 @@ export type Clip = { kind:"gif";src:string } | {
   kind:"sheet";src:string;frames:number;columns:number;width:number;height:number;fps:number
 };
 export type Fighter = { id:string;name:string;weapon:string|null;biography:string|null;portrait:string|null;fullBody:string|null;animation:Partial<Record<"idle"|"HIGH"|"MID"|"LOW",Clip>>|null;mirrorSafe:boolean;moves:Move[] };
-export type Config = { development:boolean;telegram:boolean;discord:boolean;network:string;networkSignIn:boolean;botUsername:string|null;wagers:false;feed:false };
+export type Config = { development:boolean;telegram:boolean;network:string;networkSignIn:boolean;botUsername:string|null;wagers:false;feed:false };
 export type RecordStats = { played:number;wins:number;losses:number;draws:number;knockouts:number;crowns:number };
 export type Profile = { id:string;name:string;avatar:string|null;fighter:string|null;credits:number;stats:RecordStats;
   recent:{id:string;mode:string;reason:string|null}[];favorites:string[];linked:string[];cosmetics:{name:string;equipped:number}[];

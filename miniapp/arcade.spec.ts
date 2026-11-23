@@ -17,7 +17,8 @@ test("responsive intro, roster, equipment and real bot exchanges",async({page},i
   await expect(page.getByRole("heading",{name:/CRASHØUT GUEST ŁIST/})).toBeVisible();
   if(capture) await page.screenshot({path:join(capture,`${info.project.name}-entry.png`),fullPage:true,animations:"disabled"});
   await page.getByRole("button",{name:"START",exact:true}).click();
-  await expect(page.getByRole("button",{name:/Continue with CRASHØUT Network/i})).toBeDisabled();
+  await expect(page.getByRole("button",{name:/Sign in with CrashØut Network/i})).toBeDisabled();
+  await expect(page.getByRole("button",{name:/Continue with (Discord|Telegram)/i})).toHaveCount(0);
   await page.getByRole("button",{name:"Local player one"}).click();
   await expect(page.getByRole("heading",{name:/WELCOME TO/})).toBeVisible();
   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

@@ -371,42 +371,23 @@ test("every roster artwork reference points to a versioned local WebP",()=>{
   }
 });
 
-test("Telegram Web App data authenticates once and forged or stale data is rejected",async()=>{
-  const {createHmac} = await import("node:crypto");
-  const {checkTelegram} = await import("../src/miniapp/auth.js");
+test("Guest Łist’s site rejects Telegram account entry even with bot configuration", async () => {
   const {miniApp} = await import("../src/miniapp/api.js");
-  const db=database();
-  const origin="https://arcade.example";
-  const token="telegram-local-verification-fixture";
-  const secret=createHmac("sha256","WebAppData").update(token).digest();
-  function init(user,seconds=Math.floor(Date.now()/1000),query="signed") {
-    const values=new URLSearchParams({user:JSON.stringify(user),auth_date:String(seconds),query_id:query});
-    values.sort();
-    const hash=createHmac("sha256",secret).update([...values].map(x=>x.join("=")).join("\n")).digest("hex");
-    values.set("hash",hash);
-    return values.toString();
-  }
-  const fresh=init({id:901,first_name:"Riot"});
-  assert.equal((await checkTelegram(fresh,token)).subject,"901");
-  await assert.rejects(checkTelegram(fresh.replace("Riot","Other"),token),{code:"telegram_invalid"});
-  await assert.rejects(checkTelegram(init({id:901},1),token),{code:"telegram_expired"});
-  const env={MINIAPP_PUBLIC_ORIGIN:origin,TELEGRAM_BOT_TOKEN:token,DB:{withSession:()=>db}};
-  const call=(route,body,cookie,from=origin)=>miniApp(new Request(origin+"/api/miniapp"+route,{
-    method:body ? "POST":"GET",headers:{origin:from,...(body?{"content-type":"application/json"}:{}),...(cookie?{cookie}:{})},
-    body:body ? JSON.stringify(body):undefined
+  const {digest} = await import("../src/miniapp/auth.js");
+  const db = database();
+  const origin = "https://arcade.example";
+  const env = {MINIAPP_PUBLIC_ORIGIN:origin, TELEGRAM_BOT_TOKEN:"fixture-bot-token", DB:{withSession:()=>db}};
+  const attempt = await miniApp(new Request(origin+"/api/miniapp/auth/telegram", {
+    method:"POST", headers:{origin,"content-type":"application/json"}, body:JSON.stringify({initData:"fixture"})
   }),env);
-  assert.equal((await call("/auth/telegram",{initData:fresh},null,"https://elsewhere.example")).status,403);
-  const response=await call("/auth/telegram",{initData:fresh});
-  assert.equal(response.status,200);
-  const cookie=response.headers.get("set-cookie").split(";")[0];
-  assert.match(response.headers.get("set-cookie"),/HttpOnly.*Secure/);
-  assert.equal((await call("/auth/telegram",{initData:fresh})).status,409);
-  const session=await (await call("/session",null,cookie)).json();
-  assert.equal(session.profile.name,"Riot");
-  assert.match(session.profile.id,/^mini:/);
-  assert.deepEqual(session.profile.linked,["telegram"]);
-  const wrong=await call("/auth/telegram",{link:true,initData:init({id:902},undefined,"different")},cookie);
-  assert.equal(wrong.status,409);
+  assert.equal(attempt.status,404);
+  assert.equal(attempt.headers.get("set-cookie"),null);
+  const raw = "a".repeat(64);
+  await register(db,{id:"legacy-player",username:"Legacy"},"Legacy");
+  await db.prepare("INSERT INTO mini_identities VALUES (?, ?, ?, ?)").bind("telegram","123","legacy-player",Date.now()).run();
+  await db.prepare("INSERT INTO mini_sessions VALUES (?, ?, ?, ?)").bind(await digest(raw),"legacy-player","telegram",Date.now()+60000).run();
+  const session = await miniApp(new Request(origin+"/api/miniapp/session",{headers:{cookie:"guest_list_session="+raw}}),env);
+  assert.deepEqual(await session.json(),{profile:null});
 });
 
 test("hybrid tournament persists automatic opening rounds and manual championship rounds",async()=>{
@@ -466,4 +447,80 @@ test("arcade queue respects blocks and preserves the queued fighter",async()=>{
   const matched=await queue(b,"slot-06");
   const f=await fightById(db,matched.fight,arena);
   assert.deepEqual([f.a_character,f.b_character],["slot-02","slot-06"]);
+});
+
+test("Network sign-in verifies the OAuth proof and reuses the same game account", async () => {
+  const { miniApp } = await import("../src/miniapp/api.js");
+  const { exportJWK, generateKeyPair, SignJWT } = await import("jose");
+  const origin = "https://arcade.example.test";
+  const issuer = "https://qcmfnkuyinhfdxnuvneb.supabase.co/auth/v1";
+  const subject = crypto.randomUUID();
+  const db = database();
+  const env = {
+    DB:{withSession:()=>db}, MINIAPP_PUBLIC_ORIGIN:origin,
+    NETWORK_OIDC_CLIENT_ID:"fixture-guest-list",NETWORK_OIDC_CLIENT_SECRET:"fixture-secret"
+  };
+  const { publicKey, privateKey } = await generateKeyPair("ES256",{extractable:true});
+  const jwk = {...await exportJWK(publicKey),kid:"test-network",alg:"ES256"};
+  let pending, wrongNonce = false, wrongAudience = false;
+  const actualFetch = globalThis.fetch;
+  globalThis.fetch = async (url, request) => {
+    if (String(url)===issuer+"/.well-known/jwks.json") return Response.json({keys:[jwk]});
+    assert.equal(String(url), issuer+"/oauth/token");
+    assert.equal(request.body.get("redirect_uri"), origin+"/api/miniapp/auth/network/callback");
+    assert.equal(request.headers.authorization, "Basic "+btoa("fixture-guest-list:fixture-secret"));
+    assert.equal(await (async()=>{
+      const verifier=new TextEncoder().encode(request.body.get("code_verifier"));
+      const hash=await crypto.subtle.digest("SHA-256",verifier);
+      return Buffer.from(hash).toString("base64url");
+    })(),pending.searchParams.get("code_challenge"));
+    return Response.json({id_token:await new SignJWT({name:"Network Fighter",nonce:wrongNonce ? "wrong" : pending.searchParams.get("nonce")})
+      .setProtectedHeader({alg:"ES256",kid:"test-network"}).setSubject(subject).setIssuer(issuer)
+      .setAudience(wrongAudience ? "other-client" : env.NETWORK_OIDC_CLIENT_ID).setIssuedAt().setExpirationTime("5m").sign(privateKey)});
+  };
+
+  function call(path, body, cookie) {
+    const headers = cookie ? {cookie} : {};
+    if (body) Object.assign(headers,{origin,"content-type":"application/json"});
+    return miniApp(new Request(origin+"/api/miniapp"+path,{
+      method:body ? "POST" : "GET", headers, body:body ? JSON.stringify(body) : undefined
+    }),env);
+  }
+  async function flow() {
+    const start = await call("/auth/network",{});
+    assert.equal(start.status,200);
+    pending = new URL((await start.json()).authorize);
+    assert.equal(pending.searchParams.get("code_challenge_method"),"S256");
+    return ["/auth/network/callback?code=test&state="+pending.searchParams.get("state"),
+      start.headers.get("set-cookie").split(";")[0]];
+  }
+  try {
+    assert.equal((await call("/auth/discord",{})).status,401);
+    wrongNonce = true;
+    const [badNonce, nonceCookie] = await flow();
+    assert.match((await call(badNonce,null,nonceCookie)).headers.get("location"),/auth=retry/);
+    wrongNonce = false;
+    wrongAudience = true;
+    const [badAudience, audienceCookie] = await flow();
+    assert.match((await call(badAudience,null,audienceCookie)).headers.get("location"),/auth=retry/);
+    wrongAudience = false;
+
+    const [callback, stateCookie] = await flow();
+    assert.match((await call(callback,null,"guest_list_network_state=wrong")).headers.get("location"),/auth=retry/);
+    const complete = await call(callback,null,stateCookie);
+    assert.equal(complete.headers.get("location"),"/arcade/index.html");
+    const sessionCookie = complete.headers.getSetCookie()[0].split(";")[0];
+    const first = (await (await call("/session",null,sessionCookie)).json()).profile;
+    assert.equal(first.name,"Network Fighter");
+    assert.deepEqual(first.linked,["network"]);
+    assert.match((await call(callback,null,stateCookie)).headers.get("location"),/auth=retry/);
+    const [again, againCookie] = await flow();
+    const signedAgain = await call(again,null,againCookie);
+    const secondCookie = signedAgain.headers.getSetCookie()[0].split(";")[0];
+    const second = (await (await call("/session",null,secondCookie)).json()).profile;
+    assert.equal(first.id,second.id);
+    assert.equal(await db.prepare("SELECT count(*) FROM mini_network_accounts").first("count(*)"),1);
+  } finally {
+    globalThis.fetch = actualFetch;
+  }
 });
