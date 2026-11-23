@@ -18,6 +18,7 @@
   "dependencies": {
     "discord-interactions": "^4.3.0",
     "discord.js": "^14.22.1",
+    "jose": "6.2.3",
     "lucide-react": "^1.78.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

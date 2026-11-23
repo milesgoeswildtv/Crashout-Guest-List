@@ -467,3 +467,79 @@ test("arcade queue respects blocks and preserves the queued fighter",async()=>{
   const f=await fightById(db,matched.fight,arena);
   assert.deepEqual([f.a_character,f.b_character],["slot-02","slot-06"]);
 });
+
+test("Network sign-in verifies the OAuth proof and reuses the same game account", async () => {
+  const { miniApp } = await import("../src/miniapp/api.js");
+  const { exportJWK, generateKeyPair, SignJWT } = await import("jose");
+  const origin = "https://arcade.example.test";
+  const issuer = "https://qcmfnkuyinhfdxnuvneb.supabase.co/auth/v1";
+  const subject = crypto.randomUUID();
+  const db = database();
+  const env = {
+    DB:{withSession:()=>db}, MINIAPP_PUBLIC_ORIGIN:origin,
+    NETWORK_OIDC_CLIENT_ID:"fixture-guest-list",NETWORK_OIDC_CLIENT_SECRET:"fixture-secret"
+  };
+  const { publicKey, privateKey } = await generateKeyPair("ES256",{extractable:true});
+  const jwk = {...await exportJWK(publicKey),kid:"test-network",alg:"ES256"};
+  let pending, wrongNonce = false, wrongAudience = false;
+  const actualFetch = globalThis.fetch;
+  globalThis.fetch = async (url, request) => {
+    if (String(url)===issuer+"/.well-known/jwks.json") return Response.json({keys:[jwk]});
+    assert.equal(String(url), issuer+"/oauth/token");
+    assert.equal(request.body.get("redirect_uri"), origin+"/api/miniapp/auth/network/callback");
+    assert.equal(request.headers.authorization, "Basic "+btoa("fixture-guest-list:fixture-secret"));
+    assert.equal(await (async()=>{
+      const verifier=new TextEncoder().encode(request.body.get("code_verifier"));
+      const hash=await crypto.subtle.digest("SHA-256",verifier);
+      return Buffer.from(hash).toString("base64url");
+    })(),pending.searchParams.get("code_challenge"));
+    return Response.json({id_token:await new SignJWT({name:"Network Fighter",nonce:wrongNonce ? "wrong" : pending.searchParams.get("nonce")})
+      .setProtectedHeader({alg:"ES256",kid:"test-network"}).setSubject(subject).setIssuer(issuer)
+      .setAudience(wrongAudience ? "other-client" : env.NETWORK_OIDC_CLIENT_ID).setIssuedAt().setExpirationTime("5m").sign(privateKey)});
+  };
+
+  function call(path, body, cookie) {
+    const headers = cookie ? {cookie} : {};
+    if (body) Object.assign(headers,{origin,"content-type":"application/json"});
+    return miniApp(new Request(origin+"/api/miniapp"+path,{
+      method:body ? "POST" : "GET", headers, body:body ? JSON.stringify(body) : undefined
+    }),env);
+  }
+  async function flow() {
+    const start = await call("/auth/network",{});
+    assert.equal(start.status,200);
+    pending = new URL((await start.json()).authorize);
+    assert.equal(pending.searchParams.get("code_challenge_method"),"S256");
+    return ["/auth/network/callback?code=test&state="+pending.searchParams.get("state"),
+      start.headers.get("set-cookie").split(";")[0]];
+  }
+  try {
+    assert.equal((await call("/auth/discord",{})).status,401);
+    wrongNonce = true;
+    const [badNonce, nonceCookie] = await flow();
+    assert.match((await call(badNonce,null,nonceCookie)).headers.get("location"),/auth=retry/);
+    wrongNonce = false;
+    wrongAudience = true;
+    const [badAudience, audienceCookie] = await flow();
+    assert.match((await call(badAudience,null,audienceCookie)).headers.get("location"),/auth=retry/);
+    wrongAudience = false;
+
+    const [callback, stateCookie] = await flow();
+    assert.match((await call(callback,null,"guest_list_network_state=wrong")).headers.get("location"),/auth=retry/);
+    const complete = await call(callback,null,stateCookie);
+    assert.equal(complete.headers.get("location"),"/arcade/index.html");
+    const sessionCookie = complete.headers.getSetCookie()[0].split(";")[0];
+    const first = (await (await call("/session",null,sessionCookie)).json()).profile;
+    assert.equal(first.name,"Network Fighter");
+    assert.deepEqual(first.linked,["network"]);
+    assert.match((await call(callback,null,stateCookie)).headers.get("location"),/auth=retry/);
+    const [again, againCookie] = await flow();
+    const signedAgain = await call(again,null,againCookie);
+    const secondCookie = signedAgain.headers.getSetCookie()[0].split(";")[0];
+    const second = (await (await call("/session",null,secondCookie)).json()).profile;
+    assert.equal(first.id,second.id);
+    assert.equal(await db.prepare("SELECT count(*) FROM mini_network_accounts").first("count(*)"),1);
+  } finally {
+    globalThis.fetch = actualFetch;
+  }
+});

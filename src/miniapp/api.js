@@ -1,5 +1,6 @@
-import { ApiError, beginDiscord, completeDiscord, developmentLogin, digest, getSession, limit,
-  localEnabled, sessionCookie, telegramLogin, unlink } from "./auth.js";
+import { ApiError, developmentLogin, digest, getSession, limit,
+  localEnabled, sessionCookie, telegramLogin } from "./auth.js";
+import { beginNetworkSignIn, completeNetworkSignIn, networkEnabled, networkFlowCookie } from "./network-auth.js";
 import { accessibleFight, arena, catalog, claimInvite, createMatch, fightAction,
   ownedInvite, previewInvite, proofFor, publicPlayers, snapshot } from "./arena.js";
 import { createTournament, eventDetails, eventList, manageEvent, openEventCode } from "./events.js";
@@ -41,7 +42,8 @@ async function profile(db,id,admin) {
   const [player,credits,stats,recent,favorites,links,cosmetics,ledger,privacy,blocks,starter] = await Promise.all([
     getPlayer(db,id),balance(db,id),totals(db,arena,id),history(db,arena,id),
     db.prepare("SELECT fighter_id FROM mini_libraries WHERE player_id=?").bind(id).all(),
-    db.prepare("SELECT provider FROM mini_identities WHERE player_id=?").bind(id).all(), inventory(db,id),
+    db.prepare(`SELECT provider FROM mini_identities WHERE player_id=?
+      UNION ALL SELECT 'network' FROM mini_network_accounts WHERE player_id=?`).bind(id,id).all(), inventory(db,id),
     db.prepare("SELECT delta,reason,created_at FROM currency_transactions WHERE player_id=? ORDER BY created_at DESC LIMIT 20").bind(id).all(),
     db.prepare("SELECT discoverable FROM mini_privacy WHERE player_id=?").bind(id).first("discoverable"),
     db.prepare(`SELECT p.display_name AS name,p.discord_id AS id FROM mini_blocks x JOIN players p ON p.discord_id=x.other WHERE x.owner=?`).bind(id).all(),
@@ -75,8 +77,7 @@ export async function miniApp(request,env) {
   const configured = development || url.protocol==="https:" && env.MINIAPP_PUBLIC_ORIGIN===url.origin;
   if (path==="/config" && method==="GET") return json({
     development,telegram:configured && Boolean(env.TELEGRAM_BOT_TOKEN),
-    discord:configured && Boolean(env.MINIAPP_DISCORD_CLIENT_ID && env.MINIAPP_DISCORD_CLIENT_SECRET),
-    network,wagers:false,feed:false,networkSignIn:false,botUsername:env.TELEGRAM_BOT_USERNAME ?? null
+    network,wagers:false,feed:false,networkSignIn:networkEnabled(env,url),botUsername:env.TELEGRAM_BOT_USERNAME ?? null
   });
   if (path==="/roster" && method==="GET") return json({fighters:catalog()});
   if (!configured) return json({error:"arcade_setup",message:"Arcade sign-in is awaiting host configuration."},503);
@@ -89,11 +90,11 @@ export async function miniApp(request,env) {
     const session = await getSession(db,request);
     const body = write ? await bodyOf(request) : {};
     if (path==="/session" && method==="GET" && !session) return json({profile:null});
-    if (path==="/auth/discord/callback" && method==="GET") {
-      const signed = await completeDiscord(db,env,request,url);
+    if (path==="/auth/network/callback" && method==="GET") {
+      const signed = await completeNetworkSignIn(db,env,request,url);
       const headers = new Headers({location:"/arcade/index.html","cache-control":"no-store"});
       headers.append("set-cookie",signed);
-      headers.append("set-cookie","guest_list_oauth=; Path=/api/miniapp/auth/discord; HttpOnly; SameSite=Lax; Secure; Max-Age=0");
+      headers.append("set-cookie",networkFlowCookie());
       return new Response(null,{status:303,headers});
     }
     if (path.startsWith("/auth/") && write) {
@@ -106,11 +107,9 @@ export async function miniApp(request,env) {
         if (body.link && !session) throw denied();
         return json({signedIn:true},200,{"set-cookie":await telegramLogin(db,env,request,body,body.link ? session.player_id : null)});
       }
-      if (path==="/auth/discord") {
-        if (body.link && !session) throw denied();
-        const data = await beginDiscord(db,env,url,body.link ? session : null);
-        return json({authorize:data.url},200,{"set-cookie":
-          `guest_list_oauth=${data.state}; Path=/api/miniapp/auth/discord; HttpOnly; SameSite=Lax; Secure; Max-Age=300`});
+      if (path==="/auth/network") {
+        const data = await beginNetworkSignIn(db,env,url);
+        return json({authorize:data.authorize},200,{"set-cookie":networkFlowCookie(data.state,300)});
       }
     }
     if (!session) throw denied();
@@ -123,13 +122,6 @@ export async function miniApp(request,env) {
     if (path==="/logout" && write) {
       await db.prepare("DELETE FROM mini_sessions WHERE token_hash=?").bind(session.token_hash).run();
       return json({profile:null},200,{"set-cookie":sessionCookie(request)});
-    }
-    if (path==="/links/unlink" && write) {
-      if (!["telegram","discord"].includes(body.provider) || body.provider===session.provider) {
-        throw new ApiError(409,"provider_active","Sign in with your other method before unlinking this one.");
-      }
-      await unlink(db,session,body.provider);
-      return json({profile:await profile(db,id,admin)});
     }
     if (path==="/profile" && write) {
       if (typeof body.name!=="string" || body.name.trim().length<2 || body.name.trim().length>40 ||
@@ -240,8 +232,9 @@ export async function miniApp(request,env) {
     }
     throw new ApiError(404,"route_missing","This arcade action is unavailable.");
   } catch (error) {
-    if (path==="/auth/discord/callback" && method==="GET") {
-      return Response.redirect(url.origin+"/arcade/index.html?auth=retry",303);
+    if (path==="/auth/network/callback" && method==="GET") {
+      return new Response(null,{status:303,headers:{location:"/arcade/index.html?auth=retry",
+        "set-cookie":networkFlowCookie(),"cache-control":"no-store"}});
     }
     if (error instanceof ApiError) return json({error:error.code,message:error.message},error.status);
     if (error instanceof RangeError) return json({error:"invalid_request",message:error.message},400);
@@ -256,6 +249,7 @@ export async function expireMiniApp(db) {
     db.prepare("DELETE FROM mini_sessions WHERE expires_at<=?").bind(now),
     db.prepare("DELETE FROM mini_auth_proofs WHERE expires_at<=?").bind(now),
     db.prepare("DELETE FROM mini_oauth WHERE expires_at<=?").bind(now),
+    db.prepare("DELETE FROM mini_network_oauth WHERE expires_at<=?").bind(now),
     db.prepare("DELETE FROM mini_limits WHERE expires_at<=?").bind(now),
     db.prepare("DELETE FROM mini_queue_requests WHERE expires_at<=?").bind(now)
   ]);

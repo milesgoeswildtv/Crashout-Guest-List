@@ -61,3 +61,11 @@ The importer prefers SVG when both source formats are supplied. It builds versio
 ## Telegram Mini App
 
 The arcade frontend lives under `miniapp/` and connects to the existing Worker at `/api/miniapp/`. See the [Mini App audit, local setup, release gates, and BotFather runbook](docs/TELEGRAM_MINI_APP.md).
+
+## Network web sign-in
+
+The arcade website uses CrashØut Network as its account provider. Telegram Mini App sessions still verify Telegram's signed launch data for the in-bot game. Discord interaction credentials authenticate the Discord bot.
+
+Apply the D1 migrations through `0008_network_sign_in.sql` to the target environment before deploying this Worker. Register a confidential OAuth client in the CrashØut project using the Worker origin's exact `/api/miniapp/auth/network/callback` URL. Configure `MINIAPP_PUBLIC_ORIGIN`, `NETWORK_OIDC_CLIENT_ID`, and the Worker secret `NETWORK_OIDC_CLIENT_SECRET` on that same deployment. The Network authorizes the player with a PKCE code and the Worker verifies the signed ID token before creating a local session. Repeat sign-in resolves the same fighter. Until the credentials are configured, the website shows the Network option as pending.
+
+After verifying the hosted exchange, remove the site's legacy Discord OAuth credentials where provisioned. Existing in-bot game credentials are managed separately.
