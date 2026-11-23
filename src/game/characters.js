@@ -17,7 +17,7 @@ function makeFighter(id) {
   }));
   return Object.freeze({
     name:`Slot ${slot}`, displayName:`Fighter ${slot} · temporary`,
-    personality:null, biography:null, description:manifest.placeholder.label,
+    personality:null, biography:null, description:definition ? null : manifest.placeholder.label,
     visualIdentity:null, palette:[], signatureOutfit:null, cosmeticCompatibility:["profile","universal"],
     availability:"free", ...definition,
     id, ageClassification:"adult", placeholder:!definition,
@@ -32,11 +32,11 @@ export const roster = Object.freeze([...characters.values()].filter(fighter=>fig
 export const character = id => characters.get(id);
 export const fighterFor = id => character(id) ?? roster[0];
 
-export function assetUrl(fighter,key) {
+export function assetUrl(fighter,key,origin = manifest.baseUrl) {
   const path = fighter.assets[key];
   if (!path) return null;
   try {
-    const url = manifest.baseUrl ? new URL(path,manifest.baseUrl) : new URL(path);
+    const url = new URL(path,origin ?? undefined);
     return url.protocol==="https:" ? url.href : null;
   } catch {
     return null;

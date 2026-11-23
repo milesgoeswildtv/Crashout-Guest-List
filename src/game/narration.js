@@ -28,14 +28,16 @@ export function entrance(fight, names) {
 }
 
 export function narrate(fight, picks, result, previous = "") {
-  const a = fighterFor(fight.a_character).moves[picks.a];
-  const b = fighterFor(fight.b_character).moves[picks.b];
+  const fighters = {a:fighterFor(fight.a_character),b:fighterFor(fight.b_character)};
+  const a = fighters.a.moves[picks.a];
+  const b = fighters.b.moves[picks.b];
   const edge = result.damage.a > result.damage.b ? "a" : "b";
   const winner = result.winner || edge;
   const event = result.reason ?? (picks.a === picks.b ? "identical" : "exchange");
   const templates = [...(result.reason ? [] : [...a.narration,...b.narration]), ...(event === "exchange" ? getTheme(fight.theme).exchange : []), ...library[event]];
-  const render = template => template.replaceAll("{winner}", winner === "a" ? "Side A" : "Side B")
-    .replaceAll("{loser}", winner === "a" ? "Side B" : "Side A");
+  const label = side => fighters.a.id === fighters.b.id ? `Side ${side.toUpperCase()}` : fighters[side].displayName;
+  const render = template => template.replaceAll("{winner}",label(winner))
+    .replaceAll("{loser}",label(winner === "a" ? "b" : "a"));
   const lines = templates.map(render).filter(line => !previous.includes(line));
   const pool = lines.length ? lines : templates.map(render);
   const line = pool[(fight.round - 1) % pool.length];

@@ -83,15 +83,24 @@ test("all nine exchanges apply damage simultaneously with the declared cycle",()
   assert.deepEqual(resolveTimeout({pick_a:"HIGH",a:"x"}, {...defaultRules,timeoutPolicy:"draw"}),{reason:"timeout",winner:null});
 });
 
-test("registration preserves fighter selection and all ten slots are free",async()=>{
+test("the full roster is free and registration preserves legacy slot selections",async()=>{
   const db=database();
   const [a]=await players(db);
-  assert.equal(roster.length,10);
+  assert.equal(roster.length,21);
+  assert.equal(new Set(roster.map(f=>f.id)).size,21);
+  assert.deepEqual(roster.slice(0,10).map(f=>f.id),Array.from({length:10},(_,i)=>`slot-${String(i+1).padStart(2,"0")}`));
   for (const f of roster) {
     assert.equal(f.availability,"free");
-    assert.equal(f.placeholder,true);
+    assert.equal(f.placeholder,false);
+    assert.deepEqual(Object.keys(f.moves),["HIGH","MID","LOW"]);
+    for (const [category,move] of Object.entries(f.moves)) {
+      assert.equal(move.category,category);
+      assert.ok(move.name.length>category.length);
+      assert.ok(move.description);
+    }
     assert.equal((await selectCharacter(db,a.discord_id,f.id)).character_id,f.id);
   }
+  await selectCharacter(db,a.discord_id,"slot-10");
   assert.equal(await selectCharacter(db,a.discord_id,"missing"),null);
   await register(db,user(a.discord_id),"New name");
   const updated=await getPlayer(db,a.discord_id);
@@ -249,7 +258,10 @@ test("Discord interaction presentation keeps picks and live seeds private",async
   assert.equal(accepted.type,7);
   const picks=await dispatch(make(a.discord_id,3,{custom_id:`moves:${pending.id}:1`}));
   assert.equal(picks.data.flags,64);
-  assert.deepEqual(picks.data.components[0].components.map(x=>x.label),["HIGH","MID","LOW"]);
+  assert.deepEqual(picks.data.components.flatMap(row=>row.components).map(x=>x.label),[
+    "HIGH · INSUFFICIENT FUNDS, BITCH!","MED · LIQUID ASSETS","LOW · TAX EVASION"
+  ]);
+  assert.equal(picks.data.components[1].components[0].custom_id,`lock:${pending.id}:1:MID`);
   const locked=await dispatch(make(a.discord_id,3,{custom_id:`lock:${pending.id}:1:HIGH`}));
   assert.match(locked.data.embeds[0].title,/Move locked/);
   const spectator=await dispatch(make(ids[2],2,{name:"match",options:[{name:"id",value:pending.id}]}));
@@ -320,4 +332,41 @@ test("cancelling an active tournament refunds escrow once and closes its matches
   assert.equal((await fightById(db,node.fight_id,guild)).state,"cancelled");
   assert.equal(await balance(db,a.discord_id),100);
   assert.equal((await totals(db,guild,a.discord_id)).earned,100);
+});
+
+test("fighters can be browsed, inspected and equipped through the mobile roster",async()=>{
+  const db=database();
+  const origin="https://preview.example.com";
+  const component=(custom_id,values)=>dispatch({db,user:user(ids[0]),guild,assetOrigin:origin,
+    i:{id:"112222222222222222",type:3,data:{custom_id,values}}});
+  const browse=await component("nav:fighter");
+  assert.equal(browse.data.embeds[0].title,"THE BABYDOLL");
+  assert.ok(browse.data.embeds[0].image);
+  assert.equal(browse.data.components[0].components[0].options.length,21);
+  assert.equal((await component("roster:show",["slot-01"])).data.embeds[0].image,undefined);
+  const dealer=await component("roster:show",["the-dealer"]);
+  assert.equal(dealer.type,7);
+  assert.equal(dealer.data.embeds[0].title,"THE DEALER");
+  assert.match(dealer.data.embeds[0].description,/MED.*WHOLESALE PRICING/);
+  assert.match(dealer.data.embeds[0].image.url,/^https:\/\/preview\.example\.com\/roster\/the-dealer\//);
+  const details=await component("fighter-moves:the-dealer");
+  assert.match(details.data.embeds[0].fields[1].value,/BAGGIE BRICK/);
+  assert.equal((await component("choose:the-dealer")).data.embeds[0].title,"Join the Guest List");
+  const equipped=await component("register-fighter:the-dealer");
+  assert.equal(equipped.data.components[1].components[0].disabled,true);
+  assert.equal((await getPlayer(db,ids[0])).character_id,"the-dealer");
+});
+
+test("every roster artwork reference points to a versioned local WebP",()=>{
+  const illustrated=roster.filter(f=>f.assets.fullBody);
+  assert.ok(illustrated.length>=18);
+  for (const fighter of illustrated) {
+    for (const key of ["portrait","fullBody"]) {
+      const path=fighter.assets[key];
+      assert.match(path,/^\/roster\/[a-z0-9-]+\/(full|portrait)\.[a-f0-9]{12}\.webp$/);
+      const bytes=readFileSync(new URL(`../public${path}`,import.meta.url));
+      assert.equal(bytes.toString("ascii",0,4),"RIFF");
+      assert.equal(bytes.toString("ascii",8,12),"WEBP");
+    }
+  }
 });

@@ -1,3 +1,487 @@
 {
-  "characters": []
+  "characters": [
+    {
+      "id": "slot-01",
+      "name": "THE MONEYSHOT",
+      "displayName": "THE MONEYSHOT",
+      "availability": "free",
+      "moves": {
+        "HIGH": {
+          "name": "INSUFFICIENT FUNDS, BITCH!",
+          "description": "Fires fake hundred-dollar bills into the opponent’s eyes from the bottle-mounted attachment.",
+          "impact": "DAZED"
+        },
+        "MID": {
+          "name": "LIQUID ASSETS",
+          "description": "Smashes the bottle sideways into the stomach before showering the opponent with bills.",
+          "impact": "EXPOSED"
+        },
+        "LOW": {
+          "name": "TAX EVASION",
+          "description": "Crouches and sweeps the champagne bottle across the shins; the cash shooter goes off during the sweep.",
+          "impact": "OFF-BALANCE"
+        }
+      }
+    },
+    {
+      "id": "slot-02",
+      "name": "THE BABYDOLL",
+      "displayName": "THE BABYDOLL",
+      "availability": "free",
+      "moves": {
+        "HIGH": {
+          "name": "PRETTY GIRLS DON'T FIGHT",
+          "description": "Whips the porcelain head overhead into the forehead, then demands to know why the opponent is being so aggressive.",
+          "impact": "DAZED"
+        },
+        "MID": {
+          "name": "EMOTIONAL BAGGAGE",
+          "description": "Swings the dangling doll head across the ribcage while dramatically sobbing about her mistreatment.",
+          "impact": "SHOOK"
+        },
+        "LOW": {
+          "name": "ANKLE BITING BITCH",
+          "description": "Spins the chain at ground level, wraps an ankle, and pulls the opponent off their feet.",
+          "impact": "TRIPPED"
+        }
+      }
+    },
+    {
+      "id": "slot-03",
+      "name": "THE MAMA",
+      "displayName": "THE MAMA",
+      "availability": "free",
+      "moves": {
+        "HIGH": {
+          "name": "I KNOW YOU HEARD ME!",
+          "description": "Smacks the opponent’s forehead with the spoon, radiating generations of disappointment.",
+          "impact": "DAZED"
+        },
+        "MID": {
+          "name": "BECAUSE I SAID SO",
+          "description": "Delivers three spoon strikes to the chest while lecturing about dishes left in the sink in 2014.",
+          "impact": "JAMMED"
+        },
+        "LOW": {
+          "name": "DON'T MAKE ME GET UP",
+          "description": "Barely bends over and cracks the spoon against a kneecap. The look of disappointment is worse than the hit.",
+          "impact": "OFF-BALANCE"
+        }
+      }
+    },
+    {
+      "id": "slot-04",
+      "name": "THE WORKER",
+      "displayName": "THE WORKER",
+      "availability": "free",
+      "moves": {
+        "HIGH": {
+          "name": "VIP TREATMENT",
+          "description": "Swings the gorgeous brick-filled clutch into the jaw and refuses to break glamorous eye contact.",
+          "impact": "DAZED"
+        },
+        "MID": {
+          "name": "THE DEPOSIT IS NONREFUNDABLE",
+          "description": "Drives the weighted clutch into the stomach and firmly reminds the target there are no refunds.",
+          "impact": "EXPOSED"
+        },
+        "LOW": {
+          "name": "SIDEWALK SERVICE",
+          "description": "Crouches to slam the weighted clutch against the shin while maintaining flawless posture.",
+          "impact": "OFF-BALANCE"
+        }
+      }
+    },
+    {
+      "id": "slot-05",
+      "name": "THE REROXY",
+      "displayName": "THE REROXY",
+      "availability": "free",
+      "moves": {
+        "HIGH": {
+          "name": "WHO'S A GOOD BITCH?",
+          "description": "Snaps the spiked collar upward against the chin and orders the opponent to sit.",
+          "impact": "DAZED"
+        },
+        "MID": {
+          "name": "LEASH YOUR ATTITUDE",
+          "description": "Flings the collar into the chest, reels the opponent forward, and screams an unreasonably personal insult.",
+          "impact": "SHOOK"
+        },
+        "LOW": {
+          "name": "HEEL, MOTHERFUCKER!",
+          "description": "Whips the retractable lead around the ankles and yanks it tight to drop the opponent.",
+          "impact": "TRIPPED"
+        }
+      }
+    },
+    {
+      "id": "slot-06",
+      "name": "THE PIXEL",
+      "displayName": "THE PIXEL",
+      "availability": "free",
+      "moves": {
+        "HIGH": {
+          "name": "ALT + F4 YOUR EXISTENCE",
+          "description": "Swings the keyboard up into the jaw; remaining keycaps fly while she screams about server lag.",
+          "impact": "DAZED"
+        },
+        "MID": {
+          "name": "ERROR 404: RIBCAGE NOT FOUND",
+          "description": "Rams the keyboard edge-first into the torso while furiously mashing keys that no longer exist.",
+          "impact": "JAMMED"
+        },
+        "LOW": {
+          "name": "CTRL + ALT + DELETE YOUR KNEECAPS",
+          "description": "Crouches and drives the keyboard into both knees. Another keycap disappears into the void.",
+          "impact": "OFF-BALANCE"
+        }
+      }
+    },
+    {
+      "id": "slot-07",
+      "name": "THE ANGEL",
+      "displayName": "THE ANGEL",
+      "availability": "free",
+      "moves": {
+        "HIGH": {
+          "name": "HEAVEN DECLINED YOUR APPLICATION",
+          "description": "Flicks the closed umbrella upward beneath the chin with an almost apologetic expression.",
+          "impact": "DAZED"
+        },
+        "MID": {
+          "name": "MY DEEPEST CONDOLENCES",
+          "description": "Thrusts the umbrella into the sternum, then offers solemn condolences about the opponent’s existence.",
+          "impact": "EXPOSED"
+        },
+        "LOW": {
+          "name": "SIX FEET UNDER, EVENTUALLY",
+          "description": "Hooks the umbrella behind an ankle and pulls, dropping the opponent while standing like a funeral mourner.",
+          "impact": "TRIPPED"
+        }
+      }
+    },
+    {
+      "id": "slot-08",
+      "name": "THE EX",
+      "displayName": "THE EX",
+      "availability": "free",
+      "moves": {
+        "HIGH": {
+          "name": "YOU'VE BEEN FUCKING SERVED",
+          "description": "Smashes the frame across the forehead, then accuses the opponent of still being obsessed.",
+          "impact": "DAZED"
+        },
+        "MID": {
+          "name": "WE NEED TO TALK",
+          "description": "Drives the corner of the frame into the stomach while loudly insisting he is over the relationship.",
+          "impact": "SHOOK"
+        },
+        "LOW": {
+          "name": "STAY 300 FEET AWAY FROM ME",
+          "description": "Crouches, sweeps the lower frame across the ankles, and accuses the fallen opponent of violating the order.",
+          "impact": "TRIPPED"
+        }
+      }
+    },
+    {
+      "id": "slot-09",
+      "name": "THE ROMEO",
+      "displayName": "THE ROMEO",
+      "availability": "free",
+      "moves": {
+        "HIGH": {
+          "name": "LOVE AT FIRST SWING",
+          "description": "Offers roses; a hidden boxing glove springs upward into the chin. Whispers, 'We're moving too fast.'",
+          "impact": "DAZED"
+        },
+        "MID": {
+          "name": "IT'S NOT YOU, IT'S ME",
+          "description": "Begins a romantic confession before jabbing the hidden glove into the stomach and shifting blame.",
+          "impact": "EXPOSED"
+        },
+        "LOW": {
+          "name": "WILL YOU MARRY ME?",
+          "description": "Drops to one knee as if proposing, then launches the bouquet glove into a kneecap.",
+          "impact": "OFF-BALANCE"
+        }
+      }
+    },
+    {
+      "id": "slot-10",
+      "name": "THE PRETTY BOY",
+      "displayName": "THE PRETTY BOY",
+      "availability": "free",
+      "moves": {
+        "HIGH": {
+          "name": "YOUR FACE IS A HATE CRIME",
+          "description": "Inspects the opponent in the mirror, recoils, and sprays hairspray into their face.",
+          "impact": "DAZED"
+        },
+        "MID": {
+          "name": "EXTREME HOLD, ZERO PERSONALITY",
+          "description": "Jabs the hairspray can into the ribcage, sprays the shirt, and critiques the target's outfit and personality.",
+          "impact": "SHOOK"
+        },
+        "LOW": {
+          "name": "NOT THE FUCKING SHOES!",
+          "description": "Crouches to inspect their footwear in disgust and cracks the hairspray can against a shin.",
+          "impact": "OFF-BALANCE"
+        }
+      }
+    },
+    {
+      "id": "the-mechanic",
+      "name": "THE MECHANIC",
+      "displayName": "THE MECHANIC",
+      "availability": "free",
+      "moves": {
+        "HIGH": {
+          "name": "SHIFT HAPPENS, BITCH",
+          "description": "Swings the gearstick and attached boot overhead, bringing the boot sole onto the top of the head.",
+          "impact": "DAZED"
+        },
+        "MID": {
+          "name": "CHECK ENGINE, CHECK YOUR ATTITUDE",
+          "description": "Drives the dangling boot into the stomach while explaining the entire engine needs replacing.",
+          "impact": "EXPOSED"
+        },
+        "LOW": {
+          "name": "TOTAL FUCKING WRITE-OFF",
+          "description": "Hooks the boot behind an ankle and yanks the gearstick backward, taking out the opponent's footing.",
+          "impact": "TRIPPED"
+        }
+      }
+    },
+    {
+      "id": "the-saint",
+      "name": "THE SAINT",
+      "displayName": "THE SAINT",
+      "availability": "free",
+      "moves": {
+        "HIGH": {
+          "name": "MAY GOD HAVE MERCY, I WON'T",
+          "description": "Flicks the case open and snaps it upward under the chin, looking disappointed that this was necessary.",
+          "impact": "DAZED"
+        },
+        "MID": {
+          "name": "YOUR SINS ARE SHOWING",
+          "description": "Closes the case with a metallic click and strikes the chest, offering unwanted moral judgment.",
+          "impact": "SHOOK"
+        },
+        "LOW": {
+          "name": "BLESS YOUR LITTLE KNEECAPS",
+          "description": "Crouches, cracks the closed case against a knee, and makes the sign of the cross afterward.",
+          "impact": "OFF-BALANCE"
+        }
+      }
+    },
+    {
+      "id": "the-cousin",
+      "name": "THE COUSIN",
+      "displayName": "THE COUSIN",
+      "availability": "free",
+      "moves": {
+        "HIGH": {
+          "name": "WHO THE FUCK INVITED YOU?",
+          "description": "Swings the overcooked sausage on the fork into the face and demands to know whose kid this is.",
+          "impact": "DAZED"
+        },
+        "MID": {
+          "name": "THIS IS A FAMILY FUNCTION!",
+          "description": "Rams the fork sideways into the stomach while yelling that Thanksgiving is ruined, although it's July.",
+          "impact": "SHOOK"
+        },
+        "LOW": {
+          "name": "BACKYARD BEEF",
+          "description": "Ducks and sweeps the long fork across both ankles, then yells for someone to get their cousin.",
+          "impact": "TRIPPED"
+        }
+      }
+    },
+    {
+      "id": "the-velvet",
+      "name": "THE VELVET",
+      "displayName": "THE VELVET",
+      "availability": "free",
+      "moves": {
+        "HIGH": {
+          "name": "MOURNING LOOKS BEAUTIFUL ON YOU",
+          "description": "Hooks the silver handle under the chin and snaps upward, mentally selecting funeral flowers.",
+          "impact": "DAZED"
+        },
+        "MID": {
+          "name": "YOU'RE BLOCKING MY DARKNESS",
+          "description": "Violently opens the black lace parasol into the chest, complaining that the atmosphere is ruined.",
+          "impact": "EXPOSED"
+        },
+        "LOW": {
+          "name": "GRAVEYARD SHIFT",
+          "description": "Hooks the parasol handle behind the ankle and pulls, watching the fall with Victorian-ghost indifference.",
+          "impact": "TRIPPED"
+        }
+      }
+    },
+    {
+      "id": "the-bear",
+      "name": "THE BEAR",
+      "displayName": "THE BEAR",
+      "availability": "free",
+      "moves": {
+        "HIGH": {
+          "name": "DINNER IS FUCKING SERVED",
+          "description": "Brings the cast-iron pan onto the head with a deafening CLANG, asking how the target likes their humiliation cooked.",
+          "impact": "DAZED"
+        },
+        "MID": {
+          "name": "YOU LOOK A LITTLE UNDERCOOKED",
+          "description": "Swings the skillet horizontally into the belly with an entire-Thanksgiving-dinner impact sound.",
+          "impact": "SHOOK"
+        },
+        "LOW": {
+          "name": "KNEECAP CASSEROLE",
+          "description": "Crouches and swings the cast-iron pan into the shins, serving a free side of regret.",
+          "impact": "OFF-BALANCE"
+        }
+      }
+    },
+    {
+      "id": "the-cricket",
+      "name": "THE CRICKET",
+      "displayName": "THE CRICKET",
+      "availability": "free",
+      "moves": {
+        "HIGH": {
+          "name": "TALK TO THE FUCKING HAND",
+          "description": "Swings the mannequin arm across the face for an oversized plastic-palm slap, then laughs uncontrollably.",
+          "impact": "DAZED"
+        },
+        "MID": {
+          "name": "STORE CREDIT ONLY, BITCH",
+          "description": "Drives the plastic mannequin elbow into the ribs and announces the damages are nonrefundable.",
+          "impact": "JAMMED"
+        },
+        "LOW": {
+          "name": "CLEARANCE RACK CATASTROPHE",
+          "description": "Hooks the mannequin hand behind the knee, pulls the opponent down, and applauds with the mannequin hand.",
+          "impact": "TRIPPED"
+        }
+      }
+    },
+    {
+      "id": "the-behavior",
+      "name": "THE BEHAVIOR",
+      "displayName": "THE BEHAVIOR",
+      "availability": "free",
+      "moves": {
+        "HIGH": {
+          "name": "EAU DE FUCK AROUND",
+          "description": "Flicks open the switchblade-shaped atomizer and sprays expensive perfume directly into the opponent's eyes.",
+          "impact": "DAZED"
+        },
+        "MID": {
+          "name": "THE AUDACITY COLLECTION",
+          "description": "Drives the closed metallic atomizer into the sternum, then spritzes the outfit while insulting the target's rent.",
+          "impact": "EXPOSED"
+        },
+        "LOW": {
+          "name": "LOW CLASS, HIGH FRAGRANCE",
+          "description": "Gracefully crouches and strikes the kneecap with the atomizer while critiquing the opponent's scent.",
+          "impact": "OFF-BALANCE"
+        }
+      }
+    },
+    {
+      "id": "the-big-t",
+      "name": "THE BIG.T",
+      "displayName": "THE BIG.T",
+      "availability": "free",
+      "moves": {
+        "HIGH": {
+          "name": "AND THE WINNER IS STILL ME!",
+          "description": "Detaches a trophy plate and brings it down onto the forehead, then raises both arms for applause.",
+          "impact": "DAZED"
+        },
+        "MID": {
+          "name": "MAIN EVENT MOTHERFUCKER",
+          "description": "Charges with the belt stretched across his forearms and drives the heavy plates into the chest.",
+          "impact": "SHOOK"
+        },
+        "LOW": {
+          "name": "BELOW THE BELT IS STILL LEGAL",
+          "description": "Whips the championship belt around the ankles and pulls to trip the opponent; declares himself undefeated.",
+          "impact": "TRIPPED"
+        }
+      }
+    },
+    {
+      "id": "the-class",
+      "name": "THE CLASS",
+      "displayName": "THE CLASS",
+      "availability": "free",
+      "moves": {
+        "HIGH": {
+          "name": "DING DING, DUMBASS",
+          "description": "Strikes the bell against the forehead with an exquisite DING and demands to see a manager.",
+          "impact": "DAZED"
+        },
+        "MID": {
+          "name": "YOU MAY SPEAK WHEN SPOKEN TO",
+          "description": "Jabs the bell into the stomach and rings it to announce the opponent's opinion has been declined.",
+          "impact": "JAMMED"
+        },
+        "LOW": {
+          "name": "LOWER YOUR STANDARDS, DARLING",
+          "description": "Crouches, cracks the bell against the shin, and declares she doesn't associate with people this near the floor.",
+          "impact": "OFF-BALANCE"
+        }
+      }
+    },
+    {
+      "id": "the-dealer",
+      "name": "THE DEALER",
+      "displayName": "THE DEALER",
+      "availability": "free",
+      "moves": {
+        "HIGH": {
+          "name": "YOU WANT A FUCKING SAMPLE?",
+          "description": "Offers the tiny baggie near the face, then swings its deceptively solid weight into the forehead.",
+          "impact": "DAZED"
+        },
+        "MID": {
+          "name": "WHOLESALE PRICING",
+          "description": "Drives THE BAGGIE BRICK into the stomach while pitching the value of buying in bulk.",
+          "impact": "EXPOSED"
+        },
+        "LOW": {
+          "name": "CURBSIDE PICKUP",
+          "description": "Crouches and sends the impossibly heavy baggie skidding into the ankles, knocking out the opponent's footing.",
+          "impact": "TRIPPED"
+        }
+      }
+    },
+    {
+      "id": "the-baddie",
+      "name": "THE BADDIE",
+      "displayName": "THE BADDIE",
+      "availability": "free",
+      "moves": {
+        "HIGH": {
+          "name": "NO FILTER CAN FIX THAT FACE",
+          "description": "Extends the selfie stick upward into the chin and turns it back toward herself for a perfect angle.",
+          "impact": "DAZED"
+        },
+        "MID": {
+          "name": "LIKE, FOLLOW, GET FUCKED UP",
+          "description": "Rams the collapsed selfie stick into the stomach while narrating an imaginary livestream.",
+          "impact": "JAMMED"
+        },
+        "LOW": {
+          "name": "UNFOLLOW THIS, BITCH",
+          "description": "Extends the stick horizontally at floor level and sweeps it across the ankles, mocking the resulting fall.",
+          "impact": "TRIPPED"
+        }
+      }
+    }
+  ]
 }
