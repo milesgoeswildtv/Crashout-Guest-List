@@ -255,12 +255,8 @@ function App() {
         const [settings,roster]=await Promise.all([api<Config>("/config"),api<{fighters:Fighter[]}>("/roster")]);
         if (!open) return;
         setConfig(settings);setFighters(roster.fighters);
-        if (!settings.telegram && !settings.networkSignIn && !settings.development) return;
-        let response=await api<{profile:Profile|null}>("/session");
-        if (!response.profile && settings.telegram && telegram()?.initData) {
-          await api("/auth/telegram",{initData:telegram()?.initData});
-          response=await api<{profile:Profile|null}>("/session");
-        }
+        if (!settings.networkSignIn && !settings.development) return;
+        const response=await api<{profile:Profile|null}>("/session");
         if (open) setProfile(response.profile);
       } catch(e) {if(open)setNotice(e instanceof Error?e.message:"The arcade is temporarily unavailable.");}
       finally{if(open)setAuthLoading(false);}

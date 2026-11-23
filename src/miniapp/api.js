@@ -1,5 +1,5 @@
 import { ApiError, developmentLogin, digest, getSession, limit,
-  localEnabled, sessionCookie, telegramLogin } from "./auth.js";
+  localEnabled, sessionCookie } from "./auth.js";
 import { beginNetworkSignIn, completeNetworkSignIn, networkEnabled, networkFlowCookie } from "./network-auth.js";
 import { accessibleFight, arena, catalog, claimInvite, createMatch, fightAction,
   ownedInvite, previewInvite, proofFor, publicPlayers, snapshot } from "./arena.js";
@@ -87,7 +87,7 @@ export async function miniApp(request,env) {
       throw new ApiError(403,"origin","Reopen the arcade and try again.");
     }
     const db = env.DB.withSession("first-primary");
-    const session = await getSession(db,request);
+    const session = await getSession(db,request,development);
     const body = write ? await bodyOf(request) : {};
     if (path==="/session" && method==="GET" && !session) return json({profile:null});
     if (path==="/auth/network/callback" && method==="GET") {
@@ -104,8 +104,7 @@ export async function miniApp(request,env) {
         "set-cookie":await developmentLogin(db,request,body.player)
       });
       if (path==="/auth/telegram") {
-        if (body.link && !session) throw denied();
-        return json({signedIn:true},200,{"set-cookie":await telegramLogin(db,env,request,body,body.link ? session.player_id : null)});
+        return json({error:"not_found",message:"Sign in with CrashØut Network."},404);
       }
       if (path==="/auth/network") {
         const data = await beginNetworkSignIn(db,env,url);

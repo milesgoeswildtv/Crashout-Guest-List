@@ -43,44 +43,21 @@ Playwright starts an isolated Wrangler runtime with its own migrated local D1. O
 
 ## HTTPS and Telegram setup
 
-An isolated HTTPS Worker and its own D1 binding are required for Telegram client verification. Apply the existing migrations plus `0007_miniapp.sql` to that database only. Keep the production database out of the preview configuration. Configure these settings on the approved target.
+An isolated HTTPS Worker and its own D1 binding are required for Telegram client verification. Apply all migrations through `0008_network_sign_in.sql` to the preview database. Keep the production database out of the preview configuration. Configure these settings on the approved target.
 
 | Variable | Purpose |
 | --- | --- |
 | `MINIAPP_PUBLIC_ORIGIN` | Exact HTTPS scheme and host, with no trailing slash or path. Enables the Mini App API on that origin. |
-| `TELEGRAM_BOT_TOKEN` | Worker secret from @BotFather. The server uses it to validate signed Telegram launch data. |
+| `TELEGRAM_BOT_TOKEN` | Worker secret from @BotFather. Retain the bot configuration for Telegram distribution and native bot features. |
 | `TELEGRAM_BOT_USERNAME` | Bot username without `@`, used for Telegram invite deep links and conventional browser handoff. |
-| `MINIAPP_DISCORD_CLIENT_ID` | Discord OAuth application ID for browser sign-in. |
-| `MINIAPP_DISCORD_CLIENT_SECRET` | Discord OAuth client secret in the Worker. The bot token is a separate setting. |
+| `NETWORK_OIDC_CLIENT_ID` | Guest Łist’s confidential CrashØut Network OAuth client ID. |
+| `NETWORK_OIDC_CLIENT_SECRET` | OAuth client secret stored in the Worker. |
 | `MINIAPP_ADMIN_IDS` | Explicit comma-separated Guest List player IDs allowed to verify sponsors and exercise audited arcade administrator actions. |
 | `MINIAPP_DEVELOPMENT` | Local fixture login flag. Leave unset on HTTPS targets. |
 
-In @BotFather, create or select the bot and configure its Main Mini App and menu button with the isolated HTTPS URL ending in `/arcade/`. Add the exact callback `https://<approved-host>/api/miniapp/auth/discord/callback` to the Discord OAuth application. Users can sign in to the browser with Discord after that client is configured. Launch Telegram sign-in from the bot when the browser lacks signed Mini App launch data.
+In @BotFather, point the Main Mini App and menu button to the approved HTTPS arcade URL. In CrashØut Network, register that exact arcade origin plus `/api/miniapp/auth/network/callback` as the Guest Łist OAuth callback. Verify sign-in from a normal browser and from Telegram’s webview before release.
 
 ## Identity and match boundaries
 
-- Telegram identities provision opaque `mini:` player keys. Discord OAuth uses Discord's verified subject and can attach to its existing D1 player record. Each provider has one unique subject link, and sessions store a digest of the cookie token.
-- Link an unclaimed Telegram login from an authenticated Discord-backed profile. When both profiles already exist, sign in to the desired account separately. This release never merges balances, records or fighter selections. To unlink a provider, sign in with the other linked method.
-- Mini App records use the Guest List arcade scope. Discord guild rankings stay scoped to each guild. A verified Discord participant can open a shared Mini App player-versus-player match by ID using the existing `/match` command and finish the same fight via its Discord buttons.
-- The API authorizes match reads against participants or public spectator visibility. It returns the requester's current lock and resolved exchanges. All requests normalize MED to MID at the interface level. Automatic proof verification uses the original protocol.
-- Invite codes are generated on the server with 70 bits of randomness, rate-limited, visible to the owner, and claimed in the same D1 transaction as the fight. Replaying a successful claim returns the same fight.
-- Manual practice uses the shared engine and a separate server-side seed for the bot's choice. Practice results remain in history and are excluded from competitive rankings and rewards.
-- Hybrid events persist modes per bracket node. The server processes up to two early automatic bouts per synchronization. Semifinals, final and third place use manual turns. Hosts can replay unresolved matches. Sponsor exemptions and fulfillment approvals are audited and scoped to explicit arcade administrators.
-
-## Deliberate launch gates
-
-- Telegram's actual iPhone and Android webviews and the live Discord OAuth callback require the bot, OAuth client and isolated HTTPS setup above.
-- Network sign-in and promotional posting remain disabled until the hub approves a Guest List OAuth client and an authenticated publishing contract. The verified Network homepage is accessible.
-- Credit wagers stay disabled in the Mini App. Existing Discord credit behavior is maintained. The current arcade tournament organizer flow supports audited non-cash sponsor prizes. No payments, cash prizes or transfers are integrated.
-- 18 fighters have static art. The Moneyshot, The Bear and The Big.T use labeled fallbacks. The supplied idle GIF and sprite sheet were marked work in progress. The arena uses stable approved poses, lightweight motion and hit-height effects while approved attack and recovery clips are pending.
-- Official screenshots of the Telegram webviews, account merging, push notifications, external OAuth/Network verification and public release remain outside the locally verified result.
-
-## Animation intake
-
-An approved fighter asset entry can register `animations.idle`, `animations.HIGH`, `animations.MID`, and `animations.LOW` in `assets/manifest.json`. Use `{ "kind": "sheet", "src": "/roster/…", "frames": 8, "columns": 4, "width": 320, "height": 480, "fps": 12 }` for evenly padded sprite sheets, or `{ "kind": "gif", "src": "/roster/…" }` for an approved transparent clip. Use the same baseline and character scale across frames. Attack sheets play once. Idle sheets loop. Set `mirrorSafe: true` only for art approved to face the other direction. With no clip or with reduced motion, the stage uses the verified static pose.
-
-## Verification
-
-- 18 Node tests pass, including the legacy combat, currency and tournament suite, Telegram signature tampering, replay and conflict checks, cross-surface turn resolution, queue blocking and persisted hybrid phases.
-- Eight Playwright tests pass across desktop Chromium and an iPhone 13-sized Chromium viewport. They exercise roster selection, practice, two-account private turns, concurrent invite claims, automatic proof, private tournament entry and admin controls.
-- Syntax check, TypeScript check, unused-code lint and Wrangler dry-run build pass. The only actor credentials used in browser tests are isolated local fixtures.
+- Website accounts use the verified CrashØut Network subject as their stable Guest Łist player identity. Desktop browsers and the Telegram webview use the same OAuth flow. Existing bot-side Discord and Telegram credentials continue to serve native game features.
+- Browser sessions are valid only for Network-authenticated players or explicit loopback fixtures. Prior provider-specific arcade accounts remain in storage.
