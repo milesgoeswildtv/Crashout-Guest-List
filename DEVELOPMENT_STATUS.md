@@ -40,4 +40,4 @@ The implementation adds an opt-in arcade API, React frontend, and additive D1 id
 
 | Feature | Status | Implementation and dependencies | Tests and release evidence | Outstanding work |
 | --- | --- | --- | --- | --- |
-| Guest idles and move playback | TESTED | `assets/manifest.json`, `public/roster/`, `miniapp/arena.tsx`, `miniapp/screens.tsx` | 16 supplied idle loops. 18 Node and 8 Playwright checks passed. Release target is the existing [Telegram Preview](https://github.com/milesgoeswildtv/Crashout-Guest-List/pull/4). | Five idle clips, authored move clips, on-device Telegram review |
+| Guest idles and move playback | DEPLOYED | `assets/manifest.json`, `public/roster/`, `miniapp/arena.tsx`, `miniapp/screens.tsx` | 18 Node and 8 Playwright checks passed. The Telegram preview roster and all 16 idle files returned HTTP 200 for commit `0305e61`. [Preview build](https://github.com/milesgoeswildtv/Crashout-Guest-List/pull/4) | Five idle clips, authored move clips, on-device Telegram review |
