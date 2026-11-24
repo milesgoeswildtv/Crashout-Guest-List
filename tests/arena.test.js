@@ -340,10 +340,10 @@ test("fighters can be browsed, inspected and equipped through the mobile roster"
   const component=(custom_id,values)=>dispatch({db,user:user(ids[0]),guild,assetOrigin:origin,
     i:{id:"112222222222222222",type:3,data:{custom_id,values}}});
   const browse=await component("nav:fighter");
-  assert.equal(browse.data.embeds[0].title,"THE BABYDOLL");
+  assert.equal(browse.data.embeds[0].title,"THE MONEYSHOT");
   assert.ok(browse.data.embeds[0].image);
   assert.equal(browse.data.components[0].components[0].options.length,21);
-  assert.equal((await component("roster:show",["slot-01"])).data.embeds[0].image,undefined);
+  assert.match((await component("roster:show",["slot-01"])).data.embeds[0].image.url,/\/the-moneyshot\/full\./);
   const dealer=await component("roster:show",["the-dealer"]);
   assert.equal(dealer.type,7);
   assert.equal(dealer.data.embeds[0].title,"THE DEALER");
@@ -359,7 +359,7 @@ test("fighters can be browsed, inspected and equipped through the mobile roster"
 
 test("every roster artwork reference points to a versioned local WebP",()=>{
   const illustrated=roster.filter(f=>f.assets.fullBody);
-  assert.ok(illustrated.length>=18);
+  assert.ok(illustrated.length>=20);
   for (const fighter of illustrated) {
     for (const key of ["portrait","fullBody"]) {
       const path=fighter.assets[key];
@@ -368,6 +368,15 @@ test("every roster artwork reference points to a versioned local WebP",()=>{
       assert.equal(bytes.toString("ascii",0,4),"RIFF");
       assert.equal(bytes.toString("ascii",8,12),"WEBP");
     }
+  }
+  const animated=roster.filter(f=>f.assets.animations?.idle?.kind==="webp");
+  assert.ok(animated.length>=16);
+  for (const fighter of animated) {
+    const {src}=fighter.assets.animations.idle;
+    assert.match(src,/^\/roster\/[a-z0-9-]+\/idle\.[a-f0-9]{12}\.webp$/);
+    const bytes=readFileSync(new URL(`../public${src}`,import.meta.url));
+    assert.equal(bytes.toString("ascii",8,12),"WEBP");
+    assert.ok(bytes.includes("ANIM") && bytes.includes("ANMF"),`${fighter.name} should have an animated idle`);
   }
 });
 

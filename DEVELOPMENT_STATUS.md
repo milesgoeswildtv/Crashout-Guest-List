@@ -37,3 +37,7 @@
 ## Telegram Mini App
 
 The implementation adds an opt-in arcade API, React frontend, and additive D1 identity and tournament tables. See the [Mini App checklist and verification scope](docs/TELEGRAM_MINI_APP.md). Production Discord remains on its existing deployment.
+
+| Feature | Status | Implementation and dependencies | Tests and release evidence | Outstanding work |
+| --- | --- | --- | --- | --- |
+| Guest idles and move playback | TESTED | `assets/manifest.json`, `public/roster/`, `miniapp/arena.tsx`, `miniapp/screens.tsx` | 16 supplied idle loops. 18 Node and 8 Playwright checks passed. Release target is the existing [Telegram Preview](https://github.com/milesgoeswildtv/Crashout-Guest-List/pull/4). | Five idle clips, authored move clips, on-device Telegram review |

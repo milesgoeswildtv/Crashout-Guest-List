@@ -1,5 +1,5 @@
 export type Move = { category:"HIGH"|"MID"|"LOW";name:string;description:string };
-export type Clip = { kind:"gif";src:string } | {
+export type Clip = { kind:"gif"|"webp";src:string;durationMs?:number } | {
   kind:"sheet";src:string;frames:number;columns:number;width:number;height:number;fps:number
 };
 export type Fighter = { id:string;name:string;weapon:string|null;biography:string|null;portrait:string|null;fullBody:string|null;animation:Partial<Record<"idle"|"HIGH"|"MID"|"LOW",Clip>>|null;mirrorSafe:boolean;moves:Move[] };

@@ -1,10 +1,10 @@
 import { useState } from "react";
 import type { Dispatch, FormEvent, SetStateAction } from "react";
-import { ArrowLeft, ArrowRight, Check, ChevronRight, Clipboard, Flag, Heart, Radio, Search, Swords, Trophy, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronRight, Clipboard, Flag, Heart, Play, Radio, Search, Swords, Trophy, Users } from "lucide-react";
 import { api, useRead } from "./api";
-import { Sprite } from "./arena";
+import { FighterMotion, Sprite } from "./arena";
 import { label,modeLabel,telegram } from "./types";
-import type { Active, Config, Draft, Event, Fighter, Invite, Profile, Route } from "./types";
+import type { Active, Config, Draft, Event, Fighter, Invite, Move, Profile, Route } from "./types";
 
 export type Navigate = (screen:Route["screen"],id?:string)=>void;
 
@@ -34,17 +34,25 @@ export function RosterScreen({fighters,profile,pick,back}:{fighters:Fighter[];pr
   </section>;
 }
 
-export function FighterScreen({fighter,profile,change,back,go}:{fighter:Fighter;profile:Profile;change:(path:string,body:object)=>Promise<void>;back:()=>void;go:Navigate}) {
+export function FighterScreen({fighter,profile,change,back,go,motion}:{fighter:Fighter;profile:Profile;change:(path:string,body:object)=>Promise<void>;back:()=>void;go:Navigate;motion:boolean}) {
   const favorite=profile.favorites.includes(fighter.id);
+  const [preview,setPreview]=useState<{move:Move["category"];sequence:number}>();
+  const selectedMove=fighter.moves.find(move=>move.category===preview?.move);
+  const notice=preview && (!fighter.animation?.[preview.move] ? "Move animation pending." : !motion ? "Motion is off." : "");
   return <section className="sheet"><Header title={fighter.name} back={back} tag="Fighter dossier"/>
-    <div className="dossier"><div className="dossier-art"><Sprite fighter={fighter}/></div><div>
+    <div className="dossier"><div className="dossier-art"><FighterMotion fighter={fighter} motion={motion} playback={preview}/></div><div>
+      <div className="move-list">{fighter.moves.map(move=><button key={move.category} className="dossier-move"
+        aria-pressed={selectedMove?.category===move.category}
+        onClick={()=>setPreview(last=>({move:move.category,sequence:(last?.sequence ?? 0)+1}))}>
+        <span className="move-height">{label(move.category)}</span><strong>{move.name}</strong>
+        {fighter.animation?.[move.category] && motion && <Play aria-hidden/>}
+      </button>)}</div>
+      {selectedMove && <p className="small">{selectedMove.description}</p>}
+      {notice && <p className="muted small" role="status">{notice}</p>}
       {fighter.weapon && <p className="eyebrow">{fighter.weapon}</p>}{fighter.biography && <p>{fighter.biography}</p>}
       <div className="action-row"><button className="primary" disabled={profile.fighter===fighter.id}
         onClick={()=>void change("/fighter",{fighter:fighter.id})}>{profile.fighter===fighter.id ? "Equipped" : "Choose fighter"} <Check/></button>
         <button aria-pressed={favorite} onClick={()=>void change("/favorite",{fighter:fighter.id,enabled:!favorite})}><Heart fill={favorite?"currentColor":"none"}/> {favorite?"Favorited":"Favorite"}</button></div>
-      <div className="move-list">{fighter.moves.map(move=><article key={move.category}><span>{label(move.category)}</span><div>
-        <h3>{move.name}</h3><p>{move.description}</p></div></article>)}</div>
-      <p className="muted small">Move descriptions follow the roster handoff.</p>
       <button onClick={()=>go("lobby")}>Return to lobby <ArrowRight/></button>
     </div></div>
   </section>;

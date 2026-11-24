@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import type { Page } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
+import type { Fighter } from "./types";
 
 async function enter(page:Page,player=1) {
   await page.goto("/arcade/index.html");
@@ -10,9 +11,24 @@ async function enter(page:Page,player=1) {
   await expect(page.getByRole("heading",{name:/WELCOME TO/})).toBeVisible();
 }
 
+async function withTestAttacks(page:Page) {
+  await page.route("**/api/miniapp/roster",async route=>{
+    const response=await route.fetch();
+    const data:{fighters:Fighter[]}=await response.json();
+    for (const fighter of data.fighters) {
+      const idle=fighter.animation?.idle;
+      // Reuse a loaded asset to exercise playback before attack artwork is delivered.
+      if (idle?.kind==="webp") fighter.animation={...fighter.animation,
+        HIGH:{...idle,durationMs:1500},LOW:{...idle,durationMs:1500}};
+    }
+    await route.fulfill({response,json:data});
+  });
+}
+
 test("responsive intro, roster, equipment and real bot exchanges",async({page},info)=>{
   const capture=process.env.MINIAPP_SCREENSHOTS;
   if (capture) mkdirSync(capture,{recursive:true});
+  await withTestAttacks(page);
   await page.goto("/arcade/index.html");
   await expect(page.getByRole("heading",{name:/CRASHØUT GUEST ŁIST/})).toBeVisible();
   if(capture) await page.screenshot({path:join(capture,`${info.project.name}-entry.png`),fullPage:true,animations:"disabled"});
@@ -26,6 +42,15 @@ test("responsive intro, roster, equipment and real bot exchanges",async({page},i
   await page.getByRole("textbox",{name:"Find a fighter"}).fill("reroxy");
   await page.getByRole("button",{name:/THE REROXY/}).click();
   await expect(page.getByText("THE RIOT BOARD",{exact:true})).toBeVisible();
+  const dossier=page.locator(".dossier-art");
+  await expect(dossier.locator('[data-animation="idle"]')).toBeVisible();
+  if(capture) await page.screenshot({path:join(capture,`${info.project.name}-idle-dossier.png`),fullPage:true});
+  await page.getByRole("button",{name:/^HIGH WHO'S A GOOD BITCH/}).click();
+  await expect(dossier.locator('[data-animation="HIGH"]')).toBeVisible();
+  await expect(dossier.locator('[data-animation="idle"]')).toBeVisible();
+  await page.getByRole("button",{name:/^MED /}).click();
+  await expect(page.getByRole("status")).toContainText("Move animation pending.");
+  await expect(dossier.locator('[data-animation="idle"]')).toBeVisible();
   if(await page.getByRole("button",{name:"Choose fighter",exact:true}).count()) {
     await page.getByRole("button",{name:"Choose fighter",exact:true}).click();
   }
@@ -36,18 +61,33 @@ test("responsive intro, roster, equipment and real bot exchanges",async({page},i
   await page.getByLabel("Bot guest").selectOption("the-baddie");
   await page.getByRole("button",{name:"Preview match"}).click();
   await page.getByRole("button",{name:"Start practice"}).click();
+  await expect(page.getByRole("heading",{name:"GUEST VS GUEST"})).toBeVisible();
+  const idle=page.locator('.stage [data-animation="idle"]:visible');
+  await expect(idle).toHaveCount(2);
+  if(capture) await page.screenshot({path:join(capture,`${info.project.name}-versus.png`),fullPage:true});
   await expect(page.getByRole("heading",{name:"THE ARENA",exact:true})).toBeVisible();
+  await expect(idle).toHaveCount(2);
   if(capture) await page.screenshot({path:join(capture,`${info.project.name}-arena.png`),fullPage:true,animations:"disabled"});
   await page.getByRole("button",{name:/^HIGH /}).click();
   await expect(page.locator(".narration")).toContainText("WHO'S A GOOD BITCH?");
 });
 
 test("two players claim an open invite and unlock only their own picks",async({page,browser,baseURL})=>{
+  await withTestAttacks(page);
   await enter(page);
   const second=await browser.newContext({baseURL});
   try {
     const other=await second.newPage();
+    await withTestAttacks(other);
     await enter(other,2);
+    for (const [participant,name] of [[page,"THE REROXY"],[other,"THE BADDIE"]] as const) {
+      await participant.getByRole("button",{name:/GUEST ŁIST Browse/}).click();
+      await participant.getByRole("button",{name:new RegExp(name)}).click();
+      const choose=participant.getByRole("button",{name:"Choose fighter",exact:true});
+      if (await choose.count()) await choose.click();
+      await expect(participant.getByRole("button",{name:"Equipped",exact:true})).toBeDisabled();
+      await participant.getByRole("button",{name:/Return to lobby/}).click();
+    }
     await page.getByRole("button",{name:/CREATE MATCH/}).click();
     await page.getByRole("button",{name:"Invite code",exact:true}).click();
     await page.getByRole("button",{name:"Preview match"}).click();
@@ -63,7 +103,16 @@ test("two players claim an open invite and unlock only their own picks",async({p
     await page.getByRole("button",{name:/^HIGH /}).click();
     await expect(page.getByRole("heading",{name:"HIGH locked"})).toBeVisible();
     await expect(other.getByRole("heading",{name:"Choose your move"})).toBeVisible();
+    for (const participant of [page,other]) {
+      await expect(participant.locator('.stage [data-animation="idle"]:visible')).toHaveCount(2);
+      await expect(participant.locator('.stage [data-animation="HIGH"]')).toHaveCount(0);
+    }
     await other.getByRole("button",{name:/^LOW /}).click();
+    await Promise.all([page,other].map(async participant=>{
+      await expect(participant.locator('.stage .left [data-animation="HIGH"]')).toBeVisible();
+      await expect(participant.locator('.stage .right [data-animation="LOW"]')).toBeVisible();
+      await expect(participant.locator('.stage [data-animation="idle"]:visible')).toHaveCount(2);
+    }));
     await expect(other.getByText(/HIGH 50 DMG/)).toBeVisible();
     await expect(page.getByText(/HIGH 50 DMG/)).toBeVisible();
     await expect(page.getByLabel("Samoxic health")).toHaveAttribute("value","75");

@@ -294,6 +294,7 @@ function App() {
     catch(e){setNotice(String(e));}
   }
   const openDossier=fighters.find(f=>f.id===route.id);
+  const motion=pref.motion && !reduced && !pref.saver;
   return <div className={`app ${pref.motion && !reduced?"":"reduce-motion"}`}>
     <header className="masthead"><div className="mast-inner"><Logo onClick={()=>profile ? go("lobby"):setStarted(false)}/>
       {profile ? <div className="mast-actions">
@@ -308,7 +309,7 @@ function App() {
       <main className="wrap app-main">
         {route.screen==="lobby" && <Lobby profile={profile} fighter={selected} fighters={fighters} go={go} network={config.network}/>}
         {route.screen==="roster" && <RosterScreen fighters={fighters} profile={profile} pick={id=>go("fighter",id)} back={back}/>}
-        {route.screen==="fighter" && openDossier && <FighterScreen fighter={openDossier} profile={profile} change={change} back={back} go={go}/>}
+        {route.screen==="fighter" && openDossier && <FighterScreen key={openDossier.id} fighter={openDossier} profile={profile} change={change} back={back} go={go} motion={motion}/>}
         {route.screen==="create" && <CreateScreen draft={draft} setDraft={setDraft} fighters={fighters} back={back} go={go} config={config}/>}
         {route.screen==="join" && <JoinScreen key={route.code} initial={route.code} back={back} go={go}/>}
         {(route.screen==="active" || route.screen==="inbox") && <ActiveScreen profile={profile} config={config} inbox={route.screen==="inbox"} back={back} go={go}/>}
@@ -323,7 +324,7 @@ function App() {
         {route.screen==="help" && <Help back={back}/>}
         {route.screen==="arena" && route.id && <FightScreen key={route.id} id={route.id} fighters={fighters} back={back} lobby={()=>go("lobby")}
           practice={practice} rematch={(fighter,opponent,mode)=>{setDraft({...initialDraft,fighter,opponent,mode,kind:"target"});go("create");}}
-          motion={pref.motion && !reduced} haptics={pref.haptics}/>}
+          motion={motion} haptics={pref.haptics}/>}
         {route.screen==="lobby" && !profile.starter && <div className="starter"><IdCard/><span><b>New on the list?</b> Claim your one-time starter credits.</span>
           <button disabled={starterBusy} onClick={async()=>{setStarterBusy(true);try{await api("/starter",{});await refresh();}catch(e){setNotice(String(e));}finally{setStarterBusy(false);}}}>Claim credits</button></div>}
         {notice && <p className="notice toast" role="status"><ShieldCheck/>{notice}<button onClick={()=>setNotice("")} aria-label="Dismiss notice">×</button></p>}
