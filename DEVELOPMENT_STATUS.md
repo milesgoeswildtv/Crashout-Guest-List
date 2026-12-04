@@ -47,3 +47,11 @@ The implementation adds an opt-in arcade API, React frontend, and additive D1 id
 | Feature | Status | Implementation and dependencies | Tests and release evidence | Outstanding work |
 | --- | --- | --- | --- | --- |
 | The Pixel reconstruction and HIGH pilot | TESTED | [Experimental lab](experiments/guest-motion/README.md), Blender, Python, Pillow, FFmpeg | 240 RGBA review frames and export formats checked. Three full-size benchmark frames. Experimental branch only. | Facial likeness, cloth finish and grip silhouette review. Remaining clips require approval of HIGH. |
+
+## Generation II
+
+| Feature | Status | Implementation and dependencies | Tests and release evidence | Outstanding work |
+| --- | --- | --- | --- | --- |
+| Generation II source registry | TESTED | [Roster manifests](generation-ii/manifests/roster.json), original Dropbox cards, graphics and game pieces | 12 identities confirmed and 47 references matched to source content hashes. Isolated from both games. | Highsmokezz standalone dossier absent. John Wick replacement equipment awaits a confirmed source. |
+| Gate A gallery | TESTED | [Gallery and build instructions](generation-ii/README.md), Python and Pillow | Local desktop and iPhone-sized Chromium coverage for zoom, transparency, revision review, persistence and history transfer. | Actual device review. |
+| Sam standard master | IMPLEMENTED | `generation-ii/characters/sam/masters/`, native ImageGen | R02 passed 2:3, alpha, clear bounds and ground line checks. R01 retained in revision history. | Owner review of identity, angle, stance and equipment at Gate A. |

@@ -1,0 +1,798 @@
+{
+  "schemaVersion": 1,
+  "expectedCount": 12,
+  "origin": {
+    "game": "Killeя Amøng Us",
+    "canonicalRegistry": "https://github.com/milesgoeswildtv/KILLER-AMONG-US/blob/f7fa5a2872090cd98c6b0a47b20481279d935b4d/public/characters.js",
+    "sourcePolicy": "Cards and graphics establish identity. Physical dimensions follow the directive or a labeled production estimate."
+  },
+  "fighters": [
+    {
+      "id": "sam",
+      "name": "Sam",
+      "archetype": "The Firestarter",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "SAM NORMAL.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/SAM NORMAL.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAhQ",
+          "dropboxHash": "1022bba9bdec08302f9cf2b9b04e0441e5704e8777231f7f9445a7bea8df7fe0"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "SAM KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/SAM KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAgg",
+          "dropboxHash": "00448b46cbae13ed793e4847416924750397c512c81ea168a81d148f22a174b4"
+        },
+        "graphic": {
+          "folder": "Suspect Graphics",
+          "file": "SAM GRAPHIC.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Graphics/SAM GRAPHIC.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAlw",
+          "dropboxHash": "269fda7c61f5cfbe4a5f28734ea6493794f5238a700559bd52ad9aab40f85cea"
+        },
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE FIRESTARTER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE FIRESTARTER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAcw",
+          "dropboxHash": "60a05a0681154027b95ffab2a1fe9ddf5c9e00520ee87b411692edf91b428374"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Light to medium-light skin, angular lower face, black rectangular sunglasses, lightly stubbled jaw.",
+        "hair": "Red visible through a reversed black-and-red cap under the hood in standard. Exposed red hair with pale streaks in killer.",
+        "bodyType": "Lean adult build. Standard card is cropped just below the hips.",
+        "clothing": "Black hooded top and worn black leather with zips, hardware and hand-marked details. Dark cargo-style trousers visible at the top.",
+        "accessories": "Thin pendant chains including a spade and a small rectangular pendant, rings and waist chains.",
+        "tattoosAndPiercings": "Forearm ink is visible in the killer card. No extra patterns are assigned.",
+        "personality": "Pressures and provokes to expose what others conceal, from the official dossier."
+      },
+      "standardAppearance": "Hood up over the backward red-and-black cap, sunglasses, layered black biker jacket and hoodie.",
+      "killerAppearance": "Hood down, exposed red hair, rolled sleeves, distressed and blood-marked leather, shades retained.",
+      "equipment": {
+        "sourcePiece": "The Lighter",
+        "guestListEquipment": "Closed brass flip-top pocket lighter",
+        "physicalDimensions": "5–6 cm tall when closed, pilot target 5.5 × 3.5 cm.",
+        "dimensionBasis": "Directive; width is a conventional production target."
+      },
+      "authorizedExceptions": [
+        "Carry the lighter at normal pocket scale."
+      ],
+      "openSourceQuestions": [
+        "Lower trouser and boot construction goes beyond the standard card."
+      ],
+      "creativeReconstruction": [
+        "Extended the standard card to a standing full body. Pocket construction, waist chain drape and lace-up boots follow the previously supplied full-body likeness as wardrobe guidance only.",
+        "Relaxed the free hand beside the pocket in R02 so both hands read clearly. Kept hood, cap, shades and jewelry from the standard card.",
+        "Changed the brass prop to its normal closed form. Surface lettering and card graphics were omitted."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "sam-standard-r01.png",
+          "sha256": "46213cf1ec788c0db56c1bd3e479f5c5ff736e906f20a2a77a30aa44618dbce8",
+          "status": "revision-required",
+          "nativeResolution": "1024 × 1536 RGBA, native ImageGen output",
+          "notes": [
+            "Semi-realistic rendering preserves the standard cap, hood, shades, lean adult frame, spade pendant and black leather construction.",
+            "The pilot depicts the standard appearance. The killer card remains a distinct source for a later variation.",
+            "Hood and boots sit within about 1% of the illustration boundary. Free hand is hidden in the pocket."
+          ]
+        },
+        {
+          "id": "R02",
+          "file": "sam-standard-r02.png",
+          "sha256": "03d2fb0faffb4df4ccf52fc3b9905f282b81c11fa24e4a80e272c86f9ed00dc8",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA, native ImageGen output",
+          "notes": [
+            "Semi-realistic rendering preserves the standard cap, hood, shades, lean adult frame, spade pendant and black leather construction.",
+            "The pilot depicts the standard appearance. The killer card remains a distinct source for a later variation.",
+            "Expanded the clear framing and exposed both hands. Alpha and full-body geometry pass the technical review.",
+            "Lighter case appears about 3.4% of the rendered body height. This supports pocket scale. Exact real-world scale needs an equipment turnaround.",
+            "The stance is close to frontal with a slight turn. Review the preferred facing and lower-body reconstruction at Gate A.",
+            "Rigging will need an independent lighter, finger and grip studies, and anatomy beneath the jacket."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Angular jaw, nose, skin tone and rectangular shades are recognizable in the standard card comparison. Final likeness needs owner approval."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Red front strands, backward red-and-black cap and hood remain visible. Exposed killer hairstyle belongs to its separate variant."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "Lean adult proportions follow the original torso and the supplied full-body likeness. No exact height is inferred."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "Layered black leather and hoodie match the source. Cargo construction and boot style use the supplemental full-body reference. Readable sleeve lettering was intentionally omitted."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "Silver chains, spade and small rectangular pendants, waist hardware, wrist bands and rings are visible."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "A single worn brass flip-top case is shown closed in his hand. The source pedestal, decorative tag stand, and flame are excluded."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "The visible body of the lighter is approximately 3.4% of the fighter height. Confirm 5–6 cm separately with a prop turnaround."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Hood, both hands, the lighter and both boot soles are fully visible. Individual alpha bounds measure 4.0% top and 4.2% bottom clearance."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Arm lengths, knee placement and boot contact look plausible. The raised fingers visibly overlap the small case. Hidden finger anatomy needs a grip study before rigging."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "Asymmetrical standing pose with the free hand outside the pocket. The angle is close to frontal and needs review against the requested slight screen-right turn."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Viewed on a neutral flat color and a checkerboard. Clear alpha surrounds the character without a backdrop or floor."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Pilot establishes the material and silhouette target. Consistency between fighters remains open until another master is reviewed."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Hands and limbs read as separate silhouettes. Purpose-built hidden joints, grip artwork, and accessories still need Gate B reconstruction."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kass",
+      "name": "Kass",
+      "archetype": "The Queenpin",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "KASS NORMAL.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/KASS NORMAL.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAfQ",
+          "dropboxHash": "701d877b96d0c117769cc303eea30b320dc0dfa9c5ce60dd2914bae0fe21ce11"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "KASS KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/KASS KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAgQ",
+          "dropboxHash": "482d7382d7da340202a7a60c21d8e6226d1461e6e0706f597fcebf936d5637b4"
+        },
+        "graphic": {
+          "folder": "Suspect Graphics",
+          "file": "KASS GRAPHIC.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Graphics/KASS GRAPHIC.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAmQ",
+          "dropboxHash": "4d8b7f51953790f667f06f95472899947bb8b202484f7d0ab2dbf313471b696b"
+        },
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE QUEENPIN.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE QUEENPIN.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAdQ",
+          "dropboxHash": "e108a96174779c7a28d735ea994f856159f952522cb2d69c80940e97bc66895d"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Light to medium-light skin, defined brows and liner, dark rectangular glasses.",
+        "hair": "Long, voluminous wavy dark brown hair with a lifted half-up crown and warm highlights.",
+        "bodyType": "Adult with a full-figured upper silhouette. Lower build is largely obscured in standard.",
+        "clothing": "Dark buttoned blazer over a black ribbed scoop-neck top, killer tailoring includes dark high-neck layers and fitted gloves.",
+        "accessories": "Black spade pendant, rectangular glasses and rings.",
+        "tattoosAndPiercings": "Visible forearm tattoo sleeve. Confirm motifs from the original rather than adding new ink.",
+        "personality": "Connects people and stays several steps ahead. The dossier emphasizes influence, loyalty and planning."
+      },
+      "standardAppearance": "Composed seated reference in a dark blazer and scoop-neck top with one exposed tattooed forearm.",
+      "killerAppearance": "High-neck black top, draped dark tailored coat or cape, dark gloves, high waist, red-lit outfit.",
+      "equipment": {
+        "sourcePiece": "The Master Key",
+        "guestListEquipment": "Ordinary handheld master key with the source bow design",
+        "physicalDimensions": "7–10 cm long.",
+        "dimensionBasis": "Directive."
+      },
+      "authorizedExceptions": [],
+      "openSourceQuestions": [],
+      "creativeReconstruction": [],
+      "revisions": []
+    },
+    {
+      "id": "3eys",
+      "name": "3EYS",
+      "archetype": "The Renegade",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "3EYS NORMAL.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/3EYS NORMAL.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAiA",
+          "dropboxHash": "cb50bafe07b5af8eda7ea3062b1d6c58a0244d2f366431c98ad9997e7599fc8d"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "3EYS KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/3EYS KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAhg",
+          "dropboxHash": "a85fcd6fe0a859c905106411440a6bced53211ea37b62e124f918f26f2036776"
+        },
+        "graphic": {
+          "folder": "Suspect Graphics",
+          "file": "3EYS GRAPHIC.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Graphics/3EYS GRAPHIC.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAnw",
+          "dropboxHash": "64e7eac8a4615ed74e580b038de8aa8293ec767f5db55e80db20bb1f4c722b8f"
+        },
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE RENEGADE.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE RENEGADE.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAdg",
+          "dropboxHash": "6de979a95338ffc4f5ca80b0dc081af8f58bc7b7a98ac52055c03d3ebd0e8892"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Light to medium-light skin, strong brow, long lower face with slight mustache and chin hair.",
+        "hair": "Long, tousled dark-brown waves, strands falling across the face.",
+        "bodyType": "Lean adult silhouette, lower leg proportions obscured by the seated pose.",
+        "clothing": "Black zippered leather jacket over a light shirt in standard; heavy dark sleeveless or cropped-sleeve styling in killer.",
+        "accessories": "Dark pendants, rings, bracelets and waist chain visible.",
+        "tattoosAndPiercings": "Extensive tattooing on the exposed forearms.",
+        "personality": "Works around rules, makes their own access and turns obstacles into opportunities, from the dossier."
+      },
+      "standardAppearance": "Relaxed seated pose in dark trousers, open dark leather and light tee.",
+      "killerAppearance": "Dark layers, spade upper-arm accent and stained light sleeve or hanging cloth; long hair and ink remain visible.",
+      "equipment": {
+        "sourcePiece": "The Bottle Opener",
+        "guestListEquipment": "Pocket folding switchblade and bottle opener",
+        "physicalDimensions": "8–11 cm closed length as a guide.",
+        "dimensionBasis": "Pocket-size directive; numeric guide is a production estimate."
+      },
+      "authorizedExceptions": [
+        "Keep the folding combination tool at pocket scale."
+      ],
+      "openSourceQuestions": [],
+      "creativeReconstruction": [],
+      "revisions": []
+    },
+    {
+      "id": "andu",
+      "name": "aNDu",
+      "archetype": "The Opportunist",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "aNDu NORMAL.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/aNDu NORMAL.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAjA",
+          "dropboxHash": "a5f4481ea145d06b833a93f1a26e8929ed7af863a79fa28e798aa94b55aeb444"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "aNDu KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/aNDu KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAiw",
+          "dropboxHash": "466df99442abe5f91fe77f877728efbcc2dbb1430774f0ca0a607b5560498659"
+        },
+        "graphic": {
+          "folder": "Suspect Graphics",
+          "file": "aNDu GRAPHIC.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Graphics/aNDu GRAPHIC.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAmg",
+          "dropboxHash": "9380fd02dbc4c2bbbe2476e2dc2c1c0c8f8769b0211ba2611fc8d79692f47fdd"
+        },
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE OPPORTUNIST.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE OPPORTUNIST.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAcg",
+          "dropboxHash": "f8d97067fcc516dd13792d15474082bcb04daa4201823203de8c8ac3ee6522fd"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Medium warm skin, round glasses, defined brows, trimmed mustache and pointed goatee.",
+        "hair": "Short dark hair combed back with neat sides.",
+        "bodyType": "Medium adult build. Standard cropped above the waist.",
+        "clothing": "Dark collared overcoat, smart black high-neck inner layers and scarf-like drape in standard.",
+        "accessories": "Round wire-style glasses and a small rectangular pendant.",
+        "tattoosAndPiercings": "Killer card reveals forearm tattoos and a wristwatch. Standard sleeves obscure the forearms.",
+        "personality": "Calm, observant, waits for an opening and uses it, from the dossier."
+      },
+      "standardAppearance": "Dark structured coat and high neck, reserved expression.",
+      "killerAppearance": "Dark wine-red collared shirt and dark waistcoat, sleeves rolled and marked, glasses and facial hair retained.",
+      "equipment": {
+        "sourcePiece": "The Pocket Watch",
+        "guestListEquipment": "Antique brass pocket watch with chain",
+        "physicalDimensions": "4–5 cm across the watch face.",
+        "dimensionBasis": "Directive."
+      },
+      "authorizedExceptions": [],
+      "openSourceQuestions": [],
+      "creativeReconstruction": [],
+      "revisions": []
+    },
+    {
+      "id": "greatlegs",
+      "name": "Greatlegs",
+      "archetype": "The Riotress",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "GREATLEGS NORMAL.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/GREATLEGS NORMAL.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAkg",
+          "dropboxHash": "c90e4698706ee339620b49c50d2245976fe0a85920e77cd5a32c42f8b30c32fd"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "GREATLEGS KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/GREATLEGS KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAkQ",
+          "dropboxHash": "9d8d5c7a000360520445996bef8d2e8a1541237094f970b74a31e434e9a62e27"
+        },
+        "graphic": {
+          "folder": "Suspect Graphics",
+          "file": "GREATLEGS GRAPHIC.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Graphics/GREATLEGS GRAPHIC.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAmA",
+          "dropboxHash": "cd854434b22590576ea34f617d246546b98384aae2c63f3739523b5479ef6e4a"
+        },
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE RIOTRESS.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE RIOTRESS.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAeA",
+          "dropboxHash": "996106338b3a4888c850c4dc2fe3939d4270cef9ed59333d478d7085191f3031"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Light to medium-light skin, strong brows, lined eyes and full lips.",
+        "hair": "Long, dark voluminous waves sweeping over one shoulder.",
+        "bodyType": "Lean adult silhouette. Lower legs and footwear are absent from the standard card.",
+        "clothing": "Burgundy ribbed one-shoulder top, black short pleated skirt, belt or chains and ripped dark hosiery.",
+        "accessories": "Hoops, pendants, bracelets, waist chain.",
+        "tattoosAndPiercings": "Exposed arm tattooing and ear piercings are visible.",
+        "personality": "Disruptive, provocative and comfortable steering the chaos, from the dossier."
+      },
+      "standardAppearance": "Burgundy asymmetric top, pleated black skirt and ripped hosiery.",
+      "killerAppearance": "Distressed and ruched burgundy outfit, torn hosiery and marked skin; broken bottle appears in source art.",
+      "equipment": {
+        "sourcePiece": "The Shattered Bottle",
+        "guestListEquipment": "Conventional champagne-bottle proportions",
+        "physicalDimensions": "Approx. 29–32 cm tall for a complete 750 mL bottle.",
+        "dimensionBasis": "Conventional scale specified; height is a production estimate."
+      },
+      "authorizedExceptions": [
+        "The directive sets normal champagne-bottle scale. The original piece is depicted broken."
+      ],
+      "openSourceQuestions": [
+        "Confirm the runtime bottle condition when her master is reviewed."
+      ],
+      "creativeReconstruction": [],
+      "revisions": []
+    },
+    {
+      "id": "highsmokezz",
+      "name": "Highsmokezz",
+      "archetype": "The Remnant",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "HIGHSMOKEZZ NORMAL.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/HIGHSMOKEZZ NORMAL.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAkA",
+          "dropboxHash": "cb7e0852e27dbbaf7989cfeecef757b6e85fc241c9485e0118a18381ec415502"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "HIGHSMOKEZZ KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/HIGHSMOKEZZ KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAjw",
+          "dropboxHash": "0b61a99d624a19ee0270f0c2d5fff0d2f8bcc9e9f5c2ede98a5201667dfc807f"
+        },
+        "graphic": null,
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE REMNANT.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE REMNANT.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAdA",
+          "dropboxHash": "1c2fd5fd56e76e95fb467b72fdaed5b5523c5d2a4095848994a1a44a24d31ca0"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Light to medium warm skin, light-frame glasses and a close-trimmed dark beard.",
+        "hair": "Short dark hair mostly covered by a black cap with a gold spade.",
+        "bodyType": "Stockier adult build with broad shoulders; exact standing proportions remain unconfirmed.",
+        "clothing": "Black quilted outerwear with dark red lining and loose dark trousers in standard.",
+        "accessories": "Gold chain, gold wristwatch with green dial, stud earring, clear lenses.",
+        "tattoosAndPiercings": "Killer card exposes extensive arm ink. Standard outerwear covers most of it.",
+        "personality": null
+      },
+      "standardAppearance": "Seated, black cap and quilted jacket, dark base layers and gold details.",
+      "killerAppearance": "Black short-sleeve top, marked cargo trousers, visible arm tattoos, cap and bulky red-accent sneakers.",
+      "equipment": {
+        "sourcePiece": "Gold wristwatch with green dial",
+        "guestListEquipment": "The source gold wristwatch as a normal wrist accessory",
+        "physicalDimensions": "38–44 mm watch case as a guide.",
+        "dimensionBasis": "Visual source; numerical range is a production estimate."
+      },
+      "authorizedExceptions": [],
+      "openSourceQuestions": [
+        "No standalone suspect graphic was present in Dropbox or the official registry. Both cards and the game piece remain available.",
+        "Official narrative personality copy and the Guest Łist combat role of the watch are unconfirmed."
+      ],
+      "creativeReconstruction": [],
+      "revisions": []
+    },
+    {
+      "id": "john-wick",
+      "name": "John Wick",
+      "archetype": "The Hustler",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "JOHN WICK NORMAL.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/JOHN WICK NORMAL.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAlA",
+          "dropboxHash": "42eb43eb29e924d9a1aa817e85cd46b79bd97af08fbefc58990c399868ef264c"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "JOHN WICK KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/JOHN WICK KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAkw",
+          "dropboxHash": "9718c62478cdfb77a20c1081d3e40705d9812b0323b7b21cfac033af4f3d4294"
+        },
+        "graphic": {
+          "folder": "Suspect Graphics",
+          "file": "JOHN WICK GRAPHIC.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Graphics/JOHN WICK GRAPHIC.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAng",
+          "dropboxHash": "860124565803ef6c757ea144e4431c02bb57d9be8aec3978b7c3c859ae191497"
+        },
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE HUSTLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE HUSTLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAcQ",
+          "dropboxHash": "2e055e737b5ee09e6dcd73dbad31ab1d77395eaa7401794e40ad7288ccf00ffc"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Medium warm skin, strong dark brows, short mustache and light chin stubble.",
+        "hair": "Short, combed dark hair with pale streaks toward the front.",
+        "bodyType": "Fit adult build. Standard card shows seated upper body and folded trouser silhouette.",
+        "clothing": "Dark hoodie and dark trousers in standard. Killer shows a light rolled-sleeve shirt, vest, tie and straps.",
+        "accessories": "Gold spade pendant, rings and watch, and a cigar in the standard card.",
+        "tattoosAndPiercings": "Distinct tattoos on exposed forearms.",
+        "personality": "Plans several turns ahead and converts opportunity into advantage, from the dossier."
+      },
+      "standardAppearance": "Relaxed dark hooded clothing, gold jewelry, cigar in hand and original cash context.",
+      "killerAppearance": "Smart dark vest and tie with white rolled sleeves, exposed tattooed forearms and gold watch.",
+      "equipment": {
+        "sourcePiece": "The Money Roll",
+        "guestListEquipment": null,
+        "physicalDimensions": null,
+        "dimensionBasis": "The directive requires a documented replacement. Source art establishes only the original game piece."
+      },
+      "authorizedExceptions": [
+        "Use the separately authorized Guest Łist replacement equipment when its specification is confirmed."
+      ],
+      "openSourceQuestions": [
+        "Replacement equipment is unresolved. The money roll remains reference art only."
+      ],
+      "creativeReconstruction": [],
+      "revisions": []
+    },
+    {
+      "id": "leda",
+      "name": "Leda",
+      "archetype": "The Hellcat",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "LEDA NORMAL.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/LEDA NORMAL.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAfw",
+          "dropboxHash": "4b4fbc69db973624e6430e91df9df8fce18add5b60815706f9275dbdec049b6b"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "LEDA KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/LEDA KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAfg",
+          "dropboxHash": "d8ca0a5d11ded20f511d415ccba065740e8ef6c46cb15f3738b7e9ea85539e25"
+        },
+        "graphic": {
+          "folder": "Suspect Graphics",
+          "file": "LEDA GRAPHIC.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Graphics/LEDA GRAPHIC.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAnA",
+          "dropboxHash": "ded2219f38171a0584c9883685db28956282e6d2cde1ffd98123bd685efa04c3"
+        },
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE HELLCAT.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE HELLCAT.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAeg",
+          "dropboxHash": "ce5c3796c93ce4e9c5f4750079a5582a6316a81a31d285a1dc2e6045d6143313"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Light to medium-light skin, defined brows, dark liner and a composed expression.",
+        "hair": "Long straight to loosely wavy near-black hair.",
+        "bodyType": "Slim adult silhouette, shoes and lower legs cropped in standard.",
+        "clothing": "Black cropped hoodie or jacket over a fitted dark top, dark short skirt and torn dark tights.",
+        "accessories": "Belt, hip chain and visible small jewelry; killer has a soft pink hood with rabbit ears.",
+        "tattoosAndPiercings": "Most exposed skin shows makeup and the source variation markings. Additional ink and piercings are unconfirmed.",
+        "personality": "Loyal, sharp-tongued and affectionate while also irreverent, from the dossier."
+      },
+      "standardAppearance": "All-black layers, crop silhouette, skirt and dark ripped tights.",
+      "killerAppearance": "Plush pink rabbit-eared hood and suit, torn and stained finish, separate rabbit mask in hand.",
+      "equipment": {
+        "sourcePiece": "The Bunny Mask",
+        "guestListEquipment": "Wearable rabbit mask with the original ears and bow",
+        "physicalDimensions": "About 15–18 cm across the human face shell, ears additional.",
+        "dimensionBasis": "Face-sized directive; width is a production estimate."
+      },
+      "authorizedExceptions": [],
+      "openSourceQuestions": [],
+      "creativeReconstruction": [],
+      "revisions": []
+    },
+    {
+      "id": "noah-buddy",
+      "name": "Noah Buddy",
+      "archetype": "The Ghost",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "NOAH BUDDY NORMAL .PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/NOAH BUDDY NORMAL .PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAgA",
+          "dropboxHash": "45d44d5f939e6af099484ad2722831512191e6956d3ae423e8f9ef699f4b7258"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "NOAH BUDDY KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/NOAH BUDDY KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAhA",
+          "dropboxHash": "62d708b389b6e6fa34ea244e104fd21e39eb528f86d4e6e5260e27cbbe62eb59"
+        },
+        "graphic": {
+          "folder": "Suspect Graphics",
+          "file": "NOAH BUDDY GRAPHIC.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Graphics/NOAH BUDDY GRAPHIC.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAlg",
+          "dropboxHash": "7ca71771bc61424aca30771113e941f3efc51f86a9476200b3d7c008dc7bb36c"
+        },
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE GHOST.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE GHOST.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAeQ",
+          "dropboxHash": "e8364cf6b532db6838e91f61cb1503b8615f616e296863d634d4948f71728229"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Eyes, brows and a narrow band of skin are visible. Mouth, jaw and most of the face are covered.",
+        "hair": "Hair almost entirely hidden under the hood.",
+        "bodyType": "Adult hooded silhouette, lower body largely hidden in both cards.",
+        "clothing": "Layered black technical jacket, raised hood and black face covering.",
+        "accessories": "Dark zipper pulls. The badge in the dossier is a distinct personal item.",
+        "tattoosAndPiercings": "Visible skin is limited. Tattoos, full facial geometry and piercings remain unconfirmed.",
+        "personality": "Off-grid and discreet, values information and silence, from the dossier."
+      },
+      "standardAppearance": "Clean dark layered hood and black mask with reserved stance.",
+      "killerAppearance": "Weathered, marked dark hood and mask with red-lit panels and a small visible waist ring.",
+      "equipment": {
+        "sourcePiece": "The Faceless ID",
+        "guestListEquipment": "Standard access badge",
+        "physicalDimensions": "Approx. 85.6 × 54 mm for the badge body.",
+        "dimensionBasis": "Directive; nominal standard ID-1 size excludes the clip and lanyard."
+      },
+      "authorizedExceptions": [],
+      "openSourceQuestions": [
+        "Keep the face concealed. The cards do not establish its hidden appearance."
+      ],
+      "creativeReconstruction": [],
+      "revisions": []
+    },
+    {
+      "id": "squeaky",
+      "name": "Squeaky",
+      "archetype": "The Sleeper",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "SQUEAKY NORMAL.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/SQUEAKY NORMAL.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAiQ",
+          "dropboxHash": "e53601e463b4ae894a4d0648a39938dc91f2fde5fce98f07e2448a53d08650af"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "SQUEAKY KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/SQUEAKY KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAgw",
+          "dropboxHash": "372c8e6156adb407fa63667e49c93df6da18a77b982e4aed21b6428f02de564e"
+        },
+        "graphic": {
+          "folder": "Suspect Graphics",
+          "file": "SQUEAKY GRAPHIC.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Graphics/SQUEAKY GRAPHIC.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAnQ",
+          "dropboxHash": "bc090b5672c060bbc622513a24cb5e8af88f4aee682646a9861584c7cf9cb608"
+        },
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE SLEEPER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE SLEEPER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAfA",
+          "dropboxHash": "6e51962fff2fb29ad6000a0e5633957ebb109cf4281f32460ea2c8834bdb685e"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Deep brown skin, full lips and deliberate dark eye makeup.",
+        "hair": "Long, voluminous black curls with a side sweep.",
+        "bodyType": "Curvy adult silhouette. Lower body is partly shown in a reclining standard pose.",
+        "clothing": "Black deep-V sleeveless one-piece or matching tailored wide trousers in standard, glossy fitted trousers and jacket over burgundy in killer.",
+        "accessories": "Large hoops, small spade pendant and contrasting nail polish.",
+        "tattoosAndPiercings": "Ear piercings visible from hoops. No additional tattoos identified with confidence.",
+        "personality": "Quiet observer who listens and acts when the time is right, from the dossier."
+      },
+      "standardAppearance": "Relaxed black eveningwear with broad trouser drape and gold or metallic jewelry.",
+      "killerAppearance": "Burgundy top, black glossy belted trousers and jacket, original small ornate bottle in hand.",
+      "equipment": {
+        "sourcePiece": "The Poison Bottle",
+        "guestListEquipment": "Small decorative glass bottle",
+        "physicalDimensions": "About 6–9 cm tall including stopper.",
+        "dimensionBasis": "Palm-sized directive; height is a production estimate."
+      },
+      "authorizedExceptions": [],
+      "openSourceQuestions": [],
+      "creativeReconstruction": [],
+      "revisions": []
+    },
+    {
+      "id": "taytrash",
+      "name": "Taytrash",
+      "archetype": "The Delinquent",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "TAYTRASH NORMAL.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/TAYTRASH NORMAL.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAjQ",
+          "dropboxHash": "cd5a7208dedca67897013650a0e68d40147870e18b0c2d1b24821c8d779c7cf0"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "TAYTRASH KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/TAYTRASH KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAhw",
+          "dropboxHash": "1f029e2dbeb12b898d10ca65f8ce69b971f5a64adc53e78f561b4897872c7ee1"
+        },
+        "graphic": {
+          "folder": "Suspect Graphics",
+          "file": "TAYTRASH GRAPHIC.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Graphics/TAYTRASH GRAPHIC.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAlQ",
+          "dropboxHash": "370d283855044803ea31c7e3e75d8bd9eab98c1a6a11fb1602f32d6080615b22"
+        },
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE DELINQUENT.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE DELINQUENT.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAew",
+          "dropboxHash": "0ce98f139b65542bc3c8b09090db92b6da7cb16b8a02ff7108c835d9f240657f"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Light to medium-light warm skin, strong brow, dense full brown beard and mustache.",
+        "hair": "Brown hair mostly covered by a worn dark baseball cap.",
+        "bodyType": "Broad-shouldered adult build. Lower legs and footwear are obscured.",
+        "clothing": "Dark worn work jacket with rolled sleeves, faded dark T-shirt and dark jeans.",
+        "accessories": "Ornate belt buckle, wallet chain and work gloves tucked at the waist; cigarette in source standard composition.",
+        "tattoosAndPiercings": "Tattooed forearms with distinct motifs. Preserve the visual placement.",
+        "personality": "Defiant and resourceful, questions authority and improvises, from the dossier."
+      },
+      "standardAppearance": "Cap, beard, worn dark jacket, arms crossed, ornate buckle and loose workwear.",
+      "killerAppearance": "Distressed dark T-shirt, cap and belt retained, marked tattooed arms, baseball bat held across shoulders.",
+      "equipment": {
+        "sourcePiece": "The Broken Cuffs",
+        "guestListEquipment": "Standard baseball bat",
+        "physicalDimensions": "Approx. 76–86 cm for a usual adult bat.",
+        "dimensionBasis": "Directive; standard bat length is a production estimate."
+      },
+      "authorizedExceptions": [
+        "Guest Łist uses the bat shown in the killer card. Broken cuffs are the original board-game piece."
+      ],
+      "openSourceQuestions": [],
+      "creativeReconstruction": [],
+      "revisions": []
+    },
+    {
+      "id": "wescoastin",
+      "name": "Wescoastin",
+      "archetype": "The Maverick",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "WESCOASTIN NORMAL.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/WESCOASTIN NORMAL.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAjg",
+          "dropboxHash": "994c823b4f72bf6ea485dc152b5f33f3c40c9a60e85e85abd7b71b061ead716a"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "WESCOASTIN KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/WESCOASTIN KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAig",
+          "dropboxHash": "c3fb28f9cf4298491d50fb01f99224e1f19c47933bdc8c97ab6749da32380d61"
+        },
+        "graphic": {
+          "folder": "Suspect Graphics",
+          "file": "WESCOASTIN GRAPHIC.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Graphics/WESCOASTIN GRAPHIC.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAmw",
+          "dropboxHash": "e8f06afce7853315a80b89944961a570d55fafc352247d51e00be9200903c75b"
+        },
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE MAVERICK.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE MAVERICK.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAdw",
+          "dropboxHash": "ce68304e32d39d4756549b403af0f7083a9c290a7813d2aad376a98d2a28d568"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Medium warm skin, angular jaw, dark aviator-style sunglasses, defined mustache and short goatee.",
+        "hair": "Dark closely clipped sides with a combed-back short top.",
+        "bodyType": "Lean adult silhouette with a fitted upper shape. Lower legs omitted in standard.",
+        "clothing": "Black high-collared coat over a light tee and dark draped layers.",
+        "accessories": "Dark dog-tag pendant, sunglasses, wrist jewelry and ear piercing visible.",
+        "tattoosAndPiercings": "Visible forearm tattoo sleeve; killer has exposed chest/neck markings.",
+        "personality": "Independent, makes their own rules and uses unpredictability, from the dossier."
+      },
+      "standardAppearance": "Black raised collar, light inner shirt and dark dog tags. Stance shown seated.",
+      "killerAppearance": "Dark red patterned blazer and open dark shirt, sunglasses and forearm ink retained.",
+      "equipment": {
+        "sourcePiece": "The Dog Tags",
+        "guestListEquipment": "Pair of worn metal dog tags",
+        "physicalDimensions": "About 5 × 3 cm per tag.",
+        "dimensionBasis": "Visual source; typical dog-tag scale is a production estimate."
+      },
+      "authorizedExceptions": [],
+      "openSourceQuestions": [
+        "The equipable role of the tags in Guest Łist combat remains open."
+      ],
+      "creativeReconstruction": [],
+      "revisions": []
+    }
+  ]
+}
