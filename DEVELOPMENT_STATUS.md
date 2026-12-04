@@ -41,3 +41,9 @@ The implementation adds an opt-in arcade API, React frontend, and additive D1 id
 | Feature | Status | Implementation and dependencies | Tests and release evidence | Outstanding work |
 | --- | --- | --- | --- | --- |
 | Guest idles and move playback | DEPLOYED | `assets/manifest.json`, `public/roster/`, `miniapp/arena.tsx`, `miniapp/screens.tsx` | 18 Node and 8 Playwright checks passed. The Telegram preview roster and all 16 idle files returned HTTP 200 for commit `0305e61`. [Preview build](https://github.com/milesgoeswildtv/Crashout-Guest-List/pull/4) | Five idle clips, authored move clips, on-device Telegram review |
+
+## Guest Møtiøn Engine
+
+| Feature | Status | Implementation and dependencies | Tests and release evidence | Outstanding work |
+| --- | --- | --- | --- | --- |
+| The Pixel reconstruction and HIGH pilot | TESTED | [Experimental lab](experiments/guest-motion/README.md), Blender, Python, Pillow, FFmpeg | 240 RGBA review frames and export formats checked. Three full-size benchmark frames. Experimental branch only. | Facial likeness, cloth finish and grip silhouette review. Remaining clips require approval of HIGH. |
