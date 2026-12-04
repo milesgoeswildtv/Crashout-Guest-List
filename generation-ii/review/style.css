@@ -51,6 +51,7 @@ dd{margin:2px 0 0;color:var(--text)}
 .findings li,.history li{margin:.27rem 0}
 .findings p,.history time{color:var(--mute);font-size:.83rem}
 .findings details{margin-top:10px;padding-top:8px;border-top:1px solid var(--border)}
+.approval-block{margin:5px 0 8px;color:var(--pale)!important;font-size:.83rem}
 .findings summary{cursor:pointer;color:var(--pale);font-size:.86rem}
 .approval form{display:grid;gap:9px}
 .approval label{display:grid;gap:4px;font-size:.84rem}

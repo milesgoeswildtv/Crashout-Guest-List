@@ -29,7 +29,7 @@ function node(tag, value, cls) {
 }
 
 function eligible(candidate) {
-  return candidate && Object.values(candidate.checks).every(Boolean);
+  return candidate && !candidate.approvalBlock && Object.values(candidate.checks).every(Boolean);
 }
 
 function safeLog(events) {
@@ -156,7 +156,9 @@ function showFindings(section) {
     section.append(node("p","Technical and artistic checks are pending the first artwork revision."));
     return;
   }
-  section.append(node("p",revision.nativeResolution+" · "+revision.transparentPct+"% fully transparent pixels"));
+  section.append(node("p",revision.canvasSize.join(" × ")+" master canvas · "+revision.transparentPct+"% transparent pixels"));
+  section.append(node("p","Native artwork · "+revision.nativeResolution));
+  if (revision.approvalBlock) section.append(node("p",revision.approvalBlock,"approval-block"));
   const checks = node("ul");
   for (const [check, passed] of Object.entries(revision.checks)) {
     checks.append(node("li",(passed ? "Pass · " : "Review · ")+check));
@@ -235,6 +237,7 @@ function renderDetail() {
   showFindings(query(".findings div"));
 
   const form = query("form");
+  if (revision?.approvalBlock) form.before(node("p",revision.approvalBlock,"approval-block"));
   const select = form.elements.status;
   for (const [value,label] of Object.entries(labels)) {
     const option = node("option",label);

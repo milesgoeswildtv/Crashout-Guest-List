@@ -151,6 +151,85 @@
               "finding": "Hands and limbs read as separate silhouettes. Purpose-built hidden joints, grip artwork, and accessories still need Gate B reconstruction."
             }
           ]
+        },
+        {
+          "id": "R03",
+          "file": "sam-standard-r03.png",
+          "sha256": "1b174338868d721787561918e53bce9b254dfc15063ae23729575dd04534cf1b",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "03d2fb0faffb4df4ccf52fc3b9905f282b81c11fa24e4a80e272c86f9ed00dc8",
+            "offset": [
+              68,
+              152
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "notes": [
+            "Semi-realistic rendering preserves the standard cap, hood, shades, lean adult frame, spade pendant and black leather construction.",
+            "The pilot depicts the standard appearance. The killer card remains a distinct source for a later variation.",
+            "Expanded the clear framing and exposed both hands. Alpha and full-body geometry pass the technical review.",
+            "Lighter case appears about 3.4% of the rendered body height. This supports pocket scale. Exact real-world scale needs an equipment turnaround.",
+            "The stance is close to frontal with a slight turn. Review the preferred facing and lower-body reconstruction at Gate A.",
+            "Rigging will need an independent lighter, finger and grip studies, and anatomy beneath the jacket.",
+            "Aligned the approved-for-review artwork layer to the common roster canvas."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Angular jaw, nose, skin tone and rectangular shades are recognizable in the standard card comparison. Final likeness needs owner approval."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Red front strands, backward red-and-black cap and hood remain visible. Exposed killer hairstyle belongs to its separate variant."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "Lean adult proportions follow the original torso and the supplied full-body likeness. No exact height is inferred."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "Layered black leather and hoodie match the source. Cargo construction and boot style use the supplemental full-body reference. Readable sleeve lettering was intentionally omitted."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "Silver chains, spade and small rectangular pendants, waist hardware, wrist bands and rings are visible."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "A single worn brass flip-top case is shown closed in his hand. The source pedestal, decorative tag stand, and flame are excluded."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "The visible body of the lighter is approximately 3.4% of the fighter height. Confirm 5–6 cm separately with a prop turnaround."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Both soles, the head and prop remain fully visible on the shared 94% ground line."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Arm lengths, knee placement and boot contact look plausible. The raised fingers visibly overlap the small case. Hidden finger anatomy needs a grip study before rigging."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "Asymmetrical standing pose with the free hand outside the pocket. The angle is close to frontal and needs review against the requested slight screen-right turn."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Viewed on a neutral flat color and a checkerboard. Clear alpha surrounds the character without a backdrop or floor."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Pilot establishes the material and silhouette target. Consistency between fighters remains open until another master is reviewed."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Hands and limbs read as separate silhouettes. Purpose-built hidden joints, grip artwork, and accessories still need Gate B reconstruction."
+            }
+          ]
         }
       ]
     },
@@ -208,8 +287,107 @@
       },
       "authorizedExceptions": [],
       "openSourceQuestions": [],
-      "creativeReconstruction": [],
-      "revisions": []
+      "creativeReconstruction": [
+        "Finished the cropped lower outfit with tailored loose trousers and low black loafers."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "kass-standard-r01.png",
+          "sha256": "1041fdcaaa29626f69e5efd3e0077430de5620cd19428a88eb7c76eccc4a135d",
+          "status": "revision-required",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "956a1d3fd228a9e5d4486ff68e54fcd6b02872043297cc097c641cf178c24c68",
+            "offset": [
+              74,
+              123
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "approvalBlock": "Scaled the key down in a localized prop revision to keep it believable in the same grip.",
+          "notes": [
+            "Scaled the key down in a localized prop revision to keep it believable in the same grip.",
+            "Earlier ImageGen draft retained for comparison."
+          ]
+        },
+        {
+          "id": "R02",
+          "file": "kass-standard-r02.png",
+          "sha256": "448ab269763f352a09a567532c2e9b0e4d02657a0c4b6ac5e80311f69dbd15d1",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "ab5c95b95a1a47db0a3fb473ebf9cf3dbe056deac094d0afaee75fadc8e679c7",
+            "offset": [
+              75,
+              123
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "notes": [
+            "Brass spade-bow key, held by the pinched bow, with a narrow shaft and teeth.",
+            "One hand displays the hanging key at her side and the free hand clears the hip. Opening the hand and exposing the key socket are articulation tasks.",
+            "Scaled the key down in a localized prop revision to keep it believable in the same grip."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Dark rectangular frames and the same arched brows and lifted wavy crown identify the Queenpin."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Long, voluminous wavy dark brown hair with a lifted half-up crown and warm highlights."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "The dark blazer stays layered over a scoop-neck top. Straight tailored trousers and low polished loafers extend the seated crop. Lower-body extensions are adaptation work."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "The dark blazer stays layered over a scoop-neck top. Straight tailored trousers and low polished loafers extend the seated crop."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "The pendant, rings and exposed forearm ink remain separate visible details."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "Brass spade-bow key, held by the pinched bow, with a narrow shaft and teeth."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "Pocket-key proportions. The key is compared against the fingers and the 7–10 cm reference, with orthographic sizing still needed."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Head and both soles visible. Ground line 93.98%."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Reviewed facial planes, joint silhouette, feet and visible fingers beside the source. Owner review remains open."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "One hand displays the hanging key at her side and the free hand clears the hip. Opening the hand and exposing the key socket are articulation tasks."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Actual transparent PNG. Reviewed over a neutral tone and the gallery checkerboard."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Native figure pixels were placed on the shared canvas and ground line. Garments and silhouettes were checked against this fighter’s source."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Use this as finished appearance reference. Author internal anatomy, grips, overlaps and material separations after identity approval."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "3eys",
@@ -267,8 +445,85 @@
         "Keep the folding combination tool at pocket scale."
       ],
       "openSourceQuestions": [],
-      "creativeReconstruction": [],
-      "revisions": []
+      "creativeReconstruction": [
+        "Finished the cropped lower outfit with slim black denim and worn low canvas shoes. The folding tool is shown closed."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "3eys-standard-r01.png",
+          "sha256": "a42001b644eab75b5888994605ddefd3e57669627f49b63d1efd61fa3231eb98",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "fd3d81a83327b698c1f4e550a68826c404c7fa69d962b1c775cae3ed6f552311",
+            "offset": [
+              82,
+              128
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "notes": [
+            "The short closed black-and-brass folding combination tool is gripped low. The brass hook distinguishes it from a blade held open.",
+            "The dropped shoulders and separated hands read clearly. Signing off the near-frontal turn and hidden fingers remains a Gate A decision."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Long dark-brown waves, strong brow, angular jaw and light facial hair follow the reference."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Long, tousled dark-brown waves, strands falling across the face."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "Black leather, light tee, dark slim denim and low canvas shoes maintain the long, lean silhouette. Lower-body extensions are adaptation work."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "Black leather, light tee, dark slim denim and low canvas shoes maintain the long, lean silhouette."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "Necklaces, wallet chain and asymmetrical forearm tattoos follow the card."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "The short closed black-and-brass folding combination tool is gripped low. The brass hook distinguishes it from a blade held open."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "The closed prop sits comfortably within one palm, supporting the 8–11 cm design guide."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Head and both soles visible. Ground line 93.98%."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Reviewed facial planes, joint silhouette, feet and visible fingers beside the source. Owner review remains open."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "The dropped shoulders and separated hands read clearly. Signing off the near-frontal turn and hidden fingers remains a Gate A decision."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Actual transparent PNG. Reviewed over a neutral tone and the gallery checkerboard."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Native figure pixels were placed on the shared canvas and ground line. Garments and silhouettes were checked against this fighter’s source."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Use this as finished appearance reference. Author internal anatomy, grips, overlaps and material separations after identity approval."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "andu",
@@ -324,8 +579,107 @@
       },
       "authorizedExceptions": [],
       "openSourceQuestions": [],
-      "creativeReconstruction": [],
-      "revisions": []
+      "creativeReconstruction": [
+        "Continued the cropped coat into neatly tailored dark trousers and plain lace-ups. Presented the watch closed in a real grip."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "andu-standard-r01.png",
+          "sha256": "b9902cea25ed62fafb735a2324318c106d8f8775391772a20489d2b40236da90",
+          "status": "revision-required",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "eb993dea90797c07c9335a31736b9e6b8798a2af2bb4981dc2394607b7f6d268",
+            "offset": [
+              82,
+              130
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "approvalBlock": "Reduced the pocket watch case in a localized edit while preserving finger contact and the chain.",
+          "notes": [
+            "Reduced the pocket watch case in a localized edit while preserving finger contact and the chain.",
+            "Earlier ImageGen draft retained for comparison."
+          ]
+        },
+        {
+          "id": "R02",
+          "file": "andu-standard-r02.png",
+          "sha256": "dd5c43e035603deb0f467696cae1fbcf35158d38edc0cce577c85560bc4261ff",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "ff12df528ee2ce38dd6b34c0b7270f40d1b1d02fa295358cc452d65a09b6a7b5",
+            "offset": [
+              81,
+              130
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "notes": [
+            "Round antique pocket watch and draped chain remain distinct from the hand and outfit.",
+            "Weight rests through a casual stance. The display hand and chain need separate contact and rig controls.",
+            "Reduced the pocket watch case in a localized edit while preserving finger contact and the chain."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Round spectacles, swept short hair, warm complexion, neat mustache and goatee remain identifiable."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Short dark hair combed back with neat sides."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "Layered long dark coat and high-neck shirt are extended with tailored trousers and simple dark lace-ups. Lower-body extensions are adaptation work."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "Layered long dark coat and high-neck shirt are extended with tailored trousers and simple dark lace-ups."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "Small pendant, cloth drape and fine chain preserve his restrained rather than tactical silhouette."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "Round antique pocket watch and draped chain remain distinct from the hand and outfit."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "The watch appears as a small coin-sized case against his fingers, consistent with a 4–5 cm pocket watch. A turntable can fix its exact dimensions."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Head and both soles visible. Ground line 93.98%."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Reviewed facial planes, joint silhouette, feet and visible fingers beside the source. Owner review remains open."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "Weight rests through a casual stance. The display hand and chain need separate contact and rig controls."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Actual transparent PNG. Reviewed over a neutral tone and the gallery checkerboard."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Native figure pixels were placed on the shared canvas and ground line. Garments and silhouettes were checked against this fighter’s source."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Use this as finished appearance reference. Author internal anatomy, grips, overlaps and material separations after identity approval."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "greatlegs",
@@ -385,8 +739,85 @@
       "openSourceQuestions": [
         "Confirm the runtime bottle condition when her master is reviewed."
       ],
-      "creativeReconstruction": [],
-      "revisions": []
+      "creativeReconstruction": [
+        "Added low ankle boots beneath the original tights. Proposed an intact standard-scale bottle for the standard appearance."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "greatlegs-standard-r01.png",
+          "sha256": "a54c31d2fd056eddf544a87783b713d90551d16272b565f5531e1d767b9bd2ad",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "882c536b59d4eca70fde08bfd70242a21db90dbd26bcef27fcb8f58a8be02a48",
+            "offset": [
+              63,
+              118
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "notes": [
+            "The worn green-and-burgundy champagne bottle reads as a conventional intact bottle. Its narrow neck remains in hand.",
+            "Both hands and the bottle are visible. Choreography review can independently approve the intact and broken prop states."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Long wavy nearly black hair, hoop earrings, defined brows and lined eyes keep her visible identity."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Long, dark voluminous waves sweeping over one shoulder."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "Burgundy one-shoulder ribbed top, dark pleated skirt, and ripped opaque tights match the reference. The cropped footwear is reconstructed with low ankle boots. Lower-body extensions are adaptation work."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "Burgundy one-shoulder ribbed top, dark pleated skirt, and ripped opaque tights match the reference. The cropped footwear is reconstructed with low ankle boots."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "Bracelets, earrings, layered pendants, belt chain and visible arm tattoo stay readable."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "The worn green-and-burgundy champagne bottle reads as a conventional intact bottle. Its narrow neck remains in hand."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "Bottle is about one visible forearm in length, consistent with a conventional 750 mL silhouette rather than display-piece scale."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Head and both soles visible. Ground line 93.98%."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Reviewed facial planes, joint silhouette, feet and visible fingers beside the source. Owner review remains open."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "Both hands and the bottle are visible. Choreography review can independently approve the intact and broken prop states."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Actual transparent PNG. Reviewed over a neutral tone and the gallery checkerboard."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Native figure pixels were placed on the shared canvas and ground line. Garments and silhouettes were checked against this fighter’s source."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Use this as finished appearance reference. Author internal anatomy, grips, overlaps and material separations after identity approval."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "highsmokezz",
@@ -439,8 +870,107 @@
         "No standalone suspect graphic was present in Dropbox or the official registry. Both cards and the game piece remain available.",
         "Official narrative personality copy and the Guest Łist combat role of the watch are unconfirmed."
       ],
-      "creativeReconstruction": [],
-      "revisions": []
+      "creativeReconstruction": [
+        "Extended the seated silhouette with roomy street trousers and used the killer card only as guidance for sneaker shape and color."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "highsmokezz-standard-r01.png",
+          "sha256": "869acdb9165a234d727e7635d0e70647abd651027421ac7268d169eb9b788ebd",
+          "status": "revision-required",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "2e8899c70fdd273f5fef14dab7f63fa8bb569544c129fb91b978615c825c03c9",
+            "offset": [
+              93,
+              109
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "approvalBlock": "Removed jacket lettering and exposed the watch-side free hand while preserving the source stance and outfit.",
+          "notes": [
+            "Removed jacket lettering and exposed the watch-side free hand while preserving the source stance and outfit.",
+            "Earlier ImageGen draft retained for comparison."
+          ]
+        },
+        {
+          "id": "R02",
+          "file": "highsmokezz-standard-r02.png",
+          "sha256": "7a7663fe49c1199695a2e70a496724d946edad27ba1022376c6bfeda495cb276",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "ddd807eebcb26a7b346b706fb7b90aadc8b2c1729818ce1693e0253ec7a68aa4",
+            "offset": [
+              83,
+              108
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "notes": [
+            "The gold watch is worn on the wrist. The pocket hand was brought out and the chest lettering removed in a localized revision.",
+            "Both hands are visible beside the lowered elbows, jacket folds clear the watch. The in-game function of the watch is a separate design question.",
+            "Removed jacket lettering and exposed the watch-side free hand while preserving the source stance and outfit."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Clear frames, short beard, dark cap, warm complexion and a relaxed expression follow the gold card."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Short dark hair mostly covered by a black cap with a gold spade."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "Padded black jacket with burgundy lining preserves his broad frame. Loose dark trousers and black-and-muted-red sneakers follow the supplementary lower-body view. Lower-body extensions are adaptation work."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "Padded black jacket with burgundy lining preserves his broad frame. Loose dark trousers and black-and-muted-red sneakers follow the supplementary lower-body view."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "Gold chain, stud and ordinary green-dial watch read cleanly."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "The gold watch is worn on the wrist. The pocket hand was brought out and the chest lettering removed in a localized revision."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "The watch case fits within the wrist, supporting the provisional 38–44 mm reference."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Head and both soles visible. Ground line 93.98%."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Reviewed facial planes, joint silhouette, feet and visible fingers beside the source. Owner review remains open."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "Both hands are visible beside the lowered elbows, jacket folds clear the watch. The in-game function of the watch is a separate design question."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Actual transparent PNG. Reviewed over a neutral tone and the gallery checkerboard."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Native figure pixels were placed on the shared canvas and ground line. Garments and silhouettes were checked against this fighter’s source."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Use this as finished appearance reference. Author internal anatomy, grips, overlaps and material separations after identity approval."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "john-wick",
@@ -500,8 +1030,86 @@
       "openSourceQuestions": [
         "Replacement equipment is unresolved. The money roll remains reference art only."
       ],
-      "creativeReconstruction": [],
-      "revisions": []
+      "creativeReconstruction": [
+        "Extended the seated silhouette with tapered casual dark trousers and understated leather street shoes. Reserved both hands for the later equipment pass."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "john-wick-standard-r01.png",
+          "sha256": "89b60154b1b823e56631ede8a36c2f5f65c07e173c674be9e43ba87b8a005a9f",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "54394e908f1953b1b193ce4160840554e1a6f34c828ebf75417c0ed6480baeae",
+            "offset": [
+              77,
+              119
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "approvalBlock": "Approval is waiting for the specified Guest Łist replacement equipment. This revision covers character appearance.",
+          "notes": [
+            "Open body pass with empty hands. The original money roll remains pinned separately as a reference.",
+            "Both hands are visible and the weight is asymmetrical. Final grip and display pose need the equipment decision."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Strong brows, swept dark hair with pale front streaks, short mustache and angular adult face follow the provided Hustler illustration."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Short, combed dark hair with pale streaks toward the front."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "The standard black hoodie has a down hood over slim tailored-casual trousers and dark low shoes. Lower-body extensions are adaptation work."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "The standard black hoodie has a down hood over slim tailored-casual trousers and dark low shoes."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "Source pendants, gold-tone wristwatch and exposed forearm ink remain visible; no gear was assigned as a replacement."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "Open body pass with empty hands. The original money roll remains pinned separately as a reference."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "Guest Łist equipment scale awaits the confirmed replacement prop."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Head and both soles visible. Ground line 93.98%."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Reviewed facial planes, joint silhouette, feet and visible fingers beside the source. Owner review remains open."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "Both hands are visible and the weight is asymmetrical. Final grip and display pose need the equipment decision."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Actual transparent PNG. Reviewed over a neutral tone and the gallery checkerboard."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Native figure pixels were placed on the shared canvas and ground line. Garments and silhouettes were checked against this fighter’s source."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Use this as finished appearance reference. Author internal anatomy, grips, overlaps and material separations after identity approval."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "leda",
@@ -557,8 +1165,107 @@
       },
       "authorizedExceptions": [],
       "openSourceQuestions": [],
-      "creativeReconstruction": [],
-      "revisions": []
+      "creativeReconstruction": [
+        "Continued the cropped standard outfit into understated dark ankle boots and paired it with the separately carried rabbit mask."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "leda-standard-r01.png",
+          "sha256": "5f2f6714cda397cb2c537681748d29a1bc3c587ef3f192f04b5aa4f64522d38a",
+          "status": "revision-required",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "06287bf3db35f34d24f592617cf2345c548c71894635ce73a71c64c231924546",
+            "offset": [
+              56,
+              128
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "approvalBlock": "Brought the free hand out of the pocket without changing the face, mask or outfit.",
+          "notes": [
+            "Brought the free hand out of the pocket without changing the face, mask or outfit.",
+            "Earlier ImageGen draft retained for comparison."
+          ]
+        },
+        {
+          "id": "R02",
+          "file": "leda-standard-r02.png",
+          "sha256": "8860a01d7aa2aee0fac68553bedbe7b70c2ea64b5cb15a7a02b21ff26f2ecd72",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "ae7a9ad575dafe61f7a2401bfc9f5051edcaf91e2a2ad568e8ded0faa52e4b01",
+            "offset": [
+              51,
+              128
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "notes": [
+            "The pale rabbit mask with pink ears and bow is separated from her face and costume and carried by a visible edge or strap.",
+            "Free hand is outside the pocket in the revised pass. The mask needs a separate strap or grip drawing for Gate B.",
+            "Brought the free hand out of the pocket without changing the face, mask or outfit."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Long straight black hair, dark liner and composed brows read from the standard card."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Long straight to loosely wavy near-black hair."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "Cropped black hoodie, belted skirt and torn dark tights remain intact, with low ankle boots finishing the lower crop. Lower-body extensions are adaptation work."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "Cropped black hoodie, belted skirt and torn dark tights remain intact, with low ankle boots finishing the lower crop."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "Belt, hanging chain and original small jewelry stay understated."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "The pale rabbit mask with pink ears and bow is separated from her face and costume and carried by a visible edge or strap."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "Face-shell width tracks her own face width, consistent with a human-wearable 15–18 cm shell."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Head and both soles visible. Ground line 93.98%."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Reviewed facial planes, joint silhouette, feet and visible fingers beside the source. Owner review remains open."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "Free hand is outside the pocket in the revised pass. The mask needs a separate strap or grip drawing for Gate B."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Actual transparent PNG. Reviewed over a neutral tone and the gallery checkerboard."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Native figure pixels were placed on the shared canvas and ground line. Garments and silhouettes were checked against this fighter’s source."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Use this as finished appearance reference. Author internal anatomy, grips, overlaps and material separations after identity approval."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "noah-buddy",
@@ -616,8 +1323,85 @@
       "openSourceQuestions": [
         "Keep the face concealed. The cards do not establish its hidden appearance."
       ],
-      "creativeReconstruction": [],
-      "revisions": []
+      "creativeReconstruction": [
+        "Extended the concealed upper-body silhouette into dark technical trousers and plain trainers, preserving the facial wrap."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "noah-buddy-standard-r01.png",
+          "sha256": "a70627f09c91c25447aa00ebd62f0a31e8fe9f74df5ac2cdfc786e9d55d20fff",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "50e489856efb6d888db7b7d21b024497829dbbdc8abc79adf3f706ea73df8378",
+            "offset": [
+              72,
+              140
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "notes": [
+            "A standard rectangular badge is held up between readable fingers. The surface is muted and lacks legible personal text.",
+            "Both hands visible, slightly tucked chin, no push to an exaggerated tactical stance."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Visible brow and eyes are preserved. High hood and facial wrap keep the covered features concealed."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Hair almost entirely hidden under the hood."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "Layered technical jacket and dark hood, tapered trousers and understated trainers form an unobtrusive silhouette. Lower-body extensions are adaptation work."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "Layered technical jacket and dark hood, tapered trousers and understated trainers form an unobtrusive silhouette."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "The scratched badge and individual jacket fasteners are carried over. No unseen face markings were invented."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "A standard rectangular badge is held up between readable fingers. The surface is muted and lacks legible personal text."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "Badge body fits inside the palm with the clip separate, consistent with the usual 85.6 × 54 mm card dimension."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Head and both soles visible. Ground line 93.98%."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Reviewed facial planes, joint silhouette, feet and visible fingers beside the source. Owner review remains open."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "Both hands visible, slightly tucked chin, no push to an exaggerated tactical stance."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Actual transparent PNG. Reviewed over a neutral tone and the gallery checkerboard."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Native figure pixels were placed on the shared canvas and ground line. Garments and silhouettes were checked against this fighter’s source."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Use this as finished appearance reference. Author internal anatomy, grips, overlaps and material separations after identity approval."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "squeaky",
@@ -673,8 +1457,85 @@
       },
       "authorizedExceptions": [],
       "openSourceQuestions": [],
-      "creativeReconstruction": [],
-      "revisions": []
+      "creativeReconstruction": [
+        "Extended the reclining eveningwear into wide-legged dark tailoring and low closed-toe heels."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "squeaky-standard-r01.png",
+          "sha256": "70ab13e90b821c727c6ac4fade6106ad5b351e6f42618799f018f84c106a3005",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "6fcf64302601ee388ca7907db103a69cb350247ce3003ab0a5ea32e8e35b7890",
+            "offset": [
+              63,
+              104
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "notes": [
+            "Small burgundy glass bottle with faceted stopper, held by the fingers. Transparency and highlights communicate glass.",
+            "One hand holds the bottle clear of her hair and shoulder silhouette. The other rests visibly at her side."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Deep brown complexion, full lips, dark makeup, hoops and long curled hair retain the reference look."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Long, voluminous black curls with a side sweep."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "Black sleeveless eveningwear uses the source shape and extends into wide flowing dark trousers with restrained closed-toe heels. Lower-body extensions are adaptation work."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "Black sleeveless eveningwear uses the source shape and extends into wide flowing dark trousers with restrained closed-toe heels."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "The small necklace, hoop earrings and hands stay distinct. Extra decorative hardware was avoided."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "Small burgundy glass bottle with faceted stopper, held by the fingers. Transparency and highlights communicate glass."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "The bottle reads as a small decorative piece enclosed in one hand, consistent with the palm-sized 6–9 cm target."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Head and both soles visible. Ground line 93.98%."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Reviewed facial planes, joint silhouette, feet and visible fingers beside the source. Owner review remains open."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "One hand holds the bottle clear of her hair and shoulder silhouette. The other rests visibly at her side."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Actual transparent PNG. Reviewed over a neutral tone and the gallery checkerboard."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Native figure pixels were placed on the shared canvas and ground line. Garments and silhouettes were checked against this fighter’s source."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Use this as finished appearance reference. Author internal anatomy, grips, overlaps and material separations after identity approval."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "taytrash",
@@ -732,8 +1593,85 @@
         "Guest Łist uses the bat shown in the killer card. Broken cuffs are the original board-game piece."
       ],
       "openSourceQuestions": [],
-      "creativeReconstruction": [],
-      "revisions": []
+      "creativeReconstruction": [
+        "Extended the workwear outfit with straight aged jeans and worn brown work boots. Baseball bat follows the documented Guest Łist override."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "taytrash-standard-r01.png",
+          "sha256": "7a7bda62e44e08fcd8f02dd534cc6dfe48886d14df3a2cbc9a205429030f268a",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "2a17f8f81996194181db9969741487e8686542fb26042f97148a71be8144ccf2",
+            "offset": [
+              87,
+              121
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "notes": [
+            "One wooden baseball bat with a narrow gripped handle and full visible barrel. Original broken-cuff token remains in the reference tab.",
+            "The held bat is vertical with a natural finger wrap. The free hand hangs clear of the thigh."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Worn cap, heavy beard, strong brows and sun-worn expression follow the standard card."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Brown hair mostly covered by a worn dark baseball cap."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "Rolled faded work jacket, dark T-shirt, straight worn jeans and brown work boots preserve a workwear silhouette. Lower-body extensions are adaptation work."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "Rolled faded work jacket, dark T-shirt, straight worn jeans and brown work boots preserve a workwear silhouette."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "Ornate belt buckle, gloves, waist chain and visible forearm ink match the documented reference."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "One wooden baseball bat with a narrow gripped handle and full visible barrel. Original broken-cuff token remains in the reference tab."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "Bat spans approximately 45% of the standing figure height, consistent with a normal adult bat."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Head and both soles visible. Ground line 93.98%."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Reviewed facial planes, joint silhouette, feet and visible fingers beside the source. Owner review remains open."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "The held bat is vertical with a natural finger wrap. The free hand hangs clear of the thigh."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Actual transparent PNG. Reviewed over a neutral tone and the gallery checkerboard."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Native figure pixels were placed on the shared canvas and ground line. Garments and silhouettes were checked against this fighter’s source."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Use this as finished appearance reference. Author internal anatomy, grips, overlaps and material separations after identity approval."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "wescoastin",
@@ -791,8 +1729,85 @@
       "openSourceQuestions": [
         "The equipable role of the tags in Guest Łist combat remains open."
       ],
-      "creativeReconstruction": [],
-      "revisions": []
+      "creativeReconstruction": [
+        "Extended the seated coat and tee silhouette with straight dark jeans and understated black street shoes."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "wescoastin-standard-r01.png",
+          "sha256": "3303419245a1561c7754a64c774ed9d5e6b70ae1122a294db8313b11847e5da2",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "23cad52a0954af22ab62778e2ee8fb8b5e39db47cd64d9c67b614aefef789f84",
+            "offset": [
+              87,
+              110
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "notes": [
+            "Two close, worn oval-corner dog tags hang at chest height as wearable equipment.",
+            "Relaxed hip and lean coat drape show both hands and both boot or shoe silhouettes clearly."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Dark aviators, short combed-back hair, defined mustache and goatee follow the same adult reference face."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Dark closely clipped sides with a combed-back short top."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "High collar over a light tee, dark draped layer, straight dark jeans and understated street shoes preserve the personal silhouette. Lower-body extensions are adaptation work."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "High collar over a light tee, dark draped layer, straight dark jeans and understated street shoes preserve the personal silhouette."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "Bracelets and forearm ink stay independent from the dark coat and tee."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "Two close, worn oval-corner dog tags hang at chest height as wearable equipment."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "Each tag is a small chest pendant comparable to the 5 × 3 cm reference rather than a display token."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Head and both soles visible. Ground line 93.98%."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Reviewed facial planes, joint silhouette, feet and visible fingers beside the source. Owner review remains open."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "Relaxed hip and lean coat drape show both hands and both boot or shoe silhouettes clearly."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Actual transparent PNG. Reviewed over a neutral tone and the gallery checkerboard."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Native figure pixels were placed on the shared canvas and ground line. Garments and silhouettes were checked against this fighter’s source."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Use this as finished appearance reference. Author internal anatomy, grips, overlaps and material separations after identity approval."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

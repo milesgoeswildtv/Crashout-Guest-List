@@ -2,11 +2,11 @@
 
 This directory is the isolated Gate A production workspace. The structured roster contains the twelve fighters from Killeя Amøng Us, with the source variants and original game pieces recorded separately from Guest Łist's equipment choices.
 
-## Review Sam
+## Review the twelve masters
 
-Sam's current candidate is `characters/sam/masters/sam-standard-r02.png`. It uses the full-body lower outfit from the previously supplied Sam likeness as reconstruction guidance. His standard gold card governs the hood, cap, face, hairstyle and upper layers. The killer card stays available for comparison. The closed brass lighter uses the specified 5–6 cm design target. Review its projected size, anatomy, prop contact and face against the originals before approving.
+The current Gate A gallery contains one standard-appearance master for each of the twelve fighters. John Wick has a full-body appearance candidate with approval held for his confirmed replacement equipment. The gallery carries each current revision and the earlier versions recorded in the manifest. The PNG bundle contains the current masters. The roster sheet shows the relative scale and presentation across the complete set.
 
-R01 is archived as revision required because the silhouette had under 1% of room above the hood and below the boots. R02 exposes the free hand and provides clear margins. Both were generated natively at 1024 × 1536 with alpha. Their exact hashes and QA notes are in [the roster manifest](manifests/roster.json).
+Sam keeps the 5–6 cm closed brass lighter, gold-card hood and cap, face, and upper layers. His standard R01 and R02 artwork remain in the review history. R03 places the R02 pixels into the shared roster frame. Each art hash, equipment sizing basis, and visual QA observation is in [the roster manifest](manifests/roster.json).
 
 ## Review workflow
 
@@ -26,6 +26,13 @@ python generation-ii/tools/build_review.py \
 ```
 
 The builder needs Python and Pillow. For a local web review, serve the output directory on a loopback port using `python -m http.server --bind 127.0.0.1 8747`. The gallery does not require the Worker, Telegram, Discord, a login, or the original game. Only **Open original** goes to Dropbox.
+
+```sh
+python generation-ii/tools/frame_master.py native-art.png generation-ii/characters/fighter/masters/fighter-standard-r02.png
+python generation-ii/tools/package_masters.py /path/to/output
+```
+
+The shared 1152 × 1728 canvas adds transparent space to the native 1024 × 1536 artwork. The framing tool translates the source pixels without resampling, anchors the soles to row 1624, and refuses to overwrite a revision. For poses with a low prop, specify the exact source foot row with `--foot-y` and the stance center with `--center-x`. This padding preserves the artwork's original detail. A new native illustration remains a separate artistic revision.
 
 ## Production specifications
 

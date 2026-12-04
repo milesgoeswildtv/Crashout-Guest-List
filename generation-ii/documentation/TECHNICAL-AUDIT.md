@@ -24,4 +24,4 @@ The user-listed equipment overrides apply only to the Guest Łist manifest. The 
 
 ## Approval boundaries
 
-Gate A approves the character appearance, equipment and the exact immutable art revision. Gate B approves the articulated reconstruction. Gate C approves each fighter's IDLE, HIGH, MID and LOW. Gate D approves implementation in isolated gameplay. This branch ends at Sam's Gate A review. Baseline content, character IDs, live migrations, engine rules and services do not depend on this directory.
+Gate A approves the character appearance, equipment and the exact immutable art revision. Gate B approves the articulated reconstruction. Gate C approves each fighter's IDLE, HIGH, MID and LOW. Gate D approves implementation in isolated gameplay. This branch contains all twelve standard-appearance candidates for Gate A. Baseline content, character IDs, live migrations, engine rules and services do not depend on this directory.

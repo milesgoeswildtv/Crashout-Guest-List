@@ -50,7 +50,7 @@ def image_findings(path):
         transparent = alpha.histogram()[0] / (width * height)
         margins = [left / width, top / height, (width - right) / width, (height - bottom) / height]
         return {
-            "nativeSize": [width, height],
+            "canvasSize": [width, height],
             "alphaBounds": [left, top, right, bottom],
             "marginsPct": [round(value * 100, 2) for value in margins],
             "transparentPct": round(transparent * 100, 2),
