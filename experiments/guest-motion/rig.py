@@ -46,6 +46,8 @@ def loft(name, rings, materials, arm, weights, bands=None, radial=24):
             face.material_index = bands[(face.index-1)//radial]
     if isinstance(weights, str):
         return rigid(obj, arm, weights)
+    if weights is None:
+        return obj
     obj.parent = arm
     groups = {}
     for row, row_weights in enumerate(weights):

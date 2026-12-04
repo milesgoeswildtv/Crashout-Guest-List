@@ -56,3 +56,14 @@ Supply **one approved Pixel model sheet**, followed by layered production art:
 ## After HIGH approval
 
 `contract.json` holds the 9:16 master target, category names and event types. `pixel-high.json` defines timing independently of damage. The IDLE, MID and LOW clips wait for artistic approval of this HIGH pass. The Mini App still owns only presentation. Its catalog maps asset keys to `slot-06`, and its arena mounts an attack clip from server-resolved exchange data. The existing replay interval advances faster than four seconds, so approved four-second assets need presentation-only timing coordination in an isolated staging build. Keep authoritative combat, existing move strings and Telegram asset references out of this art pilot. The WebP in the kit is an experimental delivery candidate. Device runtime performance remains unmeasured.
+
+## Second Guest entrance test
+
+`lighter_guest.py` applies the same deformation hierarchy, rig helpers and camera contract to the supplied fighter wearing shades and holding a brass lighter. The bind pose, skin weights, clothing and hand geometry are specific to this reference. The lighter case is attached to the left hand bone. The lid has its own hinge control, and the flame and dangling tag have independent tracks. The right boot steps into guard while the left one stays planted. The final guard has its own wrist and elbow pose.
+
+```sh
+blender -b -t 3 --python-exit-code 1 --python lighter_guest.py -- ./out/lighter
+python lighter_review.py ./out/lighter/rgba ./out/lighter/articulation-qc.json ./out/lighter/review
+```
+
+The comparison video overlays the skeleton using the evaluated Blender bone locations projected through the render camera at each frame. The playable render is a 360 × 640 proxy at 60 fps, with 240 frames. The native project retains the 2160 × 3840 render settings. This entrance study remains on the experimental branch. The jacket and face are simplified sculpted interpretations of the detailed reference, with garment folds and skin finish still open to art direction.
