@@ -4,7 +4,7 @@
 
 The 12 Generation II fighters each have a Default and Killer look. Select a fighter in Guest Łist, use the Skin buttons to preview the two looks, and equip a look. The equipped skin is remembered independently for each fighter. The same account's selection is shared with the Discord roster where the Generation II preview flag is enabled. Discord uses its native skin select menu and shows the equipped art in fight cards and move panels.
 
-Use a fresh local or isolated staging D1 database. The switches are unset in production and independent for the two interfaces.
+Use a fresh local or isolated staging D1 database for development. The switches are independent for the two interfaces.
 
 ```sh
 npx wrangler d1 migrations apply DB --local --persist-to .wrangler/gen2-skins
@@ -69,4 +69,8 @@ npm run test:mini:e2e
 MINIAPP_TEST_GENERATION_II=1 npm run test:mini:e2e -- --grep 'Generation II'
 ```
 
-Preview only. The current user-facing Discord and Telegram deployments do not use this branch or its local database.
+## Cloudflare release targets
+
+The production Discord Worker enables `DISCORD_GENERATION_II` and uses the existing production D1 binding. The Telegram bot's existing Mini App URL uses the separately bound Cloudflare Preview. That preview enables `MINIAPP_GENERATION_II` and tracks `codex/telegram-mini-app`. Update that branch to the merged release commit to ship to the installed bot without changing BotFather or OAuth URLs.
+
+Apply `0007_miniapp.sql` and `0009_fighter_skins.sql` where they are pending before either deployment. Migration `0008_network_sign_in.sql` is tracked by a separate branch. The release offers both looks with still artwork. Character rigging and animation approvals remain independent of the skin picker deployment.

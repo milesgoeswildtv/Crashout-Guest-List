@@ -1,6 +1,10 @@
 name = "crashout-guest-list"
 main = "src/worker.js"
 compatibility_date = "2026-11-20"
+keep_vars = true
+
+[vars]
+DISCORD_GENERATION_II = "1"
 
 [[d1_databases]]
 binding = "DB"
@@ -19,6 +23,7 @@ head_sampling_rate = 0.1
 
 [previews.vars]
 MINIAPP_PUBLIC_ORIGIN = "https://codex-telegram-mini-app-crashout-guest-list.afterdarklabs.workers.dev"
+MINIAPP_GENERATION_II = "1"
 TELEGRAM_BOT_USERNAME = "CrashOutGuestListBot"
 MINIAPP_DISCORD_CLIENT_ID = "1504705110926823434"
 
