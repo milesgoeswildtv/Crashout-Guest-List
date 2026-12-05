@@ -231,7 +231,37 @@
             }
           ]
         }
-      ]
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "sam-killer-k01.png",
+              "sha256": "fbe96d41ec0ec56be2b99a1413b0bc8aa9e8dc5d6a0de13da2f05fa1bbe145bc",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "7398471bfa46496a4964752b60ee8b0d1d8a781a15a2d6b98cd24626b32c81ee",
+                "offset": [
+                  59,
+                  106
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "The cap is gone and the crimson hair, rolled cuffs, ink, glasses and small closed brass lighter remain distinct.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "kass",
@@ -387,7 +417,37 @@
             }
           ]
         }
-      ]
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "kass-killer-k01.png",
+              "sha256": "0fc21a1a9df010df14ade9b0625e73edaba17b099a55a162b8694d10d90c1ef8",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "34aa76ce0dc430b853d89d42d058fba6731b575a75f99cc2c3c02cb75da64b5e",
+                "offset": [
+                  43,
+                  123
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "Dark gloves, high neck and tailored overcoat read cleanly. The small brass key sits naturally in the lowered hand.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "3eys",
@@ -523,7 +583,37 @@
             }
           ]
         }
-      ]
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "3eys-killer-k01.png",
+              "sha256": "69d73752665502311cf11901ffbe4e4379afd8e695ffc2020f8aa218f366ef72",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "77f7a96695956189bb9937f0f1f51881aece17c28bbd18790b63c42adcf71a3b",
+                "offset": [
+                  68,
+                  110
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "Long waves and exposed ink match the reference. The sleeve spade, layered biker styling and tiny folding tool carry across.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "andu",
@@ -679,7 +769,37 @@
             }
           ]
         }
-      ]
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "andu-killer-k01.png",
+              "sha256": "aa05b17e7467ca08260aebb863f6c9048eac67ed56d25dcf5be7a95d9ef14e82",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "104992ec96ae4c8326312fe034a61e2aa4eccd57e63c6090fc9c57eb35f5fd7b",
+                "offset": [
+                  56,
+                  109
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "Wine-red rolled sleeves and waistcoat distinguish the look. His round glasses, goatee and small chained watch are preserved.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "greatlegs",
@@ -817,7 +937,37 @@
             }
           ]
         }
-      ]
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "greatlegs-killer-k01.png",
+              "sha256": "e6589e306e6f573562d800e3a88ab3075003bf529c350b7e339264af4388f5ac",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "192aec5ceea6e3a9cd98a77e669d1fbb1ed5c9042f1fff111a218f1717450d40",
+                "offset": [
+                  51,
+                  121
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "The ruched burgundy garment, torn hosiery and bottle shape match the Killer card. Bottle stays at full-size champagne proportions.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "highsmokezz",
@@ -970,7 +1120,37 @@
             }
           ]
         }
-      ]
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "highsmokezz-killer-k01.png",
+              "sha256": "de87a8a87e76cc5ac33575d3c51ec1029109b7d2ed905f921831329240bd2630",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "2bf594e03b135e98b29f1a25b834187008482dfb96612962da15dbb2b5924302",
+                "offset": [
+                  73,
+                  121
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "Short sleeve tee reveals the ink. Cap, clear frames, gold wristwatch and dark cargo silhouette are recognizable.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "john-wick",
@@ -1109,7 +1289,38 @@
             }
           ]
         }
-      ]
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "john-wick-killer-k01.png",
+              "sha256": "28ac98288628fa488d91ef82adb320a3e3e59f7e008671d1024bb01c09ac1d44",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "770eba5c77a7d8007d534a2a8dcf916dca8f6d7a7b5ee719408bd55fe2c2ee4b",
+                "offset": [
+                  55,
+                  90
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "White rolled sleeves, tie, fitted vest and strap hardware match the card. The original forearm ink and gold watch remain.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ],
+              "approvalBlock": "The confirmed Guest Łist replacement equipment is still needed for this appearance."
+            }
+          ]
+        }
+      }
     },
     {
       "id": "leda",
@@ -1265,7 +1476,37 @@
             }
           ]
         }
-      ]
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "leda-killer-k01.png",
+              "sha256": "83a4d984e6c2080857974b6014855ceae6e4b101a524fa2715fb28c40fd8874f",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "db1ecca3670a2452b20f45c7f2d479f8921e1fce9d89dfc41f52dfb830c4158e",
+                "offset": [
+                  62,
+                  109
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "Plush pink full-body outfit and floppy ears reproduce the Killer silhouette. The separate rabbit mask hangs from her hand.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "noah-buddy",
@@ -1401,7 +1642,37 @@
             }
           ]
         }
-      ]
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "noah-buddy-killer-k01.png",
+              "sha256": "71b0960ec005b3349052e048cbc2a6f5dad1e2cca1c6791d036612dd9ea181bb",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "fb724420d3ff56dda719cc9e7bc120099b8da182716e9a3d6748682f948a5725",
+                "offset": [
+                  63,
+                  107
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "The face remains concealed beneath the marked hood and wrap. Badge remains an ordinary palm-sized object.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "squeaky",
@@ -1535,7 +1806,37 @@
             }
           ]
         }
-      ]
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "squeaky-killer-k01.png",
+              "sha256": "35c832496d3e6dbf9e416cc464805feccf208231646f302194108bc536cc86bf",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "70c842cdbf2a3ffc3a4727ba8dfa750302ad9f3b7a6d3fd5bb265d925bb24679",
+                "offset": [
+                  70,
+                  120
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "The base burgundy and glossy dark tailoring match the card, and the small decorative bottle sits between her fingers.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "taytrash",
@@ -1671,7 +1972,37 @@
             }
           ]
         }
-      ]
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "taytrash-killer-k01.png",
+              "sha256": "482931e316faa3cfe7157812a85622590cdbe90dba8955e720768d072badacfa",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "31dd0132b77dea0d459f08b7f01572ad925453b470ad0d95c0a4b22e82224bf6",
+                "offset": [
+                  71,
+                  109
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "Short sleeves reveal the ink, with cap and beard intact. The ordinary wooden bat is separately visible down to its tip.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "wescoastin",
@@ -1807,7 +2138,37 @@
             }
           ]
         }
-      ]
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "wescoastin-killer-k01.png",
+              "sha256": "d0b75bfbd94ba8ed0b2d2ab8fa08104e8e6267940fdcb4f24835c5fe37130613",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "e3f2a20b6e8dc5eb446ce6534f15784aaed3544d6b0397b2e186d4ef74cfb4fd",
+                "offset": [
+                  67,
+                  96
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "Deep wine pattern, open dark shirt, forearm ink, aviators and the dog tags read as the same fighter.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ]
+            }
+          ]
+        }
+      }
     }
   ]
 }

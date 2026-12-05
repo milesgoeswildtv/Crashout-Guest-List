@@ -1,5 +1,5 @@
 import { defaultRules, positions, resolveExchange, resolveTimeout } from "../engine/combat.js";
-import { fighterFor } from "./characters.js";
+import { fighterFor, previewFighterId } from "./characters.js";
 import { newProof, automatedPicks } from "./proof.js";
 import { narrate } from "./narration.js";
 
@@ -18,17 +18,21 @@ export async function fightDraft({ id, guild, a, b, mode, ranked, theme, wager =
   return {
     id,guild,a:a.discord_id,b:b.discord_id,mode,ranked:Number(ranked),theme,wager,now,
     characterA:fighterFor(a.character_id).id,characterB:fighterFor(b.character_id).id,
-    rules,proof
+    skinA:a.frozen_skin ?? null,skinB:b.frozen_skin ?? null,rules,proof
   };
 }
 
 export function insertFight(db, f, state, condition, parameters) {
   return db.prepare(`INSERT INTO fights (id,guild_id,a,b,a_character,b_character,mode,ranked,theme,state,rules,
-    hp_a,hp_b,deadline,created_at,commitment,secret_seed,wager)
-    SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,? WHERE ${condition} ON CONFLICT DO NOTHING RETURNING id`)
+    hp_a,hp_b,deadline,created_at,commitment,secret_seed,wager,a_skin,b_skin)
+    SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,
+      COALESCE(?,(SELECT skin_id FROM player_fighter_skins WHERE player_id=? AND fighter_id=?),'default'),
+      COALESCE(?,(SELECT skin_id FROM player_fighter_skins WHERE player_id=? AND fighter_id=?),'default')
+    WHERE ${condition} ON CONFLICT DO NOTHING RETURNING id`)
     .bind(f.id,f.guild,f.a,f.b,f.characterA,f.characterB,f.mode,f.ranked,f.theme,state,JSON.stringify(f.rules),
       f.rules.startingHealth,f.rules.startingHealth,f.now+(state === "pending" ? f.rules.challengeMs : f.rules.turnMs),
-      f.now,f.proof?.commitment ?? null,f.proof?.seed ?? null,f.wager,...parameters);
+      f.now,f.proof?.commitment ?? null,f.proof?.seed ?? null,f.wager,
+      f.skinA,f.a,f.characterA,f.skinB,f.b,f.characterB,...parameters);
 }
 
 export async function offerFight(db, options) {
@@ -133,7 +137,7 @@ export async function expireDue(db, now = Date.now()) {
   }
 }
 
-export async function joinQueue(db,{id,guild,player,mode,theme,arcadeRules = false,now = Date.now()}) {
+export async function joinQueue(db,{id,guild,player,mode,theme,arcadeRules = false,generationTwo = false,now = Date.now()}) {
   const prior = await fightById(db,id,guild);
   if (prior) return prior;
   const ticket = db.prepare(`INSERT INTO quick_queue SELECT ?,discord_id,?,? FROM players WHERE discord_id=? AND moderated=0
@@ -141,10 +145,17 @@ export async function joinQueue(db,{id,guild,player,mode,theme,arcadeRules = fal
     .bind(guild,mode,now+defaultRules.challengeMs,player.discord_id);
   const blocked = `NOT EXISTS(SELECT 1 FROM mini_blocks x
     WHERE (x.owner=? AND x.other=q.player_id) OR (x.other=? AND x.owner=q.player_id))`;
-  if (arcadeRules) await db.batch([ticket,db.prepare(`INSERT INTO mini_queue_choices VALUES (?,?)
-    ON CONFLICT(player_id) DO UPDATE SET fighter_id=excluded.fighter_id`).bind(player.discord_id,fighterFor(player.character_id).id)]);
+  let entrant=player;
+  if (arcadeRules) {
+    const id=fighterFor(player.character_id).id;
+    const [,choice]=await db.batch([ticket,db.prepare(`INSERT INTO mini_queue_choices(player_id,fighter_id,skin_id)
+      VALUES (?,?,COALESCE((SELECT skin_id FROM player_fighter_skins WHERE player_id=? AND fighter_id=?),'default'))
+      ON CONFLICT(player_id) DO UPDATE SET fighter_id=excluded.fighter_id,skin_id=excluded.skin_id RETURNING skin_id`)
+      .bind(player.discord_id,id,player.discord_id,id)]);
+    entrant={...player,frozen_skin:choice.results[0].skin_id};
+  }
   else await ticket.run();
-  const candidate = await db.prepare(`SELECT p.*${arcadeRules ? ", c.fighter_id AS queued_character" : ""}
+  const candidate = await db.prepare(`SELECT p.*${arcadeRules ? ", c.fighter_id AS queued_character, c.skin_id AS frozen_skin" : ""}
     FROM quick_queue q JOIN players p ON p.discord_id=q.player_id
     ${arcadeRules ? "JOIN mini_queue_choices c ON c.player_id=q.player_id" : ""}
     WHERE q.guild_id=? AND q.mode=? AND q.expires_at>? AND q.player_id<>? AND p.moderated=0
@@ -153,13 +164,20 @@ export async function joinQueue(db,{id,guild,player,mode,theme,arcadeRules = fal
       ...(arcadeRules ? [player.discord_id,player.discord_id] : [])).first();
   if (!candidate) return null;
   const challenger = arcadeRules ? {...candidate,character_id:candidate.queued_character} : candidate;
-  const draft = await fightDraft({id,guild,a:challenger,b:player,mode,ranked:false,theme,now});
+  if (generationTwo && !arcadeRules) {
+    challenger.character_id=previewFighterId(challenger.character_id);
+    entrant={...entrant,character_id:previewFighterId(entrant.character_id)};
+  }
+  const draft = await fightDraft({id,guild,a:challenger,b:entrant,mode,ranked:false,theme,now});
   const pairAllowed = arcadeRules ? `AND NOT EXISTS(SELECT 1 FROM mini_blocks x WHERE
-    (x.owner=? AND x.other=?) OR (x.other=? AND x.owner=?))` : "";
+    (x.owner=? AND x.other=?) OR (x.other=? AND x.owner=?))
+    AND 2=(SELECT count(*) FROM mini_queue_choices WHERE (player_id,fighter_id,skin_id) IN ((?,?,?),(?,?,?)))` : "";
+  const appearances=arcadeRules ? [draft.a,draft.b,draft.a,draft.b,
+    draft.a,draft.characterA,draft.skinA,draft.b,draft.characterB,draft.skinB] : [];
   await db.batch([
     insertFight(db,draft,"active",
       `2=(SELECT count(*) FROM quick_queue WHERE guild_id=? AND mode=? AND expires_at>? AND player_id IN (?,?)) ${pairAllowed}`,
-      [guild,mode,now,draft.a,draft.b,...(arcadeRules ? [draft.a,draft.b,draft.a,draft.b] : [])]),
+      [guild,mode,now,draft.a,draft.b,...appearances]),
     db.prepare(`DELETE FROM quick_queue WHERE guild_id=? AND player_id IN (?,?) AND changes()=1`).bind(guild,draft.a,draft.b)
   ]);
   return fightById(db,id,guild);

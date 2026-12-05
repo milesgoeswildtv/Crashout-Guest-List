@@ -3,7 +3,7 @@ import { ApiError, beginDiscord, completeDiscord, developmentLogin, digest, getS
 import { accessibleFight, arena, catalog, claimInvite, createMatch, fightAction,
   ownedInvite, previewInvite, proofFor, publicPlayers, snapshot } from "./arena.js";
 import { createTournament, eventDetails, eventList, manageEvent, openEventCode } from "./events.js";
-import { getPlayer, selectCharacter } from "../game/players.js";
+import { equipSkin, getPlayer, playerSkins, selectCharacter } from "../game/players.js";
 import { balance, claimStarter, inventory } from "../game/economy.js";
 import { history, leaderboard, totals } from "../game/records.js";
 import { audit } from "../game/admin.js";
@@ -38,16 +38,16 @@ async function bodyOf(request) {
 }
 
 async function profile(db,id,admin) {
-  const [player,credits,stats,recent,favorites,links,cosmetics,ledger,privacy,blocks,starter] = await Promise.all([
+  const [player,credits,stats,recent,favorites,links,cosmetics,ledger,privacy,blocks,starter,skins] = await Promise.all([
     getPlayer(db,id),balance(db,id),totals(db,arena,id),history(db,arena,id),
     db.prepare("SELECT fighter_id FROM mini_libraries WHERE player_id=?").bind(id).all(),
     db.prepare("SELECT provider FROM mini_identities WHERE player_id=?").bind(id).all(), inventory(db,id),
     db.prepare("SELECT delta,reason,created_at FROM currency_transactions WHERE player_id=? ORDER BY created_at DESC LIMIT 20").bind(id).all(),
     db.prepare("SELECT discoverable FROM mini_privacy WHERE player_id=?").bind(id).first("discoverable"),
     db.prepare(`SELECT p.display_name AS name,p.discord_id AS id FROM mini_blocks x JOIN players p ON p.discord_id=x.other WHERE x.owner=?`).bind(id).all(),
-    db.prepare("SELECT id FROM currency_transactions WHERE id=?").bind(`starter:${id}`).first()
+    db.prepare("SELECT id FROM currency_transactions WHERE id=?").bind(`starter:${id}`).first(),playerSkins(db,id)
   ]);
-  return {id,name:player.display_name,fighter:player.character_id,credits,stats,recent,
+  return {id,name:player.display_name,fighter:player.character_id,skins,credits,stats,recent,
     avatar:/^\d{17,20}$/.test(id) && /^[\w-]+$/.test(player.avatar ?? "") ? `https://cdn.discordapp.com/avatars/${id}/${player.avatar}.png` : null,
     favorites:favorites.results.map(row=>row.fighter_id),linked:links.results.map(row=>row.provider),cosmetics,
     ledger:ledger.results,discoverable:privacy!==0,blocks:blocks.results,starter:Boolean(starter),admin};
@@ -72,13 +72,14 @@ export async function miniApp(request,env) {
   const method = request.method;
   const write = method==="POST";
   const development = localEnabled(env,url);
+  const preview=env.MINIAPP_GENERATION_II==="1";
   const configured = development || url.protocol==="https:" && env.MINIAPP_PUBLIC_ORIGIN===url.origin;
   if (path==="/config" && method==="GET") return json({
     development,telegram:configured && Boolean(env.TELEGRAM_BOT_TOKEN),
     discord:configured && Boolean(env.MINIAPP_DISCORD_CLIENT_ID && env.MINIAPP_DISCORD_CLIENT_SECRET),
     network,wagers:false,feed:false,networkSignIn:false,botUsername:env.TELEGRAM_BOT_USERNAME ?? null
   });
-  if (path==="/roster" && method==="GET") return json({fighters:catalog()});
+  if (path==="/roster" && method==="GET") return json({fighters:catalog(preview)});
   if (!configured) return json({error:"arcade_setup",message:"Arcade sign-in is awaiting host configuration."},503);
   try {
     if (!["GET","POST"].includes(method)) return json({error:"method_not_allowed"},405);
@@ -159,11 +160,17 @@ export async function miniApp(request,env) {
     }
     if (path==="/starter" && write) return json({granted:Boolean(await claimStarter(db,id)),credits:await balance(db,id)});
     if (path==="/fighter" && write) {
-      if (typeof body.fighter!=="string" || !await selectCharacter(db,id,body.fighter)) throw new ApiError(400,"invalid_fighter","Choose an available fighter.");
+      if (typeof body.fighter!=="string" || !await selectCharacter(db,id,body.fighter,preview)) throw new ApiError(400,"invalid_fighter","Choose an available fighter.");
+      return json({profile:await profile(db,id,admin)});
+    }
+    if (path==="/skin" && write) {
+      if (typeof body.fighter!=="string" || !await equipSkin(db,id,body.fighter,body.skin,preview)) {
+        throw new ApiError(400,"invalid_skin","Choose a skin available for this fighter.");
+      }
       return json({profile:await profile(db,id,admin)});
     }
     if (path==="/favorite" && write) {
-      if (!catalog().some(f=>f.id===body.fighter)) throw new ApiError(400,"invalid_fighter","Choose an available fighter.");
+      if (!catalog(preview).some(f=>f.id===body.fighter && f.selectable)) throw new ApiError(400,"invalid_fighter","Choose an available fighter.");
       if (body.enabled===true) await db.prepare("INSERT INTO mini_libraries VALUES (?,?) ON CONFLICT DO NOTHING").bind(id,body.fighter).run();
       else await db.prepare("DELETE FROM mini_libraries WHERE player_id=? AND fighter_id=?").bind(id,body.fighter).run();
       return json({profile:await profile(db,id,admin)});
@@ -180,7 +187,7 @@ export async function miniApp(request,env) {
     }
     if (path==="/matches" && write) {
       await limit(db,`match-create:${id}`,10);
-      return json(await createMatch(db,await getPlayer(db,id),body));
+      return json(await createMatch(db,await getPlayer(db,id),body,preview));
     }
     if (path==="/invites/resolve" && write) {
       await limit(db,`invite:${id}`,15);
@@ -188,7 +195,7 @@ export async function miniApp(request,env) {
     }
     if (path==="/invites/claim" && write) {
       await limit(db,`invite:${id}`,15);
-      return json(await claimInvite(db,body.code,await getPlayer(db,id)));
+      return json(await claimInvite(db,body.code,await getPlayer(db,id),preview));
     }
     const invitation = path.match(/^\/invites\/([a-f0-9]{32})\/cancel$/);
     if (invitation && write) {

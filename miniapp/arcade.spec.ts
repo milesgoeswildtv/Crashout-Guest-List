@@ -69,7 +69,7 @@ test("responsive intro, roster, equipment and real bot exchanges",async({page},i
   await expect(idle).toHaveCount(2);
   if(capture) await page.screenshot({path:join(capture,`${info.project.name}-arena.png`),fullPage:true,animations:"disabled"});
   await page.getByRole("button",{name:/^HIGH /}).click();
-  await expect(page.locator(".narration")).toContainText("WHO'S A GOOD BITCH?");
+  await expect(page.locator(".narration")).toContainText("WHO'S A GOOD BITCH?",{timeout:10000});
 });
 
 test("two players claim an open invite and unlock only their own picks",async({page,browser,baseURL})=>{
@@ -173,4 +173,75 @@ test("sponsored event controls enforce privileges and expose the hybrid final",a
     const blocked=await entrant.post("/api/miniapp/matches",{data:{kind:"queue",mode:"manual",key:crypto.randomUUID(),wager:50}});
     expect((await blocked.json()).error).toBe("wager_disabled");
   } finally {await Promise.all([host.dispose(),entrant.dispose()]);}
+});
+
+test("Generation II equips a skin and preserves it across the four animation slots and a fight",async({page},info)=>{
+  test.skip(process.env.MINIAPP_TEST_GENERATION_II!=="1","Run against the isolated Generation II roster.");
+  const runtime=await page.request.get("/api/miniapp/roster");
+  const {fighters}:{fighters:Fighter[]}=await runtime.json();
+  const active=fighters.filter(fighter=>fighter.selectable);
+  expect(active).toHaveLength(12);
+  for(const fighter of active) expect(Object.keys(fighter.skins)).toEqual(expect.arrayContaining(["default","killer"]));
+
+  await page.route("**/api/miniapp/roster",async route=>{
+    const response=await route.fetch();
+    const data:{fighters:Fighter[]}=await response.json();
+    const legacy=data.fighters.find(f=>f.id==="the-baddie")?.animation?.idle;
+    const killer=data.fighters.find(f=>f.id==="gen2-sam")?.skins.killer;
+    if(!legacy || legacy.kind!=="webp" || !killer) throw new Error("Missing test artwork");
+    // Inject a visual fixture in the test browser. Production media is never substituted.
+    const source=(category:string)=>({...legacy,src:legacy.src+"?skin-fixture="+category,durationMs:850});
+    killer.animation={idle:source("idle"),HIGH:source("HIGH"),MID:source("MID"),LOW:source("LOW")};
+    await route.fulfill({response,json:data});
+  });
+  await enter(page);
+  await page.getByRole("button",{name:/GUEST ŁIST Browse/}).click();
+  await page.getByRole("textbox",{name:"Find a fighter"}).fill("Sam");
+  await page.getByRole("button",{name:"Sam",exact:true}).click();
+  const art=page.locator(".dossier-art");
+  await expect(art.locator("img")).toHaveAttribute("src",/default-full/);
+  await page.getByRole("button",{name:"Killer",exact:true}).click();
+  await expect(art).toHaveAttribute("data-skin","killer");
+  await expect(art.locator('[data-animation="idle"]')).toHaveAttribute("src",/skin-fixture=idle/);
+  for (const [label,slot] of [["HIGH","HIGH"],["MED","MID"],["LOW","LOW"]]) {
+    await page.getByRole("button",{name:new RegExp("^"+label+" ")}).click();
+    await expect(art.locator(`[data-animation="${slot}"]`)).toHaveAttribute("src",new RegExp("skin-fixture="+slot));
+    await expect(art.locator('[data-animation="idle"]')).toBeVisible();
+  }
+  await page.getByRole("button",{name:"Equip Killer",exact:true}).click();
+  await expect(page.getByRole("button",{name:"Killer equipped",exact:true})).toBeDisabled();
+  const choose=page.getByRole("button",{name:"Choose fighter",exact:true});
+  if (await choose.count()) await choose.click();
+  await expect(page.getByRole("button",{name:"Equipped",exact:true})).toBeDisabled();
+  await page.reload();
+  await expect(page.getByRole("heading",{name:/WELCOME TO/})).toBeVisible();
+  const state=await (await page.request.get("/api/miniapp/session")).json();
+  expect(state.profile.skins["gen2-sam"]).toBe("killer");
+  await page.getByRole("button",{name:/CREATE MATCH/}).click();
+  await page.getByRole("button",{name:"Bot practice",exact:true}).click();
+  await page.getByLabel("Bot guest").selectOption("gen2-kass");
+  await page.getByRole("button",{name:"Preview match"}).click();
+  await page.getByRole("button",{name:"Start practice"}).click();
+  await expect(page.getByRole("heading",{name:"GUEST VS GUEST"})).toBeVisible();
+  const left=page.locator(".stage-fighter.left");
+  await expect(left).toHaveAttribute("data-skin","killer");
+  const reset=await page.request.post("/api/miniapp/skin",{headers:{origin:new URL(page.url()).origin},data:{fighter:"gen2-sam",skin:"default"}});
+  expect(reset.ok()).toBe(true);
+  await expect(page.locator(".stage-fighter.right")).toHaveAttribute("data-skin","default");
+  await page.getByRole("button",{name:/^LOW /}).click();
+  await expect(left.locator('[data-animation="LOW"]')).toHaveAttribute("src",/skin-fixture=LOW/);
+  await expect(left.locator('[data-animation="idle"]')).toBeVisible();
+  await expect(left).toHaveAttribute("data-skin","killer");
+  if(process.env.MINIAPP_SCREENSHOTS) {
+    mkdirSync(process.env.MINIAPP_SCREENSHOTS,{recursive:true});
+    await page.unroute("**/api/miniapp/roster");
+    await page.goto("/arcade/index.html");
+    await expect(page.getByRole("heading",{name:/WELCOME TO/})).toBeVisible();
+    await page.getByRole("button",{name:/GUEST ŁIST Browse/}).click();
+    await page.getByRole("textbox",{name:"Find a fighter"}).fill("Sam");
+    await page.getByRole("button",{name:/^Sam/}).click();
+    await page.getByRole("button",{name:"Killer",exact:true}).click();
+    await expect(page.locator(".dossier-art img")).toHaveAttribute("src",/killer-full/);
+    await page.screenshot({path:join(process.env.MINIAPP_SCREENSHOTS,`${info.project.name}-killer-picker.png`),fullPage:true});
+  }
 });

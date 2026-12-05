@@ -6,7 +6,7 @@ import { api, useRead } from "./api";
 import { FightScreen, Sprite } from "./arena";
 import { ActiveScreen, CreateEventScreen, CreateScreen, EventScreen, FighterScreen, Header, JoinScreen, RosterScreen, SpectateScreen, Tournaments } from "./screens";
 import type { Navigate } from "./screens";
-import { telegram } from "./types";
+import { telegram, withSkin } from "./types";
 import type { Active, Config, Draft, Fighter, Profile, Route } from "./types";
 import "./style.css";
 
@@ -39,8 +39,8 @@ function Auth({config,fighters,session,started,onStart,notice,setNotice}:{
   config:Config|null;fighters:Fighter[];session:()=>Promise<void>;started:boolean;onStart:()=>void;notice:string;setNotice:(value:string)=>void
 }) {
   const [busy,setBusy]=useState(false);
-  const splash=fighters.find(f=>f.id==="the-baddie");
-  const second=fighters.find(f=>f.id==="slot-07");
+  const splash=fighters.find(f=>f.id==="the-baddie") ?? fighters[0];
+  const second=fighters.find(f=>f.id==="slot-07") ?? fighters[1];
   async function login(provider:string,value?:string) {
     if (busy) return;
     setBusy(true);setNotice("");
@@ -84,7 +84,7 @@ function Lobby({profile,fighter,fighters,go,network}:{profile:Profile;fighter?:F
   const active=useRead<Active>("/active",5000);
   const incoming=active.value?.fights.filter(f=>f.state==="pending" && f.a!==profile.id).length ?? 0;
   const live=active.value?.fights.find(f=>f.state==="active");
-  const second=fighters.find(f=>f.id==="the-baddie" && f.id!==fighter?.id) ?? fighters.find(f=>f.id==="slot-07");
+  const second=fighters.find(f=>f.id==="the-baddie" && f.id!==fighter?.id) ?? fighters.find(f=>f.id!==fighter?.id);
   return <>
     <div className="lobby-top"><span className="eyebrow"><span className="live-dot"/> THE UNDERGROUND ARCADE</span><span className="meta"><Coins size={16}/> {profile.credits} CREDITS</span></div>
     <div className="lobby-grid">
@@ -210,7 +210,9 @@ function App() {
   const [draft,setDraft]=useState<Draft>(initialDraft);
   const [starterBusy,setStarterBusy]=useState(false);
   const audio=useRef<AudioContext|null>(null);
-  const selected=fighters.find(f=>f.id===profile?.fighter) ?? fighters.find(f=>f.id==="slot-07");
+  const available=fighters.filter(f=>f.selectable!==false);
+  const activeFighter=available.find(f=>f.id===profile?.fighter) ?? available.find(f=>f.id==="slot-07") ?? available[0];
+  const selected=withSkin(activeFighter,activeFighter && profile?.skins?.[activeFighter.id]);
   const prefs=(value:Prefs)=>{setPref(value);localStorage.setItem("arcade-settings",JSON.stringify(value));};
   function tap() {
     if (!pref.sound) return;
@@ -284,7 +286,7 @@ function App() {
   },[route,trail,profile]);
   useEffect(()=>{
     if (!pref.saver && fighters.length) {
-      const file=fighters.find(f=>f.id==="the-baddie")?.fullBody;
+      const file=available.find(f=>f.id==="the-baddie")?.fullBody ?? available[0]?.fullBody;
       if(file) {const cover=new Image();cover.src=file;}
     }
   },[pref.saver,fighters]);
@@ -293,7 +295,7 @@ function App() {
     try{go("arena",(await api<{fight:string}>("/matches",{kind:"bot",fighter,bot,mode,key:crypto.randomUUID()})).fight);}
     catch(e){setNotice(String(e));}
   }
-  const openDossier=fighters.find(f=>f.id===route.id);
+  const openDossier=available.find(f=>f.id===route.id);
   const motion=pref.motion && !reduced && !pref.saver;
   return <div className={`app ${pref.motion && !reduced?"":"reduce-motion"}`}>
     <header className="masthead"><div className="mast-inner"><Logo onClick={()=>profile ? go("lobby"):setStarted(false)}/>
@@ -304,13 +306,13 @@ function App() {
       </div>:<button className="quiet sound-toggle" onClick={()=>prefs({...pref,sound:!pref.sound})}>{pref.sound?<Volume2/>:<VolumeX/>}<span>Sound {pref.sound?"on":"off"}</span></button>}
     </div></header>
     {authLoading ? <main className="wrap intro"><div className="loading" role="status"><AudioLines/> Loading the arcade…</div></main>:
-      !profile || !config ? <Auth config={config} fighters={fighters} session={refresh} started={started} notice={notice}
+      !profile || !config ? <Auth config={config} fighters={available} session={refresh} started={started} notice={notice}
         setNotice={setNotice} onStart={()=>{tap();setStarted(true);sessionStorage.setItem("arcade-intro","yes");}}/>:
       <main className="wrap app-main">
-        {route.screen==="lobby" && <Lobby profile={profile} fighter={selected} fighters={fighters} go={go} network={config.network}/>}
-        {route.screen==="roster" && <RosterScreen fighters={fighters} profile={profile} pick={id=>go("fighter",id)} back={back}/>}
+        {route.screen==="lobby" && <Lobby profile={profile} fighter={selected} fighters={available} go={go} network={config.network}/>}
+        {route.screen==="roster" && <RosterScreen fighters={available} profile={profile} pick={id=>go("fighter",id)} back={back}/>}
         {route.screen==="fighter" && openDossier && <FighterScreen key={openDossier.id} fighter={openDossier} profile={profile} change={change} back={back} go={go} motion={motion}/>}
-        {route.screen==="create" && <CreateScreen draft={draft} setDraft={setDraft} fighters={fighters} back={back} go={go} config={config}/>}
+        {route.screen==="create" && <CreateScreen draft={draft} setDraft={setDraft} fighters={available} back={back} go={go} config={config}/>}
         {route.screen==="join" && <JoinScreen key={route.code} initial={route.code} back={back} go={go}/>}
         {(route.screen==="active" || route.screen==="inbox") && <ActiveScreen profile={profile} config={config} inbox={route.screen==="inbox"} back={back} go={go}/>}
         {route.screen==="spectate" && <SpectateScreen back={back} go={go}/>}

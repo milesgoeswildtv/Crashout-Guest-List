@@ -69,7 +69,8 @@ export default {
     try {
       const db = env.DB.withSession("first-primary");
       const operators = (env.GLOBAL_ADMIN_IDS ?? "").split(",").map(id=>id.trim()).filter(Boolean);
-      const result = await dispatch({i,user,db,guild:i.guild_id,defer,operators,assetOrigin:url.origin,background:id=>{
+      const result = await dispatch({i,user,db,guild:i.guild_id,defer,operators,assetOrigin:url.origin,
+        generationTwo:env.DISCORD_GENERATION_II==="1",background:id=>{
         defer(publishChanged(env,id,url.origin));
         defer(syncFightEvent(env.DB.withSession("first-primary"),id));
       }});

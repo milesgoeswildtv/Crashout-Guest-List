@@ -31,3 +31,7 @@ button,.button{border:1px solid var(--edge);background:#24182c;color:var(--ink);
 }
 .stage-versus{background:linear-gradient(110deg,#5a254d 0%,#221629 48%,#21192f 52%,#422e69 100%)}
 .stage-versus .stage-sign{z-index:1;top:43%;transform:translate(-50%,-50%) skew(-8deg);color:#fff0f8;font-size:clamp(2.8rem,10vw,6.5rem);text-shadow:0 0 24px #f5388fbb,0 4px 0 #211025}
+.skin-picker{display:grid;gap:8px;justify-items:start}
+.skin-picker legend{font-weight:700;color:var(--muted)}
+.skin-picker .action-row button[aria-pressed="true"]{background:var(--accent-deep,#622a54);border-color:var(--accent,#dd78af)}
+.skin-picker .quiet{min-height:40px}

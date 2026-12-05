@@ -8,6 +8,7 @@ const terms = {
 };
 const storageKey = "crashout.gen2.gate-a.reviews.v1";
 const zoom = get("#zoom");
+const allRevisions = fighter => [...fighter.revisions,...Object.values(fighter.skinRevisions ?? {}).flatMap(skin=>skin.revisions)];
 let selected = roster.fighters[0];
 let revision = selected.revisions.at(-1) ?? null;
 let sourceRole = "standard";
@@ -42,7 +43,7 @@ function safeLog(events) {
       throw Error("An entry has invalid review data.");
     }
     const fighter = roster.fighters.find(item => item.id === event.fighter);
-    const candidate = fighter?.revisions.find(item => item.id === event.revision);
+    const candidate = fighter && allRevisions(fighter).find(item => item.id === event.revision);
     if (!fighter || (event.revision !== null && (!candidate || candidate.sha256 !== event.hash)) ||
         (event.status === "approved" && !eligible(candidate)) || ids.has(event.id)) {
       throw Error("Review history contains an unknown or changed artwork revision.");
@@ -196,15 +197,17 @@ function renderDetail() {
   showSources(query);
 
   const revisions = query(".revision select");
-  revisions.hidden = selected.revisions.length === 0;
-  for (const item of selected.revisions) {
-    const option = node("option",item.id);
+  const options=allRevisions(selected);
+  revisions.hidden = options.length === 0;
+  for (const item of options) {
+    const option = node("option",(item.skinLabel ?? "Default")+" · "+item.id);
     option.value = item.id;
     revisions.append(option);
   }
   revisions.value = revision?.id ?? "";
   revisions.addEventListener("change",() => {
-    revision = selected.revisions.find(item => item.id === revisions.value);
+    revision = options.find(item => item.id === revisions.value);
+    if (sourceRole==="standard" || sourceRole==="killer") sourceRole=revision?.skinId==="killer" ? "killer" : "standard";
     renderDetail();
     get(".revision select").focus();
   });

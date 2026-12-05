@@ -476,3 +476,66 @@ test("arcade queue respects blocks and preserves the queued fighter",async()=>{
   const f=await fightById(db,matched.fight,arena);
   assert.deepEqual([f.a_character,f.b_character],["slot-02","slot-06"]);
 });
+
+test("Generation II skin selection preserves a queue, invite, and historical fight appearance",async()=>{
+  const {rosterFor}=await import("../src/game/characters.js");
+  const {equipSkin,playerSkins}=await import("../src/game/players.js");
+  const {arena,createMatch,claimInvite,snapshot}=await import("../src/miniapp/arena.js");
+  const generation=rosterFor(true);
+  assert.equal(generation.length,12);
+  for(const fighter of generation) {
+    assert.equal(fighter.skins.killer.rig,fighter.skins.default.rig);
+    for(const skin of [fighter.skins.default,fighter.skins.killer]) {
+      for(const path of [skin.portrait,skin.fullBody]) {
+        assert.match(path,/^\/roster\/gen2\/[\w-]+\/[\w-]+\.[a-f0-9]{14}\.webp$/);
+        assert.equal(readFileSync(new URL(`../public${path}`,import.meta.url)).toString("ascii",8,12),"WEBP");
+      }
+    }
+  }
+
+  const db=database();
+  const [a,b]=await players(db);
+  const playerA=()=>getPlayer(db,a.discord_id);
+  const playerB=()=>getPlayer(db,b.discord_id);
+  const sam="gen2-sam", kass="gen2-kass", key=()=>crypto.randomUUID();
+  for(const id of [a.discord_id,b.discord_id]) {
+    await db.prepare("INSERT INTO mini_identities VALUES ('discord',?,?,?)").bind(id,id,1).run();
+  }
+  assert.equal(await selectCharacter(db,a.discord_id,sam),null);
+  assert.ok(await selectCharacter(db,a.discord_id,sam,true));
+  assert.ok(await selectCharacter(db,b.discord_id,kass,true));
+  assert.equal(await equipSkin(db,a.discord_id,sam,"not-a-skin",true),null);
+  assert.equal(await equipSkin(db,a.discord_id,sam,"killer",false),null);
+
+  const interaction=await dispatch({db,user:user(a.discord_id),guild,generationTwo:true,assetOrigin:"https://staging.example.com",
+    i:{id:"112222222222222222",type:3,data:{custom_id:"skin:gen2-sam",values:["killer"]}}});
+  assert.equal(interaction.type,7);
+  assert.match(interaction.data.embeds[0].image.url,/killer-full/);
+  assert.equal((await playerSkins(db,a.discord_id))[sam],"killer");
+  const invite=(await createMatch(db,await playerA(),{kind:"open",mode:"automated",key:key()},true)).invite;
+  await equipSkin(db,a.discord_id,sam,"default",true);
+  await equipSkin(db,b.discord_id,kass,"killer",true);
+  const claimed=await claimInvite(db,invite.code,await playerB(),true);
+  let fight=await fightById(db,claimed.fight,arena);
+  assert.deepEqual([fight.a_skin,fight.b_skin],["killer","killer"]);
+  await equipSkin(db,b.discord_id,kass,"default",true);
+  fight=await runAutomated(db,fight,a.discord_id);
+  const replay=await snapshot(db,fight,a.discord_id);
+  assert.deepEqual([replay.a.skin,replay.b.skin],["killer","killer"]);
+  assert.equal(replay.state,"finished");
+
+  await equipSkin(db,a.discord_id,sam,"killer",true);
+  const queued=await createMatch(db,await playerA(),{kind:"queue",mode:"manual",key:key()},true);
+  assert.equal(queued.queued,true);
+  await equipSkin(db,a.discord_id,sam,"default",true);
+  const paired=await createMatch(db,await playerB(),{kind:"queue",mode:"manual",key:key()},true);
+  assert.deepEqual([(await fightById(db,paired.fight,arena)).a_skin,(await playerSkins(db,a.discord_id))[sam]],["killer","default"]);
+  const old=await offerFight(db,{id:key(),guild,a:{...a,character_id:"slot-02"},b,mode:"manual",ranked:false,theme:"underground"});
+  assert.deepEqual([old.a_skin,old.b_skin],["default","default"]);
+  await selectCharacter(db,a.discord_id,"slot-02");
+  await equipSkin(db,b.discord_id,kass,"killer",true);
+  const discordQueue={guild,mode:"manual",theme:"underground",generationTwo:true};
+  assert.equal(await joinQueue(db,{...discordQueue,id:key(),player:await playerA()}),null);
+  const nativeMatch=await joinQueue(db,{...discordQueue,id:key(),player:await playerB()});
+  assert.deepEqual([nativeMatch.a_character,nativeMatch.b_character,nativeMatch.b_skin],[sam,kass,"killer"]);
+});

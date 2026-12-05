@@ -1,5 +1,5 @@
-import { roster, fighterFor, character } from "../game/characters.js";
-import { getPlayer, register, selectCharacter } from "../game/players.js";
+import { appearanceFor, rosterFor, fighterFor, character, selectable } from "../game/characters.js";
+import { getPlayer, register, selectCharacter, playerSkins, equipSkin } from "../game/players.js";
 import { balance, buy, claimStarter, equip, inventory, shop } from "../game/economy.js";
 import { totals, history, leaderboard, rankingMetrics, featured } from "../game/records.js";
 import { getTheme, themeKeys } from "../themes/index.js";
@@ -25,12 +25,12 @@ const rankings = {wins:"Overall wins",rate:"Win percentage · 5 matches minimum"
 async function profile(c,id) {
   const p = await getPlayer(c.db,id);
   if (!p) return reply("That player is off the list. Use /register to join.");
-  const [stats,matches,credits,items,placements] = await Promise.all([
+  const [stats,matches,credits,items,placements,skins] = await Promise.all([
     totals(c.db,c.guild,id),history(c.db,c.guild,id),balance(c.db,id),inventory(c.db,id),
     c.db.prepare(`SELECT p.place,t.name FROM tournament_placements p JOIN tournaments t ON t.id=p.tournament_id
-      WHERE p.player_id=? AND t.guild_id=? ORDER BY t.finished_at DESC LIMIT 3`).bind(id,c.guild).all()
+      WHERE p.player_id=? AND t.guild_id=? ORDER BY t.finished_at DESC LIMIT 3`).bind(id,c.guild).all(),playerSkins(c.db,id)
   ]);
-  const fighter = fighterFor(p.character_id);
+  const fighter = appearanceFor(fighterFor(p.character_id),skins[p.character_id]);
   const avatar = p.avatar ? `https://cdn.discordapp.com/avatars/${p.discord_id}/${p.avatar}.png?size=128` :
     `https://cdn.discordapp.com/embed/avatars/${(BigInt(p.discord_id)>>22n)%6n}.png`;
   const rep = stats.wins*3 + stats.played-stats.wins + stats.crowns*10;
@@ -151,12 +151,17 @@ async function registerPlayer(c) {
   await register(c.db,c.user,display,options(c.i)("name"));
 }
 
+async function fighterRoster(c,player,id) {
+  const skins=c.generationTwo && player ? await playerSkins(c.db,c.user.id) : {};
+  return rosterPanel(player,id,c.assetOrigin,{preview:c.generationTwo,skins});
+}
+
 async function navigate(c,name) {
   if (name==="menu") return reply(home());
   if (name==="register") {
     await registerPlayer(c);
     const p = await getPlayer(c.db,c.user.id);
-    return reply(rosterPanel(p,null,c.assetOrigin));
+    return reply(await fighterRoster(c,p,null));
   }
   if (name==="fight") {
     const f = await featured(c.db,c.guild,new Date().toISOString().slice(0,10));
@@ -169,7 +174,7 @@ async function navigate(c,name) {
   if (name==="challenges") return reply(panel("Challenge a player","Choose an opponent. For a friendly match or a wager, use /challenge.",[userSelect("opponent:pick"),menu]));
   if (name==="fighter") {
     const player = await getPlayer(c.db,c.user.id);
-    return reply(rosterPanel(player,null,c.assetOrigin));
+    return reply(await fighterRoster(c,player,null));
   }
   if (name==="profile") return profile(c,c.user.id);
   if (name==="giveaways") return giveaways(c);
@@ -205,19 +210,28 @@ export async function dispatch(c) {
   if (action==="opponent" && /^\d{17,20}$/.test(picked ?? "")) return reply(panel("Choose a combat mode",modeHelp,[modes("callout",`:${picked}`),menu]));
   if (action==="callout" && ["manual","automated"].includes(id) && /^\d{17,20}$/.test(value ?? "")) return makeChallenge(c,value,id,true,0);
   if (action==="roster" || action==="browse-fighter" || action==="roster-page") {
-    const fighter = action==="roster-page" ? roster[Number(id)*rosterPageSize] : character(action==="roster" ? picked : id);
-    if (fighter?.availability!=="free") return reply("That fighter is unavailable.");
-    return update(rosterPanel(await getPlayer(c.db,c.user.id),fighter.id,c.assetOrigin));
+    const fighter = action==="roster-page" ? rosterFor(c.generationTwo)[Number(id)*rosterPageSize] : character(action==="roster" ? picked : id);
+    if (!selectable(fighter,c.generationTwo)) return reply("That fighter is unavailable.");
+    return update(await fighterRoster(c,await getPlayer(c.db,c.user.id),fighter.id));
   }
-  if (action==="fighter-moves" && character(id)?.availability==="free") return update(fighterMoves(character(id),c.assetOrigin));
+  if (action==="skin") {
+    const player=await getPlayer(c.db,c.user.id);
+    if (!player) return reply("Register before equipping a skin.");
+    if (!await equipSkin(c.db,c.user.id,id,picked,c.generationTwo)) return reply("That skin is unavailable for this fighter.");
+    return update(await fighterRoster(c,player,id));
+  }
+  if (action==="fighter-moves" && selectable(character(id),c.generationTwo)) {
+    const skins=await playerSkins(c.db,c.user.id);
+    return update(fighterMoves(appearanceFor(character(id),skins[id]),c.assetOrigin));
+  }
   if (action==="choose" || action==="register-fighter") {
     const fighter = character(id);
-    if (fighter?.availability!=="free") return reply("That fighter is unavailable.");
+    if (!selectable(fighter,c.generationTwo)) return reply("That fighter is unavailable.");
     if (action==="register-fighter") await registerPlayer(c);
-    const selected = await selectCharacter(c.db,c.user.id,id);
+    const selected = await selectCharacter(c.db,c.user.id,id,c.generationTwo);
     if (!selected) return reply(panel("Join the Guest List",`Register and select **${safe(fighter.displayName)}**.`,
       [row(button("Register and select",`register-fighter:${id}`,1)),menu]));
-    return update(rosterPanel(selected,id,c.assetOrigin));
+    return update(await fighterRoster(c,selected,id));
   }
   if (action==="pickevent") return eventAction(c,"event",picked);
   if (["event","enter","bracket"].includes(action)) return eventAction(c,action,id,Number(value ?? 0));

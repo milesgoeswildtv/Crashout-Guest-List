@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { ArrowLeft, ArrowRight, ChevronRight, Crosshair, Eye, Flag, Gauge, Pause, Play, RotateCcw, ScanLine, Share2, ShieldCheck, SkipForward, Swords, Timer, Trophy } from "lucide-react";
 import { api, useRead } from "./api";
-import { label, modeLabel, telegram } from "./types";
+import { label, modeLabel, telegram, withSkin } from "./types";
 import type { Clip, Fight, Fighter, Move, Round } from "./types";
 
 const results:Record<string,string> = {
@@ -88,10 +88,10 @@ export function Stage({left,right,round,motion=true,versus=false}:{left?:Fighter
   return <div className={`stage${versus ? " stage-versus" : ""}`}>
     <div className="stage-grid" aria-hidden/>
     <span className="stage-sign" aria-hidden>{versus ? "VS" : "GUEST ŁIST"}</span>
-    <div className="stage-fighter left">
+    <div className="stage-fighter left" data-skin={left?.skinId ?? "default"}>
       <FighterMotion fighter={left} motion={motion} playback={resolved && {move:resolved.pick_a,sequence:resolved.round}}/>
     </div>
-    <div className={`stage-fighter right ${right?.mirrorSafe ? "mirror" : ""}`}>
+    <div className={`stage-fighter right ${right?.mirrorSafe ? "mirror" : ""}`} data-skin={right?.skinId ?? "default"}>
       <FighterMotion fighter={right} motion={motion} playback={resolved && {move:resolved.pick_b,sequence:resolved.round}}/>
     </div>
     {resolved && <div key={`impact:${resolved.round}`} aria-hidden className="impacts">
@@ -166,7 +166,8 @@ export function FightScreen({id,fighters,back,lobby,practice,rematch,motion,hapt
 
   if (!fight) return <section className="sheet"><button className="quiet" onClick={back}><ArrowLeft/> Back</button>
     <h1>THE ARENA</h1><p>{error || "Loading the live fight…"}</p>{error && <button onClick={reload}>Reconnect</button>}</section>;
-  const left=fighters.find(f=>f.id===fight.a.character), right=fighters.find(f=>f.id===fight.b.character);
+  const left=withSkin(fighters.find(f=>f.id===fight.a.character),fight.a.skin);
+  const right=withSkin(fighters.find(f=>f.id===fight.b.character),fight.b.skin);
   const self=fight.viewer ? fight[fight.viewer] : null;
   const opponent=fight.viewer==="a" ? fight.b : fight.a;
   const acts=fight.viewer==="b" ? right?.moves : left?.moves;
@@ -183,7 +184,7 @@ export function FightScreen({id,fighters,back,lobby,practice,rematch,motion,hapt
   }
   const health = (side:Fight["a"],hp:number,fighter:Fighter|undefined,css:string) => <div className={`health ${css}`}>
     <Sprite fighter={fighter} portrait className="tiny-portrait"/>
-    <div><strong>{side.name}</strong><span>{fighter?.name}</span>
+    <div><strong>{side.name}</strong><span>{fighter?.name}{fighter?.skinLabel && ` · ${fighter.skinLabel}`}</span>
       <progress aria-label={`${side.name} health`} max={fight.startingHealth} value={hp}/><b>{hp} HP</b></div>
   </div>;
   return <section className="fight-layout">

@@ -10,11 +10,12 @@ from PIL import Image, ImageDraw, ImageFont
 from build_review import PROJECT, asset, image_findings
 
 
-def current_masters(roster):
+def current_masters(roster, skin_id):
     for fighter in roster["fighters"]:
-        if not fighter["revisions"]:
+        skin = fighter if skin_id=="default" else fighter.get("skinRevisions",{}).get(skin_id,{})
+        if not skin.get("revisions"):
             raise ValueError(f"{fighter['name']} needs a master")
-        revision = fighter["revisions"][-1]
+        revision = skin["revisions"][-1]
         relative = Path("characters") / fighter["id"] / "masters" / revision["file"]
         path = asset(PROJECT, relative)
         if hashlib.sha256(path.read_bytes()).hexdigest() != revision["sha256"]:
@@ -25,7 +26,7 @@ def current_masters(roster):
         yield fighter, revision, relative, path
 
 
-def draw_sheet(masters, output):
+def draw_sheet(masters, output, title):
     columns, cell_width, cell_height = 4, 320, 505
     rows = (len(masters) + columns - 1) // columns
     gutter, title_height = 12, 82
@@ -42,7 +43,7 @@ def draw_sheet(masters, output):
     except OSError:
         brand_font, brand_name = label_font, "CRASHOUT GUEST LIST"
     draw.text((gutter + 9, 12), brand_name, fill="#f4d4c0", font=brand_font)
-    draw.text((gutter + 9, 35), "Generation II  /  Gate A", fill="#f5eff1", font=large)
+    draw.text((gutter + 9, 35), title, fill="#f5eff1", font=large)
     for index, (fighter, revision, _, path) in enumerate(masters):
         x = gutter + (index % columns) * (cell_width + gutter)
         y = title_height + gutter + (index // columns) * (cell_height + gutter)
@@ -64,18 +65,22 @@ def draw_sheet(masters, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--skin", choices=["default","killer"], default="default")
     args = parser.parse_args()
     out = args.output
     out.mkdir(parents=True, exist_ok=True)
     manifest = PROJECT / "manifests/roster.json"
     roster = json.loads(manifest.read_text(encoding="utf-8"))
-    masters = list(current_masters(roster))
-    draw_sheet(masters, out / "Generation-II-Roster-Sheet.jpg")
-    with ZipFile(out / "Generation-II-Masters.zip", "w", compression=ZIP_STORED) as archive:
+    masters = list(current_masters(roster,args.skin))
+    sheet_name = "Generation-II-Killer-Roster.jpg" if args.skin=="killer" else "Generation-II-Roster-Sheet.jpg"
+    archive_name = "Generation-II-Killer-Skins.zip" if args.skin=="killer" else "Generation-II-Masters.zip"
+    title = "Generation II  /  Killer skins" if args.skin=="killer" else "Generation II  /  Gate A"
+    draw_sheet(masters, out / sheet_name,title)
+    with ZipFile(out / archive_name, "w", compression=ZIP_STORED) as archive:
         for _, _, relative, path in masters:
             archive.write(path, relative.as_posix())
         archive.write(manifest, "manifests/roster.json")
-        archive.write(out / "Generation-II-Roster-Sheet.jpg", "Generation-II-Roster-Sheet.jpg")
+        archive.write(out / sheet_name, sheet_name)
         archive.writestr("README.txt",
                          "Generation II Gate A candidates. Open the separate review gallery to review revisions.\n"
                          "This archive contains each current PNG. Earlier revisions and source references are recorded in the manifest.\n")

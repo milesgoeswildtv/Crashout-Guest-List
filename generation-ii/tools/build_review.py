@@ -81,7 +81,8 @@ def read_model(sources):
             encoded_path = "/".join(quote(segment, safe="") for segment in source["sourcePath"].lstrip("/").split("/"))
             source.update(preview=thumbnail(path, (1050, 1350)), original="https://www.dropbox.com/preview/" + encoded_path)
             count += 1
-        revisions = fighter["revisions"]
+        revisions = fighter["revisions"] + [revision for skin in fighter.get("skinRevisions",{}).values()
+                                            for revision in skin["revisions"]]
         if len({r["id"] for r in revisions}) != len(revisions):
             raise ValueError(f"Duplicate revision for {fighter['name']}")
         for revision in revisions:

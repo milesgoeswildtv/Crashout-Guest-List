@@ -4,7 +4,7 @@ This directory is the isolated Gate A production workspace. The structured roste
 
 ## Review the twelve masters
 
-The current Gate A gallery contains one standard-appearance master for each of the twelve fighters. John Wick has a full-body appearance candidate with approval held for his confirmed replacement equipment. The gallery carries each current revision and the earlier versions recorded in the manifest. The PNG bundle contains the current masters. The roster sheet shows the relative scale and presentation across the complete set.
+The Gate A gallery contains a Default master and a Killer variant for each of the twelve fighters. Choose a master revision to see it alongside its matching source card. John Wick's two full-body candidates are on hold while his replacement equipment awaits confirmation. The gallery carries earlier versions recorded in the manifest. The PNG bundles and roster sheets are available for both looks.
 
 Sam keeps the 5–6 cm closed brass lighter, gold-card hood and cap, face, and upper layers. His standard R01 and R02 artwork remain in the review history. R03 places the R02 pixels into the shared roster frame. Each art hash, equipment sizing basis, and visual QA observation is in [the roster manifest](manifests/roster.json).
 
@@ -30,6 +30,7 @@ The builder needs Python and Pillow. For a local web review, serve the output di
 ```sh
 python generation-ii/tools/frame_master.py native-art.png generation-ii/characters/fighter/masters/fighter-standard-r02.png
 python generation-ii/tools/package_masters.py /path/to/output
+python generation-ii/tools/package_masters.py /path/to/output --skin killer
 ```
 
 The shared 1152 × 1728 canvas adds transparent space to the native 1024 × 1536 artwork. The framing tool translates the source pixels without resampling, anchors the soles to row 1624, and refuses to overwrite a revision. For poses with a low prop, specify the exact source foot row with `--foot-y` and the stance center with `--center-x`. This padding preserves the artwork's original detail. A new native illustration remains a separate artistic revision.
@@ -44,3 +45,5 @@ The shared 1152 × 1728 canvas adds transparent space to the native 1024 × 1536
 - Only after Gate C, add staging derivatives to the local asset registry. For any rollout at Gate D, verify mobile and desktop positioning, local clip lifecycle, privacy of unsettled picks, synchronized visual effects and historical fighter lookup.
 
 See [the technical audit](documentation/TECHNICAL-AUDIT.md) for the existing systems, limits and implementation decisions.
+
+See [the skin selection and animation guide](documentation/SKINS.md) to run the local game with both looks and register future skins and motion assets.

@@ -3,7 +3,7 @@ import type { Dispatch, FormEvent, SetStateAction } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronRight, Clipboard, Flag, Heart, Play, Radio, Search, Swords, Trophy, Users } from "lucide-react";
 import { api, useRead } from "./api";
 import { FighterMotion, Sprite } from "./arena";
-import { label,modeLabel,telegram } from "./types";
+import { label,modeLabel,telegram,withSkin } from "./types";
 import type { Active, Config, Draft, Event, Fighter, Invite, Move, Profile, Route } from "./types";
 
 export type Navigate = (screen:Route["screen"],id?:string)=>void;
@@ -27,8 +27,9 @@ export function RosterScreen({fighters,profile,pick,back}:{fighters:Fighter[];pr
   const shown=fighters.filter(f=>f.name.toLowerCase().includes(query.toLowerCase()));
   return <section className="sheet roster-screen"><Header title="GUEST ŁIST" back={back} tag={`${fighters.length} free fighters`}/>
     <label className="search"><Search/><input placeholder="Find a fighter" aria-label="Find a fighter" value={query} onChange={e=>setQuery(e.target.value)}/></label>
-    <div className="roster-grid">{shown.map(f=><button key={f.id} className={`roster-cell ${profile.fighter===f.id?"selected":""}`} onClick={()=>pick(f.id)}>
-      <Sprite fighter={f} lazy/><strong>{f.name}</strong>{profile.fighter===f.id && <span className="picked"><Check/> Equipped</span>}
+    <div className="roster-grid">{shown.map(f=><button key={f.id} className={`roster-cell ${profile.fighter===f.id?"selected":""}`}
+      aria-label={f.name} aria-description={profile.fighter===f.id?"Equipped fighter":undefined} onClick={()=>pick(f.id)}>
+      <Sprite fighter={withSkin(f,profile.skins?.[f.id])} lazy/><strong>{f.name}</strong>{profile.fighter===f.id && <span className="picked"><Check/> Equipped</span>}
       {profile.favorites.includes(f.id) && <Heart className="favorite-mark" size={16}/>}
     </button>)}</div>{!shown.length && <p>No fighters match that name.</p>}
   </section>;
@@ -37,15 +38,32 @@ export function RosterScreen({fighters,profile,pick,back}:{fighters:Fighter[];pr
 export function FighterScreen({fighter,profile,change,back,go,motion}:{fighter:Fighter;profile:Profile;change:(path:string,body:object)=>Promise<void>;back:()=>void;go:Navigate;motion:boolean}) {
   const favorite=profile.favorites.includes(fighter.id);
   const [preview,setPreview]=useState<{move:Move["category"];sequence:number}>();
+  const equipped=profile.skins?.[fighter.id] ?? "default";
+  const [skin,setSkin]=useState(equipped),[saving,setSaving]=useState(false);
+  const look=withSkin(fighter,skin);
+  const skinOptions=Object.entries(fighter.skins ?? {});
   const selectedMove=fighter.moves.find(move=>move.category===preview?.move);
-  const notice=preview && (!fighter.animation?.[preview.move] ? "Move animation pending." : !motion ? "Motion is off." : "");
+  const pendingMove=skinOptions.length>1 ? "Move animation pending for this skin." : "Move animation pending.";
+  const notice=preview && (!look.animation?.[preview.move] ? pendingMove : !motion ? "Motion is off." : "");
+  async function saveSkin() {
+    setSaving(true);
+    try { await change("/skin",{fighter:fighter.id,skin}); }
+    finally { setSaving(false); }
+  }
   return <section className="sheet"><Header title={fighter.name} back={back} tag="Fighter dossier"/>
-    <div className="dossier"><div className="dossier-art"><FighterMotion fighter={fighter} motion={motion} playback={preview}/></div><div>
+    <div className="dossier"><div className="dossier-art" data-skin={look.skinId ?? "default"}>
+      <FighterMotion key={look.skinId} fighter={look} motion={motion} playback={preview}/></div><div>
+      {skinOptions.length>1 && <fieldset className="skin-picker"><legend>Skin</legend><div className="action-row">
+        {skinOptions.map(([id,option])=><button type="button" key={id} aria-pressed={look.skinId===id}
+          disabled={saving} onClick={()=>{setSkin(id);setPreview(undefined);}}>{option.label}</button>)}
+        </div><button type="button" className="quiet" disabled={saving || look.skinId===equipped} onClick={()=>void saveSkin()}>
+          {saving ? "Equipping…" : look.skinId===equipped ? `${look.skinLabel} equipped` : `Equip ${look.skinLabel}`}
+        </button></fieldset>}
       <div className="move-list">{fighter.moves.map(move=><button key={move.category} className="dossier-move"
         aria-pressed={selectedMove?.category===move.category}
         onClick={()=>setPreview(last=>({move:move.category,sequence:(last?.sequence ?? 0)+1}))}>
         <span className="move-height">{label(move.category)}</span><strong>{move.name}</strong>
-        {fighter.animation?.[move.category] && motion && <Play aria-hidden/>}
+        {look.animation?.[move.category] && motion && <Play aria-hidden/>}
       </button>)}</div>
       {selectedMove && <p className="small">{selectedMove.description}</p>}
       {notice && <p className="muted small" role="status">{notice}</p>}
