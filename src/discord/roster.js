@@ -1,12 +1,14 @@
-import { fighterFor, roster } from "../game/characters.js";
+import { appearanceFor, rosterFor, skinFor } from "../game/characters.js";
 import { positions } from "../engine/combat.js";
 import { artwork, button, menu, panel, positionLabel, row, safe, select, discordText } from "./ui.js";
 
 export const rosterPageSize = 25;
-const firstIllustrated = roster.find(fighter=>fighter.assets.fullBody);
-
-export function rosterPanel(player, id, origin) {
-  const fighter = fighterFor(id ?? player?.character_id ?? firstIllustrated?.id);
+export function rosterPanel(player, id, origin, {preview=false,skins={}} = {}) {
+  const roster=rosterFor(preview);
+  const fighter = roster.find(f=>f.id===(id ?? player?.character_id)) ?? roster.find(f=>f.assets.fullBody) ?? roster[0];
+  const look=appearanceFor(fighter,skins[fighter.id]);
+  const equippedSkin=skinFor(fighter,skins[fighter.id]);
+  const skinOptions=Object.entries(fighter.skins).slice(0,25);
   const index = roster.indexOf(fighter);
   const page = Math.max(0,Math.floor(index/rosterPageSize));
   const selected = player?.character_id===fighter.id;
@@ -19,12 +21,14 @@ export function rosterPanel(player, id, origin) {
     `**${positionLabel(category)}** · ${safe(fighter.moves[category].name)}`).join("\n"),[
     select("roster:show",`Browse ${roster.length} free fighters`,roster.slice(page*rosterPageSize,(page+1)*rosterPageSize)
       .map(f=>({label:f.displayName.slice(0,100),value:f.id,default:f.id===fighter.id}))),
+    ...(skinOptions.length>1 ? [select(`skin:${fighter.id}`, "Choose a skin",skinOptions.map(([id,skin])=>
+      ({label:skin.label,value:id,default:id===equippedSkin})))] : []),
     row(equip,button("Move details",`fighter-moves:${fighter.id}`),button("Profile","nav:profile")),
     ...(navigation.length ? [row(...navigation)] : []),
     row(button("Inventory","nav:inventory"),...menu.components)
   ],{
-    ...artwork(fighter,"fullBody",origin),
-    footer:{text:`Fighter ${index+1} of ${roster.length} · ${selected ? "Your fighter" : "Free to select"}`}
+    ...artwork(look,"fullBody",origin),
+    footer:{text:`Fighter ${index+1} of ${roster.length} · ${selected ? "Your fighter" : "Free to select"}${look.skinLabel ? ` · ${look.skinLabel}` : ""}`}
   });
 }
 

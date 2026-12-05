@@ -33,3 +33,28 @@
 - The isolated preview uses a synthetic signing key. It does not exercise Discord’s live app credentials or production Cron. Local timeout behavior is covered by tests.
 - Current roster review uses 18 provided artworks and a text-only card for the remaining three fighters. Approved gameplay animations and character-specific cosmetics are pending.
 - Non-cash prize approvals record the recipient. Delivery is handled by the organizer.
+
+## Telegram Mini App
+
+The implementation adds an opt-in arcade API, React frontend, and additive D1 identity and tournament tables. See the [Mini App checklist and verification scope](docs/TELEGRAM_MINI_APP.md). Production Discord remains on its existing deployment.
+
+| Feature | Status | Implementation and dependencies | Tests and release evidence | Outstanding work |
+| --- | --- | --- | --- | --- |
+| Guest idles and move playback | DEPLOYED | `assets/manifest.json`, `public/roster/`, `miniapp/arena.tsx`, `miniapp/screens.tsx` | 18 Node and 8 Playwright checks passed. The Telegram preview roster and all 16 idle files returned HTTP 200 for commit `0305e61`. [Preview build](https://github.com/milesgoeswildtv/Crashout-Guest-List/pull/4) | Five idle clips, authored move clips, on-device Telegram review |
+
+## Guest Møtiøn Engine
+
+| Feature | Status | Implementation and dependencies | Tests and release evidence | Outstanding work |
+| --- | --- | --- | --- | --- |
+| The Pixel reconstruction and HIGH pilot | TESTED | [Experimental lab](experiments/guest-motion/README.md), Blender, Python, Pillow, FFmpeg | 240 RGBA review frames and export formats checked. Three full-size benchmark frames. Experimental branch only. | Facial likeness, cloth finish and grip silhouette review. Remaining clips require approval of HIGH. |
+
+## Generation II
+
+| Feature | Status | Implementation and dependencies | Tests and release evidence | Outstanding work |
+| --- | --- | --- | --- | --- |
+| Generation II source registry | TESTED | [Roster manifests](generation-ii/manifests/roster.json), original Dropbox cards, graphics and game pieces | 12 identities confirmed and 47 references matched to source content hashes. Isolated from both games. | Highsmokezz standalone dossier absent. John Wick replacement equipment awaits a confirmed source. |
+| Gate A gallery | TESTED | [Gallery and build instructions](generation-ii/README.md), Python and Pillow | Local desktop and iPhone-sized Chromium coverage for zoom, transparency, revision review, persistence and history transfer. | Actual device review. |
+| Twelve Generation II standard masters | TESTED | `generation-ii/characters/`, native ImageGen, shared Gate A canvas and master packager | 12 PNGs checked for 2:3, RGBA, clear margins and a shared ground line. Pixel-exact assembly checked against the native image for each revision. | Owner review at Gate A. John Wick's body pass has an equipment approval hold. |
+| Twelve Generation II Killer masters | TESTED | K01 artwork in `generation-ii/characters/`, roster manifest, and updated review gallery | All 12 PNG fingerprints match the ZIP. Shared alpha, canvas and ground line checks passed. Every Killer comparison loaded in iPhone-sized Chromium. | Owner review at Gate A. John Wick's Killer artwork also has an equipment approval hold. |
+| Generation II skin selection | TESTED | D1 migration 0009, versioned look catalog, Mini App dossier, and Discord roster components | Local D1 and Discord dispatch tests. Desktop and iPhone-sized Chromium cover a saved skin, versus, and keeping the original appearance after equipping a different look. | Live platform and physical device QA. |
+| Animation routing by skin | TESTED | [Skin production guide](generation-ii/documentation/SKINS.md), per-skin registry, and shared arcade playback | Local browser tests verified routing for IDLE, HIGH, MID, and LOW using test clips. Runtime has separate still art for every look. | Production character and costume rigs, authored clips for both looks, and visual review at Gates B and C. |

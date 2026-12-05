@@ -1,4 +1,4 @@
-import { fighterFor, assetUrl } from "../game/characters.js";
+import { fighterFor, assetUrl, appearanceFor } from "../game/characters.js";
 import { positions } from "../engine/combat.js";
 
 export const brand = "CRASHØUT GUEST ŁIST";
@@ -32,27 +32,30 @@ export const panel = (title,description,components = [menu],extra = {}) => ({
   embeds:[{title,description,color:0xb12b44,...extra}],components
 });
 
+const mention = id => /^\d{17,20}$/.test(id) ? `<@${id}>` : "Arcade player";
+
 function bar(hp,max) {
   const count = Math.ceil(8*hp/max);
   return `${"▰".repeat(count)}${"▱".repeat(8-count)}  **${hp}/${max} HP**`;
 }
 
 export function fightCard(fight,rounds = [],intro = "",origin) {
-  const a = fighterFor(fight.a_character), b = fighterFor(fight.b_character);
+  const a = appearanceFor(fighterFor(fight.a_character),fight.a_skin);
+  const b = appearanceFor(fighterFor(fight.b_character),fight.b_skin);
   const featured = fight.winner===fight.b ? b : a;
   const rules = JSON.parse(fight.rules);
   const latest = rounds.at(-1);
   const mode = fight.mode==="manual" ? "Manual" : "Automated";
   const terminal = !["pending","active"].includes(fight.state);
   const lines = [
-    `**Side A** · ${safe(a.displayName)} · <@${fight.a}>\n${bar(fight.hp_a,rules.startingHealth)}`,
-    `**Side B** · ${safe(b.displayName)} · <@${fight.b}>\n${bar(fight.hp_b,rules.startingHealth)}`,
+    `**Side A** · ${appearanceName(a)} · ${mention(fight.a)}\n${bar(fight.hp_a,rules.startingHealth)}`,
+    `**Side B** · ${appearanceName(b)} · ${mention(fight.b)}\n${bar(fight.hp_b,rules.startingHealth)}`,
     `${mode} · ${fight.ranked ? "Competitive" : "Friendly"}${fight.wager ? ` · ${fight.wager} credits per player` : ""}`,
     latest ? `**Exchange ${latest.round}** · ${positionLabel(latest.pick_a)} / ${positionLabel(latest.pick_b)}\n${discordText(latest.narration)}` : intro
   ];
   const buttons = [];
   if (fight.state==="pending") {
-    lines.push(`<@${fight.b}> has until ${timestamp(fight.deadline)} to answer.`);
+    lines.push(`${mention(fight.b)} has until ${timestamp(fight.deadline)} to answer.`);
     buttons.push(row(button("Accept",`answer:${fight.id}:yes`,3),button("Decline",`answer:${fight.id}:no`,4)));
   }
   if (fight.state==="active") {
@@ -65,7 +68,7 @@ export function fightCard(fight,rounds = [],intro = "",origin) {
     }
   }
   if (terminal) {
-    lines.push(`**${names[fight.reason] ?? fight.state}**${fight.winner ? ` · <@${fight.winner}> wins` : ""}`);
+    lines.push(`**${names[fight.reason] ?? fight.state}**${fight.winner ? ` · ${mention(fight.winner)} wins` : ""}`);
   }
   const secondary = [button("Matchup",`matchup:${fight.id}`)];
   if (rounds.length) secondary.push(button("Battle log",`log:${fight.id}:0`));
@@ -79,12 +82,12 @@ export function fightCard(fight,rounds = [],intro = "",origin) {
 }
 
 export function matchupPanel(fight,origin) {
-  const sides = [[fight.a,fight.a_character],[fight.b,fight.b_character]];
-  const embeds = sides.map(([player,id],index) => {
-    const fighter = fighterFor(id);
+  const sides = [[fight.a,fight.a_character,fight.a_skin],[fight.b,fight.b_character,fight.b_skin]];
+  const embeds = sides.map(([player,id,skin],index) => {
+    const fighter = appearanceFor(fighterFor(id),skin);
     return {
-      title:safe(fighter.displayName),color:0xb12b44,
-      description:`Side ${index===0 ? "A" : "B"} · <@${player}>`,
+      title:appearanceName(fighter),color:0xb12b44,
+      description:`Side ${index===0 ? "A" : "B"} · ${mention(player)}`,
       fields:positions.map(category=>({
         name:positionLabel(category),value:safe(fighter.moves[category].name)
       })),
@@ -95,12 +98,17 @@ export function matchupPanel(fight,origin) {
 }
 
 export function movesPanel(fight,user,origin) {
-  const fighter = fighterFor(user===fight.a ? fight.a_character : fight.b_character);
+  const side=user===fight.a ? "a" : "b";
+  const fighter = appearanceFor(fighterFor(fight[side+"_character"]),fight[side+"_skin"]);
   return panel(`Exchange ${fight.round} · choose your move`,
-    `**${safe(fighter.displayName)}**\nYour choice stays private until both players lock.`,
+    `**${appearanceName(fighter)}**\nYour choice stays private until both players lock.`,
     positions.map((category,i) => {
       const name = safe(fighter.moves[category].name);
       return row(button(`${positionLabel(category)} · ${name}`.slice(0,80),
         `lock:${fight.id}:${fight.round}:${category}`,[4,1,3][i]));
     }),artwork(fighter,"portrait",origin));
+}
+
+function appearanceName(fighter) {
+  return safe(fighter.skinLabel ? `${fighter.displayName} · ${fighter.skinLabel}` : fighter.displayName);
 }

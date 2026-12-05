@@ -100,20 +100,21 @@
       "moves": {
         "HIGH": {
           "name": "WHO'S A GOOD BITCH?",
-          "description": "Snaps the spiked collar upward against the chin and orders the opponent to sit.",
+          "description": "In the arcade, THE REROXY sends the black-and-hot-pink Riot Board up toward the opponent’s chin.",
           "impact": "DAZED"
         },
         "MID": {
           "name": "LEASH YOUR ATTITUDE",
-          "description": "Flings the collar into the chest, reels the opponent forward, and screams an unreasonably personal insult.",
+          "description": "The Riot Board thumps into the opponent’s chest as its faulty wheel rattles.",
           "impact": "SHOOK"
         },
         "LOW": {
           "name": "HEEL, MOTHERFUCKER!",
-          "description": "Whips the retractable lead around the ankles and yanks it tight to drop the opponent.",
+          "description": "The Riot Board rolls low along the arena floor and clips the opponent’s ankles.",
           "impact": "TRIPPED"
         }
-      }
+      },
+      "weapon": "THE RIOT BOARD"
     },
     {
       "id": "slot-06",
@@ -458,7 +459,8 @@
           "description": "Crouches and sends the impossibly heavy baggie skidding into the ankles, knocking out the opponent's footing.",
           "impact": "TRIPPED"
         }
-      }
+      },
+      "weapon": "THE BAGGIE BRICK"
     },
     {
       "id": "the-baddie",

@@ -1,0 +1,25 @@
+{
+  "guest": "slot-06",
+  "category": "HIGH",
+  "title": "ALT + DELETE",
+  "approval": "experimental",
+  "timing": [
+    {"frame": 0, "type": "ANIMATION_START"},
+    {"frame": 18, "type": "ANTICIPATION_START"},
+    {"frame": 65, "type": "ACTIVE_START"},
+    {"frame": 70, "type": "IMPACT", "anchor": "FX_HIGH_ZONE"},
+    {"frame": 70, "type": "VFX_TRIGGER", "anchor": "FX_WEAPON", "effect": "pixel.keycap-fragment"},
+    {"frame": 70, "type": "SFX_TRIGGER", "effect": "pixel.switch-clack"},
+    {"frame": 77, "type": "ACTIVE_END"},
+    {"frame": 93, "type": "RECOVERY_START"},
+    {"frame": 225, "type": "RECOVERY_END"},
+    {"frame": 240, "type": "ANIMATION_END"}
+  ],
+  "weapon": {
+    "asset": "THE PIXEL / damaged mechanical keyboard",
+    "primary": "HAND_L_WEAPON_SOCKET",
+    "secondary": "HAND_R_WEAPON_SOCKET",
+    "gripMode": "two-hand",
+    "trail": ["WEAPON_TRAIL_START", "WEAPON_TRAIL_END"]
+  }
+}

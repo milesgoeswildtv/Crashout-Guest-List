@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRASHØUT GUEST ŁIST · Generation II Review</title>
+<style>/* REVIEW_STYLES */</style>
+</head>
+<body>
+<header class="mast">
+  <div><p class="brand">CRASHØUT GUEST ŁIST</p><h1>Generation II</h1></div>
+  <div class="actions"><button id="import">Import review</button><button id="export">Export review</button><input type="file" id="importFile" accept="application/json,.json" hidden></div>
+</header>
+<p id="message" role="status" class="notice" hidden></p>
+<main>
+  <aside aria-label="Fighter roster">
+    <header class="roster-heading"><h2>Fighters</h2><span id="count"></span></header>
+    <label class="search"><span class="sr-only">Find a fighter</span><input id="search" type="search" placeholder="Find a fighter"></label>
+    <div id="roster"></div>
+  </aside>
+  <section id="detail" aria-label="Character review"></section>
+</main>
+<dialog id="zoom" aria-label="Zoom artwork">
+  <header><b id="zoomTitle"></b><label>Zoom <input id="zoomScale" type="range" min="100" max="260" value="100" step="20"></label><button id="zoomClose">Close</button></header>
+  <div id="zoomBody"><img id="zoomImg" alt=""></div>
+</dialog>
+<template id="sheet">
+  <div class="identity">
+    <div><p class="kicker archetype"></p><h2 class="name"></h2></div>
+    <div><p class="kicker">Gate A status</p><strong class="status"></strong></div>
+  </div>
+  <div class="comparison">
+    <figure class="art original">
+      <figcaption><div><p class="kicker">Source reference</p><h3>Original art</h3></div><a class="source-link" target="_blank" rel="noopener">Open original</a></figcaption>
+      <div class="tools sources" aria-label="Source images"></div>
+      <div class="artwork source-art"></div>
+    </figure>
+    <figure class="art master">
+      <figcaption><div><p class="kicker">Gate A candidate</p><h3>Fighter master</h3></div><label class="revision"><span class="sr-only">Artwork revision</span><select></select></label></figcaption>
+      <div class="tools"><button class="toggle" type="button" aria-pressed="true">Transparency grid</button></div>
+      <div class="artwork master-art checker"></div>
+    </figure>
+  </div>
+  <div class="details">
+    <article class="card equipment"><h3>Equipment scale</h3><dl></dl></article>
+    <article class="card findings"><h3>Quality checks</h3><div></div></article>
+    <article class="card manifest"><h3>Character manifest</h3><dl></dl></article>
+    <article class="card approval">
+      <h3>Gate A review</h3>
+      <form>
+        <label>Status<select name="status"></select></label>
+        <label>Revision note<textarea name="note" rows="3" placeholder="Record what you checked or what should change"></textarea></label>
+        <button type="submit" class="primary">Save review</button>
+      </form>
+      <h4>History</h4><ol class="history"></ol>
+    </article>
+  </div>
+</template>
+<script type="application/json" id="rosterData"><!-- REVIEW_DATA --></script>
+<script>/* REVIEW_CODE */</script>
+</body>
+</html>

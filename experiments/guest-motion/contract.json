@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "state": "experimental",
+  "canvas": {"width": 2160, "height": 3840, "fps": 60, "frameCount": 240, "color": "RGBA8"},
+  "categories": ["IDLE", "HIGH", "MID", "LOW"],
+  "rig": {
+    "sides": "L/R are screen sides in the front bind view",
+    "units": "meters, Z up, front toward negative Y",
+    "groundZ": 0,
+    "camera": "MASTER_CAMERA_FIXED",
+    "weaponRoot": "WEAPON_ROOT",
+    "deformationHierarchy": {
+      "ROOT": null,
+      "PELVIS": "ROOT",
+      "SPINE_LOW": "PELVIS",
+      "SPINE_MID": "SPINE_LOW",
+      "CHEST": "SPINE_MID",
+      "NECK": "CHEST",
+      "HEAD": "NECK",
+      "L_CLAVICLE": "CHEST",
+      "L_UPPER_ARM": "L_CLAVICLE",
+      "L_FOREARM": "L_UPPER_ARM",
+      "L_HAND": "L_FOREARM",
+      "R_CLAVICLE": "CHEST",
+      "R_UPPER_ARM": "R_CLAVICLE",
+      "R_FOREARM": "R_UPPER_ARM",
+      "R_HAND": "R_FOREARM",
+      "L_THIGH": "PELVIS",
+      "L_SHIN": "L_THIGH",
+      "L_FOOT": "L_SHIN",
+      "L_TOE": "L_FOOT",
+      "R_THIGH": "PELVIS",
+      "R_SHIN": "R_THIGH",
+      "R_FOOT": "R_SHIN",
+      "R_TOE": "R_FOOT"
+    },
+    "handSockets": ["HAND_L_WEAPON_SOCKET", "HAND_R_WEAPON_SOCKET"],
+    "vfxAnchors": ["WEAPON_TRAIL_START", "WEAPON_TRAIL_END", "FX_WEAPON", "FX_HIGH_ZONE", "FX_MID_ZONE", "FX_LOW_ZONE"]
+  },
+  "eventTypes": ["ANIMATION_START", "ANTICIPATION_START", "WEAPON_RELEASE", "WEAPON_ATTACH", "ACTIVE_START", "IMPACT", "ACTIVE_END", "VFX_TRIGGER", "SFX_TRIGGER", "RECOVERY_START", "RECOVERY_END", "ANIMATION_END"]
+}

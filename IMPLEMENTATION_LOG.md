@@ -1,5 +1,14 @@
 # Implementation log
 
+## 2026-12-05
+
+- Adapted the twelve Generation II Killer cards as separate lossless art revisions. The isolated game catalog builds versioned runtime art for each look and the review gallery retains the history and approval status of each image.
+- Stored skin preferences per player and fighter. Queue and open invite tickets retain the chosen look, and each fight records both appearance IDs alongside the existing combat inputs. The dossier, versus screen, combat screen and replay resolve animation clips from each recorded skin. Generation II is opt-in for the Mini App and Discord.
+
+## 2026-11-24
+
+- Added the 16 supplied idle animations from the Dropbox roster folder as transparent, versioned WebP files. Frames keep their original timing and share a single crop per clip. The fighter dossier and arena use the same player for idle and authored action clips, keyed to the server's resolved exchange in a live fight.
+
 ## 2026-11-23
 
 - Added the 21-fighter roster from the numbered move handoff. Entries 01–10 use existing `slot-01` through `slot-10` IDs. Existing D1 selections and fight references resolve without a migration.

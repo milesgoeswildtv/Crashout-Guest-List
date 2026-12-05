@@ -57,3 +57,7 @@ python3 scripts/import-roster-art.py /path/to/downloaded-roster
 The importer prefers SVG when both source formats are supplied. It builds versioned WebP portraits and full-body images under `public/roster/` and updates `assets/manifest.json`. Workers Static Assets serves these files from the existing game hostname. Discord cards keep the text and move controls available when artwork is missing. Keep work-in-progress animations in the source folder until they are approved for use.
 
 `assets/characters.json` follows the numbered [roster move handoff](docs/CRASHOUT_ROSTER_MOVE_LIST_CODEX.md). Entries 01–10 retain their original slot IDs and entries 11–21 use stable named IDs. MED is the player-facing label for the engine's MID position. Draft move descriptions appear on the optional move-details card.
+
+## Telegram Mini App
+
+The arcade frontend lives under `miniapp/` and connects to the existing Worker at `/api/miniapp/`. See the [Mini App audit, local setup, release gates, and BotFather runbook](docs/TELEGRAM_MINI_APP.md).

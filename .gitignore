@@ -5,3 +5,6 @@ node_modules/
 .env
 .env.*
 !.env.example
+public/arcade/
+playwright-report/
+test-results/

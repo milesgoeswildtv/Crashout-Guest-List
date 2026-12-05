@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Pixel · Guest Motion review</title>
+<style>
+*{box-sizing:border-box} body{background:#17131c;color:#f3eaf3;font:16px/1.5 system-ui,sans-serif;margin:0}
+main{width:min(980px,100% - 32px);margin:24px auto 48px} h1,h2{line-height:1.08} h1{margin:4px 0 12px}
+small,.soft{color:#c1b3c6} h2{font-size:1rem} .panel{border:1px solid #51425b;background:#211a29;padding:14px}
+.workspace{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:14px}
+video,.still{display:block;width:100%;height:min(54vh,510px);object-fit:contain;background:#241b2d}
+.still{background:repeating-conic-gradient(#463c4d 0 25%,#332a3b 0 50%) 50%/22px 22px}
+input[type="range"]{width:100%;accent-color:#f373b8} label{font-size:.9rem} select,button{font:inherit;color:inherit;background:#3b2a44;border:1px solid #846a8a;padding:7px 10px;min-height:42px;cursor:pointer}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:9px}
+ol{padding-left:20px;margin-bottom:0} .marks{max-height:200px;overflow:auto} li{margin:3px 0} li button{min-height:36px}
+a{color:#ffa7ce} img.reference{width:100%;margin-top:1em} video:focus,button:focus,select:focus,a:focus{outline:2px solid #ff91d4;outline-offset:2px}
+@media(max-width:670px){.workspace{grid-template-columns:1fr}.panel{padding:11px}}
+</style>
+<main>
+  <small>GUEST MØTIØN ENGINE / ART REVIEW PENDING</small>
+  <h1>The Pixel · ALT + DELETE</h1>
+  <p class="soft">HIGH / 240 frames / 60 fps / 360 × 640 review proxy</p>
+  <div class="workspace">
+    <section class="panel" aria-label="Review playback">
+      <video id="video" controls playsinline preload="metadata" src="11_GAME_READY_EXPORTS/HIGH-review/review.mp4"></video>
+      <label for="frame">Frame <output id="current" for="frame">0</output> / 239</label>
+      <input id="frame" type="range" min="0" max="239" value="0">
+      <div class="controls">
+        <button type="button" id="previous">Previous frame</button>
+        <button type="button" id="next">Next frame</button>
+        <label>Speed <select id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select></label>
+        <label><input id="loop" type="checkbox"> Loop</label>
+      </div>
+      <h2>Event markers</h2>
+      <ol class="marks" id="markers"></ol>
+    </section>
+    <section class="panel" aria-label="Frame 73 transparency and effects review">
+      <h2>Frame 73 · Effects comparison</h2>
+      <img id="effectFrame" class="still" src="12_QUALITY_CONTROL/frame-73-clean.png" alt="Transparent reconstructed Pixel at frame 73">
+      <div class="controls"><label><input type="checkbox" id="vfx"> Show glitch fragments</label></div>
+      <a href="03_CHARACTER_MODEL/THE_PIXEL_experimental.blend">Editable Blender source</a>
+    </section>
+  </div>
+  <img class="reference" src="12_QUALITY_CONTROL/reference-and-stress.jpg" alt="Original reference beside the bind-stance, anticipation and impact renders">
+</main>
+<script>
+  const el = id => document.getElementById(id);
+  const video = el("video");
+  const fps = 60;
+  const seek = value => {
+    if (video.readyState === 0) return;
+    video.pause();
+    video.currentTime = (Math.max(0, Math.min(239, value)) + 0.25) / fps;
+  };
+  const current = () => Math.min(239, Math.floor(video.currentTime * fps));
+  const update = (_, data) => {
+    const n = data ? Math.min(239, Math.floor(data.mediaTime * fps + 0.001)) : current();
+    el("frame").value = n;
+    el("current").value = n;
+  };
+  if ("requestVideoFrameCallback" in video) {
+    const tick = (time, data) => { update(time, data); video.requestVideoFrameCallback(tick); };
+    video.requestVideoFrameCallback(tick);
+  }
+  video.addEventListener("timeupdate", update);
+  video.addEventListener("seeked", update);
+  el("frame").addEventListener("input", e => seek(Number(e.target.value)));
+  el("previous").addEventListener("click", () => seek(current() - 1));
+  el("next").addEventListener("click", () => seek(current() + 1));
+  el("speed").addEventListener("change", e => { video.playbackRate = Number(e.target.value); });
+  el("loop").addEventListener("change", e => { video.loop = e.target.checked; });
+  el("vfx").addEventListener("change", e => {
+    el("effectFrame").src = e.target.checked
+      ? "12_QUALITY_CONTROL/frame-73-effects.png" : "12_QUALITY_CONTROL/frame-73-clean.png";
+  });
+  for (const {frame, type} of CLIP_EVENTS) {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = frame + " · " + type.toLowerCase().replaceAll("_", " ");
+    button.addEventListener("click", () => seek(frame));
+    item.append(button);
+    el("markers").append(item);
+  }
+</script>
+</html>

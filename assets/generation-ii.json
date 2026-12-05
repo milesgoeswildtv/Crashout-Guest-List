@@ -1,0 +1,352 @@
+{
+  "fighters": [
+    {
+      "id": "gen2-sam",
+      "name": "Sam",
+      "displayName": "Sam",
+      "generation": 2,
+      "availability": "preview",
+      "weapon": "Closed brass flip-top pocket lighter",
+      "biography": "Pressures and provokes to expose what others conceal, from the official dossier.",
+      "skins": {
+        "default": {
+          "label": "Default",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "R03",
+          "portrait": "/roster/gen2/sam/default-portrait.cb31654f9acb62.webp",
+          "fullBody": "/roster/gen2/sam/default-full.3e1fe49f61faae.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        },
+        "killer": {
+          "label": "Killer",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "K01",
+          "portrait": "/roster/gen2/sam/killer-portrait.dd4a1dfd547f7b.webp",
+          "fullBody": "/roster/gen2/sam/killer-full.72a0973ebaa50c.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        }
+      }
+    },
+    {
+      "id": "gen2-kass",
+      "name": "Kass",
+      "displayName": "Kass",
+      "generation": 2,
+      "availability": "preview",
+      "weapon": "Ordinary handheld master key with the source bow design",
+      "biography": "Connects people and stays several steps ahead. The dossier emphasizes influence, loyalty and planning.",
+      "skins": {
+        "default": {
+          "label": "Default",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "R02",
+          "portrait": "/roster/gen2/kass/default-portrait.35d60572bd00f0.webp",
+          "fullBody": "/roster/gen2/kass/default-full.7a9a933cbc77d3.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        },
+        "killer": {
+          "label": "Killer",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "K01",
+          "portrait": "/roster/gen2/kass/killer-portrait.c48a8259389e48.webp",
+          "fullBody": "/roster/gen2/kass/killer-full.401e4c409a04b2.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        }
+      }
+    },
+    {
+      "id": "gen2-3eys",
+      "name": "3EYS",
+      "displayName": "3EYS",
+      "generation": 2,
+      "availability": "preview",
+      "weapon": "Pocket folding switchblade and bottle opener",
+      "biography": "Works around rules, makes their own access and turns obstacles into opportunities, from the dossier.",
+      "skins": {
+        "default": {
+          "label": "Default",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "R01",
+          "portrait": "/roster/gen2/3eys/default-portrait.5ac6de898dbdfc.webp",
+          "fullBody": "/roster/gen2/3eys/default-full.d454a01b238a0b.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        },
+        "killer": {
+          "label": "Killer",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "K01",
+          "portrait": "/roster/gen2/3eys/killer-portrait.51a527edd054a5.webp",
+          "fullBody": "/roster/gen2/3eys/killer-full.9bf1e9490a1224.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        }
+      }
+    },
+    {
+      "id": "gen2-andu",
+      "name": "aNDu",
+      "displayName": "aNDu",
+      "generation": 2,
+      "availability": "preview",
+      "weapon": "Antique brass pocket watch with chain",
+      "biography": "Calm, observant, waits for an opening and uses it, from the dossier.",
+      "skins": {
+        "default": {
+          "label": "Default",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "R02",
+          "portrait": "/roster/gen2/andu/default-portrait.24378c7c33d9e9.webp",
+          "fullBody": "/roster/gen2/andu/default-full.f55f5a835513de.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        },
+        "killer": {
+          "label": "Killer",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "K01",
+          "portrait": "/roster/gen2/andu/killer-portrait.bdd2a308d6fa1e.webp",
+          "fullBody": "/roster/gen2/andu/killer-full.0aad81278c9717.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        }
+      }
+    },
+    {
+      "id": "gen2-greatlegs",
+      "name": "Greatlegs",
+      "displayName": "Greatlegs",
+      "generation": 2,
+      "availability": "preview",
+      "weapon": "Conventional champagne-bottle proportions",
+      "biography": "Disruptive, provocative and comfortable steering the chaos, from the dossier.",
+      "skins": {
+        "default": {
+          "label": "Default",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "R01",
+          "portrait": "/roster/gen2/greatlegs/default-portrait.ddb7136adb65b0.webp",
+          "fullBody": "/roster/gen2/greatlegs/default-full.b52cc836953ddd.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        },
+        "killer": {
+          "label": "Killer",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "K01",
+          "portrait": "/roster/gen2/greatlegs/killer-portrait.41da22fc30d183.webp",
+          "fullBody": "/roster/gen2/greatlegs/killer-full.c5d4e2058c30c8.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        }
+      }
+    },
+    {
+      "id": "gen2-highsmokezz",
+      "name": "Highsmokezz",
+      "displayName": "Highsmokezz",
+      "generation": 2,
+      "availability": "preview",
+      "weapon": "The source gold wristwatch as a normal wrist accessory",
+      "biography": null,
+      "skins": {
+        "default": {
+          "label": "Default",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "R02",
+          "portrait": "/roster/gen2/highsmokezz/default-portrait.eb9ef7802a1c87.webp",
+          "fullBody": "/roster/gen2/highsmokezz/default-full.ee7486f2254d40.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        },
+        "killer": {
+          "label": "Killer",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "K01",
+          "portrait": "/roster/gen2/highsmokezz/killer-portrait.5ca404c9e2fe7a.webp",
+          "fullBody": "/roster/gen2/highsmokezz/killer-full.c8b0a9758149eb.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        }
+      }
+    },
+    {
+      "id": "gen2-john-wick",
+      "name": "John Wick",
+      "displayName": "John Wick",
+      "generation": 2,
+      "availability": "preview",
+      "weapon": null,
+      "biography": "Plans several turns ahead and converts opportunity into advantage, from the dossier.",
+      "skins": {
+        "default": {
+          "label": "Default",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "R01",
+          "portrait": "/roster/gen2/john-wick/default-portrait.b9180e6f47c179.webp",
+          "fullBody": "/roster/gen2/john-wick/default-full.30f7e7bc62c7fb.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        },
+        "killer": {
+          "label": "Killer",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "K01",
+          "portrait": "/roster/gen2/john-wick/killer-portrait.320064c60e0275.webp",
+          "fullBody": "/roster/gen2/john-wick/killer-full.b59228029a2b36.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        }
+      }
+    },
+    {
+      "id": "gen2-leda",
+      "name": "Leda",
+      "displayName": "Leda",
+      "generation": 2,
+      "availability": "preview",
+      "weapon": "Wearable rabbit mask with the original ears and bow",
+      "biography": "Loyal, sharp-tongued and affectionate while also irreverent, from the dossier.",
+      "skins": {
+        "default": {
+          "label": "Default",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "R02",
+          "portrait": "/roster/gen2/leda/default-portrait.bda0d22ecf51d3.webp",
+          "fullBody": "/roster/gen2/leda/default-full.49663ecbcca2fa.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        },
+        "killer": {
+          "label": "Killer",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "K01",
+          "portrait": "/roster/gen2/leda/killer-portrait.5f9b42038ab1b4.webp",
+          "fullBody": "/roster/gen2/leda/killer-full.04d4594e0b47ce.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        }
+      }
+    },
+    {
+      "id": "gen2-noah-buddy",
+      "name": "Noah Buddy",
+      "displayName": "Noah Buddy",
+      "generation": 2,
+      "availability": "preview",
+      "weapon": "Standard access badge",
+      "biography": "Off-grid and discreet, values information and silence, from the dossier.",
+      "skins": {
+        "default": {
+          "label": "Default",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "R01",
+          "portrait": "/roster/gen2/noah-buddy/default-portrait.24ef293b3a6c7d.webp",
+          "fullBody": "/roster/gen2/noah-buddy/default-full.6c0d1d89537fb5.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        },
+        "killer": {
+          "label": "Killer",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "K01",
+          "portrait": "/roster/gen2/noah-buddy/killer-portrait.eefe589ec54b33.webp",
+          "fullBody": "/roster/gen2/noah-buddy/killer-full.ab7a1f3726ee61.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        }
+      }
+    },
+    {
+      "id": "gen2-squeaky",
+      "name": "Squeaky",
+      "displayName": "Squeaky",
+      "generation": 2,
+      "availability": "preview",
+      "weapon": "Small decorative glass bottle",
+      "biography": "Quiet observer who listens and acts when the time is right, from the dossier.",
+      "skins": {
+        "default": {
+          "label": "Default",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "R01",
+          "portrait": "/roster/gen2/squeaky/default-portrait.2fec4131d11a8b.webp",
+          "fullBody": "/roster/gen2/squeaky/default-full.5969595e4c23c5.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        },
+        "killer": {
+          "label": "Killer",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "K01",
+          "portrait": "/roster/gen2/squeaky/killer-portrait.f97dcebbc14705.webp",
+          "fullBody": "/roster/gen2/squeaky/killer-full.41ed1c083bcf81.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        }
+      }
+    },
+    {
+      "id": "gen2-taytrash",
+      "name": "Taytrash",
+      "displayName": "Taytrash",
+      "generation": 2,
+      "availability": "preview",
+      "weapon": "Standard baseball bat",
+      "biography": "Defiant and resourceful, questions authority and improvises, from the dossier.",
+      "skins": {
+        "default": {
+          "label": "Default",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "R01",
+          "portrait": "/roster/gen2/taytrash/default-portrait.fe28779e9283d0.webp",
+          "fullBody": "/roster/gen2/taytrash/default-full.4ca3d43eb4ee65.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        },
+        "killer": {
+          "label": "Killer",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "K01",
+          "portrait": "/roster/gen2/taytrash/killer-portrait.757526189679d8.webp",
+          "fullBody": "/roster/gen2/taytrash/killer-full.e77b7b5eea6752.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        }
+      }
+    },
+    {
+      "id": "gen2-wescoastin",
+      "name": "Wescoastin",
+      "displayName": "Wescoastin",
+      "generation": 2,
+      "availability": "preview",
+      "weapon": "Pair of worn metal dog tags",
+      "biography": "Independent, makes their own rules and uses unpredictability, from the dossier.",
+      "skins": {
+        "default": {
+          "label": "Default",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "R01",
+          "portrait": "/roster/gen2/wescoastin/default-portrait.122241f487bea3.webp",
+          "fullBody": "/roster/gen2/wescoastin/default-full.947a43c3c50208.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        },
+        "killer": {
+          "label": "Killer",
+          "rig": "guest-humanoid-v1",
+          "artRevision": "K01",
+          "portrait": "/roster/gen2/wescoastin/killer-portrait.e53cbf6ff6317a.webp",
+          "fullBody": "/roster/gen2/wescoastin/killer-full.09e83cef8c6e97.webp",
+          "mirrorSafe": false,
+          "animations": {}
+        }
+      }
+    }
+  ]
+}

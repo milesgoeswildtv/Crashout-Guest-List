@@ -1,0 +1,2174 @@
+{
+  "schemaVersion": 1,
+  "expectedCount": 12,
+  "origin": {
+    "game": "Killeя Amøng Us",
+    "canonicalRegistry": "https://github.com/milesgoeswildtv/KILLER-AMONG-US/blob/f7fa5a2872090cd98c6b0a47b20481279d935b4d/public/characters.js",
+    "sourcePolicy": "Cards and graphics establish identity. Physical dimensions follow the directive or a labeled production estimate."
+  },
+  "fighters": [
+    {
+      "id": "sam",
+      "name": "Sam",
+      "archetype": "The Firestarter",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "SAM NORMAL.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/SAM NORMAL.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAhQ",
+          "dropboxHash": "1022bba9bdec08302f9cf2b9b04e0441e5704e8777231f7f9445a7bea8df7fe0"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "SAM KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/SAM KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAgg",
+          "dropboxHash": "00448b46cbae13ed793e4847416924750397c512c81ea168a81d148f22a174b4"
+        },
+        "graphic": {
+          "folder": "Suspect Graphics",
+          "file": "SAM GRAPHIC.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Graphics/SAM GRAPHIC.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAlw",
+          "dropboxHash": "269fda7c61f5cfbe4a5f28734ea6493794f5238a700559bd52ad9aab40f85cea"
+        },
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE FIRESTARTER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE FIRESTARTER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAcw",
+          "dropboxHash": "60a05a0681154027b95ffab2a1fe9ddf5c9e00520ee87b411692edf91b428374"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Light to medium-light skin, angular lower face, black rectangular sunglasses, lightly stubbled jaw.",
+        "hair": "Red visible through a reversed black-and-red cap under the hood in standard. Exposed red hair with pale streaks in killer.",
+        "bodyType": "Lean adult build. Standard card is cropped just below the hips.",
+        "clothing": "Black hooded top and worn black leather with zips, hardware and hand-marked details. Dark cargo-style trousers visible at the top.",
+        "accessories": "Thin pendant chains including a spade and a small rectangular pendant, rings and waist chains.",
+        "tattoosAndPiercings": "Forearm ink is visible in the killer card. No extra patterns are assigned.",
+        "personality": "Pressures and provokes to expose what others conceal, from the official dossier."
+      },
+      "standardAppearance": "Hood up over the backward red-and-black cap, sunglasses, layered black biker jacket and hoodie.",
+      "killerAppearance": "Hood down, exposed red hair, rolled sleeves, distressed and blood-marked leather, shades retained.",
+      "equipment": {
+        "sourcePiece": "The Lighter",
+        "guestListEquipment": "Closed brass flip-top pocket lighter",
+        "physicalDimensions": "5–6 cm tall when closed, pilot target 5.5 × 3.5 cm.",
+        "dimensionBasis": "Directive; width is a conventional production target."
+      },
+      "authorizedExceptions": [
+        "Carry the lighter at normal pocket scale."
+      ],
+      "openSourceQuestions": [
+        "Lower trouser and boot construction goes beyond the standard card."
+      ],
+      "creativeReconstruction": [
+        "Extended the standard card to a standing full body. Pocket construction, waist chain drape and lace-up boots follow the previously supplied full-body likeness as wardrobe guidance only.",
+        "Relaxed the free hand beside the pocket in R02 so both hands read clearly. Kept hood, cap, shades and jewelry from the standard card.",
+        "Changed the brass prop to its normal closed form. Surface lettering and card graphics were omitted."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "sam-standard-r01.png",
+          "sha256": "46213cf1ec788c0db56c1bd3e479f5c5ff736e906f20a2a77a30aa44618dbce8",
+          "status": "revision-required",
+          "nativeResolution": "1024 × 1536 RGBA, native ImageGen output",
+          "notes": [
+            "Semi-realistic rendering preserves the standard cap, hood, shades, lean adult frame, spade pendant and black leather construction.",
+            "The pilot depicts the standard appearance. The killer card remains a distinct source for a later variation.",
+            "Hood and boots sit within about 1% of the illustration boundary. Free hand is hidden in the pocket."
+          ]
+        },
+        {
+          "id": "R02",
+          "file": "sam-standard-r02.png",
+          "sha256": "03d2fb0faffb4df4ccf52fc3b9905f282b81c11fa24e4a80e272c86f9ed00dc8",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA, native ImageGen output",
+          "notes": [
+            "Semi-realistic rendering preserves the standard cap, hood, shades, lean adult frame, spade pendant and black leather construction.",
+            "The pilot depicts the standard appearance. The killer card remains a distinct source for a later variation.",
+            "Expanded the clear framing and exposed both hands. Alpha and full-body geometry pass the technical review.",
+            "Lighter case appears about 3.4% of the rendered body height. This supports pocket scale. Exact real-world scale needs an equipment turnaround.",
+            "The stance is close to frontal with a slight turn. Review the preferred facing and lower-body reconstruction at Gate A.",
+            "Rigging will need an independent lighter, finger and grip studies, and anatomy beneath the jacket."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Angular jaw, nose, skin tone and rectangular shades are recognizable in the standard card comparison. Final likeness needs owner approval."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Red front strands, backward red-and-black cap and hood remain visible. Exposed killer hairstyle belongs to its separate variant."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "Lean adult proportions follow the original torso and the supplied full-body likeness. No exact height is inferred."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "Layered black leather and hoodie match the source. Cargo construction and boot style use the supplemental full-body reference. Readable sleeve lettering was intentionally omitted."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "Silver chains, spade and small rectangular pendants, waist hardware, wrist bands and rings are visible."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "A single worn brass flip-top case is shown closed in his hand. The source pedestal, decorative tag stand, and flame are excluded."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "The visible body of the lighter is approximately 3.4% of the fighter height. Confirm 5–6 cm separately with a prop turnaround."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Hood, both hands, the lighter and both boot soles are fully visible. Individual alpha bounds measure 4.0% top and 4.2% bottom clearance."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Arm lengths, knee placement and boot contact look plausible. The raised fingers visibly overlap the small case. Hidden finger anatomy needs a grip study before rigging."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "Asymmetrical standing pose with the free hand outside the pocket. The angle is close to frontal and needs review against the requested slight screen-right turn."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Viewed on a neutral flat color and a checkerboard. Clear alpha surrounds the character without a backdrop or floor."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Pilot establishes the material and silhouette target. Consistency between fighters remains open until another master is reviewed."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Hands and limbs read as separate silhouettes. Purpose-built hidden joints, grip artwork, and accessories still need Gate B reconstruction."
+            }
+          ]
+        },
+        {
+          "id": "R03",
+          "file": "sam-standard-r03.png",
+          "sha256": "1b174338868d721787561918e53bce9b254dfc15063ae23729575dd04534cf1b",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "03d2fb0faffb4df4ccf52fc3b9905f282b81c11fa24e4a80e272c86f9ed00dc8",
+            "offset": [
+              68,
+              152
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "notes": [
+            "Semi-realistic rendering preserves the standard cap, hood, shades, lean adult frame, spade pendant and black leather construction.",
+            "The pilot depicts the standard appearance. The killer card remains a distinct source for a later variation.",
+            "Expanded the clear framing and exposed both hands. Alpha and full-body geometry pass the technical review.",
+            "Lighter case appears about 3.4% of the rendered body height. This supports pocket scale. Exact real-world scale needs an equipment turnaround.",
+            "The stance is close to frontal with a slight turn. Review the preferred facing and lower-body reconstruction at Gate A.",
+            "Rigging will need an independent lighter, finger and grip studies, and anatomy beneath the jacket.",
+            "Aligned the approved-for-review artwork layer to the common roster canvas."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Angular jaw, nose, skin tone and rectangular shades are recognizable in the standard card comparison. Final likeness needs owner approval."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Red front strands, backward red-and-black cap and hood remain visible. Exposed killer hairstyle belongs to its separate variant."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "Lean adult proportions follow the original torso and the supplied full-body likeness. No exact height is inferred."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "Layered black leather and hoodie match the source. Cargo construction and boot style use the supplemental full-body reference. Readable sleeve lettering was intentionally omitted."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "Silver chains, spade and small rectangular pendants, waist hardware, wrist bands and rings are visible."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "A single worn brass flip-top case is shown closed in his hand. The source pedestal, decorative tag stand, and flame are excluded."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "The visible body of the lighter is approximately 3.4% of the fighter height. Confirm 5–6 cm separately with a prop turnaround."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Both soles, the head and prop remain fully visible on the shared 94% ground line."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Arm lengths, knee placement and boot contact look plausible. The raised fingers visibly overlap the small case. Hidden finger anatomy needs a grip study before rigging."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "Asymmetrical standing pose with the free hand outside the pocket. The angle is close to frontal and needs review against the requested slight screen-right turn."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Viewed on a neutral flat color and a checkerboard. Clear alpha surrounds the character without a backdrop or floor."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Pilot establishes the material and silhouette target. Consistency between fighters remains open until another master is reviewed."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Hands and limbs read as separate silhouettes. Purpose-built hidden joints, grip artwork, and accessories still need Gate B reconstruction."
+            }
+          ]
+        }
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "sam-killer-k01.png",
+              "sha256": "fbe96d41ec0ec56be2b99a1413b0bc8aa9e8dc5d6a0de13da2f05fa1bbe145bc",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "7398471bfa46496a4964752b60ee8b0d1d8a781a15a2d6b98cd24626b32c81ee",
+                "offset": [
+                  59,
+                  106
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "The cap is gone and the crimson hair, rolled cuffs, ink, glasses and small closed brass lighter remain distinct.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "kass",
+      "name": "Kass",
+      "archetype": "The Queenpin",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "KASS NORMAL.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/KASS NORMAL.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAfQ",
+          "dropboxHash": "701d877b96d0c117769cc303eea30b320dc0dfa9c5ce60dd2914bae0fe21ce11"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "KASS KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/KASS KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAgQ",
+          "dropboxHash": "482d7382d7da340202a7a60c21d8e6226d1461e6e0706f597fcebf936d5637b4"
+        },
+        "graphic": {
+          "folder": "Suspect Graphics",
+          "file": "KASS GRAPHIC.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Graphics/KASS GRAPHIC.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAmQ",
+          "dropboxHash": "4d8b7f51953790f667f06f95472899947bb8b202484f7d0ab2dbf313471b696b"
+        },
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE QUEENPIN.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE QUEENPIN.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAdQ",
+          "dropboxHash": "e108a96174779c7a28d735ea994f856159f952522cb2d69c80940e97bc66895d"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Light to medium-light skin, defined brows and liner, dark rectangular glasses.",
+        "hair": "Long, voluminous wavy dark brown hair with a lifted half-up crown and warm highlights.",
+        "bodyType": "Adult with a full-figured upper silhouette. Lower build is largely obscured in standard.",
+        "clothing": "Dark buttoned blazer over a black ribbed scoop-neck top, killer tailoring includes dark high-neck layers and fitted gloves.",
+        "accessories": "Black spade pendant, rectangular glasses and rings.",
+        "tattoosAndPiercings": "Visible forearm tattoo sleeve. Confirm motifs from the original rather than adding new ink.",
+        "personality": "Connects people and stays several steps ahead. The dossier emphasizes influence, loyalty and planning."
+      },
+      "standardAppearance": "Composed seated reference in a dark blazer and scoop-neck top with one exposed tattooed forearm.",
+      "killerAppearance": "High-neck black top, draped dark tailored coat or cape, dark gloves, high waist, red-lit outfit.",
+      "equipment": {
+        "sourcePiece": "The Master Key",
+        "guestListEquipment": "Ordinary handheld master key with the source bow design",
+        "physicalDimensions": "7–10 cm long.",
+        "dimensionBasis": "Directive."
+      },
+      "authorizedExceptions": [],
+      "openSourceQuestions": [],
+      "creativeReconstruction": [
+        "Finished the cropped lower outfit with tailored loose trousers and low black loafers."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "kass-standard-r01.png",
+          "sha256": "1041fdcaaa29626f69e5efd3e0077430de5620cd19428a88eb7c76eccc4a135d",
+          "status": "revision-required",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "956a1d3fd228a9e5d4486ff68e54fcd6b02872043297cc097c641cf178c24c68",
+            "offset": [
+              74,
+              123
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "approvalBlock": "Scaled the key down in a localized prop revision to keep it believable in the same grip.",
+          "notes": [
+            "Scaled the key down in a localized prop revision to keep it believable in the same grip.",
+            "Earlier ImageGen draft retained for comparison."
+          ]
+        },
+        {
+          "id": "R02",
+          "file": "kass-standard-r02.png",
+          "sha256": "448ab269763f352a09a567532c2e9b0e4d02657a0c4b6ac5e80311f69dbd15d1",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "ab5c95b95a1a47db0a3fb473ebf9cf3dbe056deac094d0afaee75fadc8e679c7",
+            "offset": [
+              75,
+              123
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "notes": [
+            "Brass spade-bow key, held by the pinched bow, with a narrow shaft and teeth.",
+            "One hand displays the hanging key at her side and the free hand clears the hip. Opening the hand and exposing the key socket are articulation tasks.",
+            "Scaled the key down in a localized prop revision to keep it believable in the same grip."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Dark rectangular frames and the same arched brows and lifted wavy crown identify the Queenpin."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Long, voluminous wavy dark brown hair with a lifted half-up crown and warm highlights."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "The dark blazer stays layered over a scoop-neck top. Straight tailored trousers and low polished loafers extend the seated crop. Lower-body extensions are adaptation work."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "The dark blazer stays layered over a scoop-neck top. Straight tailored trousers and low polished loafers extend the seated crop."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "The pendant, rings and exposed forearm ink remain separate visible details."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "Brass spade-bow key, held by the pinched bow, with a narrow shaft and teeth."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "Pocket-key proportions. The key is compared against the fingers and the 7–10 cm reference, with orthographic sizing still needed."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Head and both soles visible. Ground line 93.98%."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Reviewed facial planes, joint silhouette, feet and visible fingers beside the source. Owner review remains open."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "One hand displays the hanging key at her side and the free hand clears the hip. Opening the hand and exposing the key socket are articulation tasks."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Actual transparent PNG. Reviewed over a neutral tone and the gallery checkerboard."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Native figure pixels were placed on the shared canvas and ground line. Garments and silhouettes were checked against this fighter’s source."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Use this as finished appearance reference. Author internal anatomy, grips, overlaps and material separations after identity approval."
+            }
+          ]
+        }
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "kass-killer-k01.png",
+              "sha256": "0fc21a1a9df010df14ade9b0625e73edaba17b099a55a162b8694d10d90c1ef8",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "34aa76ce0dc430b853d89d42d058fba6731b575a75f99cc2c3c02cb75da64b5e",
+                "offset": [
+                  43,
+                  123
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "Dark gloves, high neck and tailored overcoat read cleanly. The small brass key sits naturally in the lowered hand.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "3eys",
+      "name": "3EYS",
+      "archetype": "The Renegade",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "3EYS NORMAL.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/3EYS NORMAL.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAiA",
+          "dropboxHash": "cb50bafe07b5af8eda7ea3062b1d6c58a0244d2f366431c98ad9997e7599fc8d"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "3EYS KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/3EYS KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAhg",
+          "dropboxHash": "a85fcd6fe0a859c905106411440a6bced53211ea37b62e124f918f26f2036776"
+        },
+        "graphic": {
+          "folder": "Suspect Graphics",
+          "file": "3EYS GRAPHIC.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Graphics/3EYS GRAPHIC.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAnw",
+          "dropboxHash": "64e7eac8a4615ed74e580b038de8aa8293ec767f5db55e80db20bb1f4c722b8f"
+        },
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE RENEGADE.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE RENEGADE.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAdg",
+          "dropboxHash": "6de979a95338ffc4f5ca80b0dc081af8f58bc7b7a98ac52055c03d3ebd0e8892"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Light to medium-light skin, strong brow, long lower face with slight mustache and chin hair.",
+        "hair": "Long, tousled dark-brown waves, strands falling across the face.",
+        "bodyType": "Lean adult silhouette, lower leg proportions obscured by the seated pose.",
+        "clothing": "Black zippered leather jacket over a light shirt in standard; heavy dark sleeveless or cropped-sleeve styling in killer.",
+        "accessories": "Dark pendants, rings, bracelets and waist chain visible.",
+        "tattoosAndPiercings": "Extensive tattooing on the exposed forearms.",
+        "personality": "Works around rules, makes their own access and turns obstacles into opportunities, from the dossier."
+      },
+      "standardAppearance": "Relaxed seated pose in dark trousers, open dark leather and light tee.",
+      "killerAppearance": "Dark layers, spade upper-arm accent and stained light sleeve or hanging cloth; long hair and ink remain visible.",
+      "equipment": {
+        "sourcePiece": "The Bottle Opener",
+        "guestListEquipment": "Pocket folding switchblade and bottle opener",
+        "physicalDimensions": "8–11 cm closed length as a guide.",
+        "dimensionBasis": "Pocket-size directive; numeric guide is a production estimate."
+      },
+      "authorizedExceptions": [
+        "Keep the folding combination tool at pocket scale."
+      ],
+      "openSourceQuestions": [],
+      "creativeReconstruction": [
+        "Finished the cropped lower outfit with slim black denim and worn low canvas shoes. The folding tool is shown closed."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "3eys-standard-r01.png",
+          "sha256": "a42001b644eab75b5888994605ddefd3e57669627f49b63d1efd61fa3231eb98",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "fd3d81a83327b698c1f4e550a68826c404c7fa69d962b1c775cae3ed6f552311",
+            "offset": [
+              82,
+              128
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "notes": [
+            "The short closed black-and-brass folding combination tool is gripped low. The brass hook distinguishes it from a blade held open.",
+            "The dropped shoulders and separated hands read clearly. Signing off the near-frontal turn and hidden fingers remains a Gate A decision."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Long dark-brown waves, strong brow, angular jaw and light facial hair follow the reference."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Long, tousled dark-brown waves, strands falling across the face."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "Black leather, light tee, dark slim denim and low canvas shoes maintain the long, lean silhouette. Lower-body extensions are adaptation work."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "Black leather, light tee, dark slim denim and low canvas shoes maintain the long, lean silhouette."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "Necklaces, wallet chain and asymmetrical forearm tattoos follow the card."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "The short closed black-and-brass folding combination tool is gripped low. The brass hook distinguishes it from a blade held open."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "The closed prop sits comfortably within one palm, supporting the 8–11 cm design guide."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Head and both soles visible. Ground line 93.98%."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Reviewed facial planes, joint silhouette, feet and visible fingers beside the source. Owner review remains open."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "The dropped shoulders and separated hands read clearly. Signing off the near-frontal turn and hidden fingers remains a Gate A decision."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Actual transparent PNG. Reviewed over a neutral tone and the gallery checkerboard."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Native figure pixels were placed on the shared canvas and ground line. Garments and silhouettes were checked against this fighter’s source."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Use this as finished appearance reference. Author internal anatomy, grips, overlaps and material separations after identity approval."
+            }
+          ]
+        }
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "3eys-killer-k01.png",
+              "sha256": "69d73752665502311cf11901ffbe4e4379afd8e695ffc2020f8aa218f366ef72",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "77f7a96695956189bb9937f0f1f51881aece17c28bbd18790b63c42adcf71a3b",
+                "offset": [
+                  68,
+                  110
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "Long waves and exposed ink match the reference. The sleeve spade, layered biker styling and tiny folding tool carry across.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "andu",
+      "name": "aNDu",
+      "archetype": "The Opportunist",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "aNDu NORMAL.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/aNDu NORMAL.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAjA",
+          "dropboxHash": "a5f4481ea145d06b833a93f1a26e8929ed7af863a79fa28e798aa94b55aeb444"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "aNDu KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/aNDu KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAiw",
+          "dropboxHash": "466df99442abe5f91fe77f877728efbcc2dbb1430774f0ca0a607b5560498659"
+        },
+        "graphic": {
+          "folder": "Suspect Graphics",
+          "file": "aNDu GRAPHIC.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Graphics/aNDu GRAPHIC.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAmg",
+          "dropboxHash": "9380fd02dbc4c2bbbe2476e2dc2c1c0c8f8769b0211ba2611fc8d79692f47fdd"
+        },
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE OPPORTUNIST.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE OPPORTUNIST.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAcg",
+          "dropboxHash": "f8d97067fcc516dd13792d15474082bcb04daa4201823203de8c8ac3ee6522fd"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Medium warm skin, round glasses, defined brows, trimmed mustache and pointed goatee.",
+        "hair": "Short dark hair combed back with neat sides.",
+        "bodyType": "Medium adult build. Standard cropped above the waist.",
+        "clothing": "Dark collared overcoat, smart black high-neck inner layers and scarf-like drape in standard.",
+        "accessories": "Round wire-style glasses and a small rectangular pendant.",
+        "tattoosAndPiercings": "Killer card reveals forearm tattoos and a wristwatch. Standard sleeves obscure the forearms.",
+        "personality": "Calm, observant, waits for an opening and uses it, from the dossier."
+      },
+      "standardAppearance": "Dark structured coat and high neck, reserved expression.",
+      "killerAppearance": "Dark wine-red collared shirt and dark waistcoat, sleeves rolled and marked, glasses and facial hair retained.",
+      "equipment": {
+        "sourcePiece": "The Pocket Watch",
+        "guestListEquipment": "Antique brass pocket watch with chain",
+        "physicalDimensions": "4–5 cm across the watch face.",
+        "dimensionBasis": "Directive."
+      },
+      "authorizedExceptions": [],
+      "openSourceQuestions": [],
+      "creativeReconstruction": [
+        "Continued the cropped coat into neatly tailored dark trousers and plain lace-ups. Presented the watch closed in a real grip."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "andu-standard-r01.png",
+          "sha256": "b9902cea25ed62fafb735a2324318c106d8f8775391772a20489d2b40236da90",
+          "status": "revision-required",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "eb993dea90797c07c9335a31736b9e6b8798a2af2bb4981dc2394607b7f6d268",
+            "offset": [
+              82,
+              130
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "approvalBlock": "Reduced the pocket watch case in a localized edit while preserving finger contact and the chain.",
+          "notes": [
+            "Reduced the pocket watch case in a localized edit while preserving finger contact and the chain.",
+            "Earlier ImageGen draft retained for comparison."
+          ]
+        },
+        {
+          "id": "R02",
+          "file": "andu-standard-r02.png",
+          "sha256": "dd5c43e035603deb0f467696cae1fbcf35158d38edc0cce577c85560bc4261ff",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "ff12df528ee2ce38dd6b34c0b7270f40d1b1d02fa295358cc452d65a09b6a7b5",
+            "offset": [
+              81,
+              130
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "notes": [
+            "Round antique pocket watch and draped chain remain distinct from the hand and outfit.",
+            "Weight rests through a casual stance. The display hand and chain need separate contact and rig controls.",
+            "Reduced the pocket watch case in a localized edit while preserving finger contact and the chain."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Round spectacles, swept short hair, warm complexion, neat mustache and goatee remain identifiable."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Short dark hair combed back with neat sides."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "Layered long dark coat and high-neck shirt are extended with tailored trousers and simple dark lace-ups. Lower-body extensions are adaptation work."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "Layered long dark coat and high-neck shirt are extended with tailored trousers and simple dark lace-ups."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "Small pendant, cloth drape and fine chain preserve his restrained rather than tactical silhouette."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "Round antique pocket watch and draped chain remain distinct from the hand and outfit."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "The watch appears as a small coin-sized case against his fingers, consistent with a 4–5 cm pocket watch. A turntable can fix its exact dimensions."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Head and both soles visible. Ground line 93.98%."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Reviewed facial planes, joint silhouette, feet and visible fingers beside the source. Owner review remains open."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "Weight rests through a casual stance. The display hand and chain need separate contact and rig controls."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Actual transparent PNG. Reviewed over a neutral tone and the gallery checkerboard."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Native figure pixels were placed on the shared canvas and ground line. Garments and silhouettes were checked against this fighter’s source."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Use this as finished appearance reference. Author internal anatomy, grips, overlaps and material separations after identity approval."
+            }
+          ]
+        }
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "andu-killer-k01.png",
+              "sha256": "aa05b17e7467ca08260aebb863f6c9048eac67ed56d25dcf5be7a95d9ef14e82",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "104992ec96ae4c8326312fe034a61e2aa4eccd57e63c6090fc9c57eb35f5fd7b",
+                "offset": [
+                  56,
+                  109
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "Wine-red rolled sleeves and waistcoat distinguish the look. His round glasses, goatee and small chained watch are preserved.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "greatlegs",
+      "name": "Greatlegs",
+      "archetype": "The Riotress",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "GREATLEGS NORMAL.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/GREATLEGS NORMAL.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAkg",
+          "dropboxHash": "c90e4698706ee339620b49c50d2245976fe0a85920e77cd5a32c42f8b30c32fd"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "GREATLEGS KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/GREATLEGS KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAkQ",
+          "dropboxHash": "9d8d5c7a000360520445996bef8d2e8a1541237094f970b74a31e434e9a62e27"
+        },
+        "graphic": {
+          "folder": "Suspect Graphics",
+          "file": "GREATLEGS GRAPHIC.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Graphics/GREATLEGS GRAPHIC.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAmA",
+          "dropboxHash": "cd854434b22590576ea34f617d246546b98384aae2c63f3739523b5479ef6e4a"
+        },
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE RIOTRESS.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE RIOTRESS.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAeA",
+          "dropboxHash": "996106338b3a4888c850c4dc2fe3939d4270cef9ed59333d478d7085191f3031"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Light to medium-light skin, strong brows, lined eyes and full lips.",
+        "hair": "Long, dark voluminous waves sweeping over one shoulder.",
+        "bodyType": "Lean adult silhouette. Lower legs and footwear are absent from the standard card.",
+        "clothing": "Burgundy ribbed one-shoulder top, black short pleated skirt, belt or chains and ripped dark hosiery.",
+        "accessories": "Hoops, pendants, bracelets, waist chain.",
+        "tattoosAndPiercings": "Exposed arm tattooing and ear piercings are visible.",
+        "personality": "Disruptive, provocative and comfortable steering the chaos, from the dossier."
+      },
+      "standardAppearance": "Burgundy asymmetric top, pleated black skirt and ripped hosiery.",
+      "killerAppearance": "Distressed and ruched burgundy outfit, torn hosiery and marked skin; broken bottle appears in source art.",
+      "equipment": {
+        "sourcePiece": "The Shattered Bottle",
+        "guestListEquipment": "Conventional champagne-bottle proportions",
+        "physicalDimensions": "Approx. 29–32 cm tall for a complete 750 mL bottle.",
+        "dimensionBasis": "Conventional scale specified; height is a production estimate."
+      },
+      "authorizedExceptions": [
+        "The directive sets normal champagne-bottle scale. The original piece is depicted broken."
+      ],
+      "openSourceQuestions": [
+        "Confirm the runtime bottle condition when her master is reviewed."
+      ],
+      "creativeReconstruction": [
+        "Added low ankle boots beneath the original tights. Proposed an intact standard-scale bottle for the standard appearance."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "greatlegs-standard-r01.png",
+          "sha256": "a54c31d2fd056eddf544a87783b713d90551d16272b565f5531e1d767b9bd2ad",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "882c536b59d4eca70fde08bfd70242a21db90dbd26bcef27fcb8f58a8be02a48",
+            "offset": [
+              63,
+              118
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "notes": [
+            "The worn green-and-burgundy champagne bottle reads as a conventional intact bottle. Its narrow neck remains in hand.",
+            "Both hands and the bottle are visible. Choreography review can independently approve the intact and broken prop states."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Long wavy nearly black hair, hoop earrings, defined brows and lined eyes keep her visible identity."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Long, dark voluminous waves sweeping over one shoulder."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "Burgundy one-shoulder ribbed top, dark pleated skirt, and ripped opaque tights match the reference. The cropped footwear is reconstructed with low ankle boots. Lower-body extensions are adaptation work."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "Burgundy one-shoulder ribbed top, dark pleated skirt, and ripped opaque tights match the reference. The cropped footwear is reconstructed with low ankle boots."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "Bracelets, earrings, layered pendants, belt chain and visible arm tattoo stay readable."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "The worn green-and-burgundy champagne bottle reads as a conventional intact bottle. Its narrow neck remains in hand."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "Bottle is about one visible forearm in length, consistent with a conventional 750 mL silhouette rather than display-piece scale."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Head and both soles visible. Ground line 93.98%."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Reviewed facial planes, joint silhouette, feet and visible fingers beside the source. Owner review remains open."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "Both hands and the bottle are visible. Choreography review can independently approve the intact and broken prop states."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Actual transparent PNG. Reviewed over a neutral tone and the gallery checkerboard."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Native figure pixels were placed on the shared canvas and ground line. Garments and silhouettes were checked against this fighter’s source."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Use this as finished appearance reference. Author internal anatomy, grips, overlaps and material separations after identity approval."
+            }
+          ]
+        }
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "greatlegs-killer-k01.png",
+              "sha256": "e6589e306e6f573562d800e3a88ab3075003bf529c350b7e339264af4388f5ac",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "192aec5ceea6e3a9cd98a77e669d1fbb1ed5c9042f1fff111a218f1717450d40",
+                "offset": [
+                  51,
+                  121
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "The ruched burgundy garment, torn hosiery and bottle shape match the Killer card. Bottle stays at full-size champagne proportions.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "highsmokezz",
+      "name": "Highsmokezz",
+      "archetype": "The Remnant",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "HIGHSMOKEZZ NORMAL.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/HIGHSMOKEZZ NORMAL.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAkA",
+          "dropboxHash": "cb7e0852e27dbbaf7989cfeecef757b6e85fc241c9485e0118a18381ec415502"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "HIGHSMOKEZZ KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/HIGHSMOKEZZ KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAjw",
+          "dropboxHash": "0b61a99d624a19ee0270f0c2d5fff0d2f8bcc9e9f5c2ede98a5201667dfc807f"
+        },
+        "graphic": null,
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE REMNANT.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE REMNANT.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAdA",
+          "dropboxHash": "1c2fd5fd56e76e95fb467b72fdaed5b5523c5d2a4095848994a1a44a24d31ca0"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Light to medium warm skin, light-frame glasses and a close-trimmed dark beard.",
+        "hair": "Short dark hair mostly covered by a black cap with a gold spade.",
+        "bodyType": "Stockier adult build with broad shoulders; exact standing proportions remain unconfirmed.",
+        "clothing": "Black quilted outerwear with dark red lining and loose dark trousers in standard.",
+        "accessories": "Gold chain, gold wristwatch with green dial, stud earring, clear lenses.",
+        "tattoosAndPiercings": "Killer card exposes extensive arm ink. Standard outerwear covers most of it.",
+        "personality": null
+      },
+      "standardAppearance": "Seated, black cap and quilted jacket, dark base layers and gold details.",
+      "killerAppearance": "Black short-sleeve top, marked cargo trousers, visible arm tattoos, cap and bulky red-accent sneakers.",
+      "equipment": {
+        "sourcePiece": "Gold wristwatch with green dial",
+        "guestListEquipment": "The source gold wristwatch as a normal wrist accessory",
+        "physicalDimensions": "38–44 mm watch case as a guide.",
+        "dimensionBasis": "Visual source; numerical range is a production estimate."
+      },
+      "authorizedExceptions": [],
+      "openSourceQuestions": [
+        "No standalone suspect graphic was present in Dropbox or the official registry. Both cards and the game piece remain available.",
+        "Official narrative personality copy and the Guest Łist combat role of the watch are unconfirmed."
+      ],
+      "creativeReconstruction": [
+        "Extended the seated silhouette with roomy street trousers and used the killer card only as guidance for sneaker shape and color."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "highsmokezz-standard-r01.png",
+          "sha256": "869acdb9165a234d727e7635d0e70647abd651027421ac7268d169eb9b788ebd",
+          "status": "revision-required",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "2e8899c70fdd273f5fef14dab7f63fa8bb569544c129fb91b978615c825c03c9",
+            "offset": [
+              93,
+              109
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "approvalBlock": "Removed jacket lettering and exposed the watch-side free hand while preserving the source stance and outfit.",
+          "notes": [
+            "Removed jacket lettering and exposed the watch-side free hand while preserving the source stance and outfit.",
+            "Earlier ImageGen draft retained for comparison."
+          ]
+        },
+        {
+          "id": "R02",
+          "file": "highsmokezz-standard-r02.png",
+          "sha256": "7a7663fe49c1199695a2e70a496724d946edad27ba1022376c6bfeda495cb276",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "ddd807eebcb26a7b346b706fb7b90aadc8b2c1729818ce1693e0253ec7a68aa4",
+            "offset": [
+              83,
+              108
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "notes": [
+            "The gold watch is worn on the wrist. The pocket hand was brought out and the chest lettering removed in a localized revision.",
+            "Both hands are visible beside the lowered elbows, jacket folds clear the watch. The in-game function of the watch is a separate design question.",
+            "Removed jacket lettering and exposed the watch-side free hand while preserving the source stance and outfit."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Clear frames, short beard, dark cap, warm complexion and a relaxed expression follow the gold card."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Short dark hair mostly covered by a black cap with a gold spade."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "Padded black jacket with burgundy lining preserves his broad frame. Loose dark trousers and black-and-muted-red sneakers follow the supplementary lower-body view. Lower-body extensions are adaptation work."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "Padded black jacket with burgundy lining preserves his broad frame. Loose dark trousers and black-and-muted-red sneakers follow the supplementary lower-body view."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "Gold chain, stud and ordinary green-dial watch read cleanly."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "The gold watch is worn on the wrist. The pocket hand was brought out and the chest lettering removed in a localized revision."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "The watch case fits within the wrist, supporting the provisional 38–44 mm reference."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Head and both soles visible. Ground line 93.98%."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Reviewed facial planes, joint silhouette, feet and visible fingers beside the source. Owner review remains open."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "Both hands are visible beside the lowered elbows, jacket folds clear the watch. The in-game function of the watch is a separate design question."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Actual transparent PNG. Reviewed over a neutral tone and the gallery checkerboard."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Native figure pixels were placed on the shared canvas and ground line. Garments and silhouettes were checked against this fighter’s source."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Use this as finished appearance reference. Author internal anatomy, grips, overlaps and material separations after identity approval."
+            }
+          ]
+        }
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "highsmokezz-killer-k01.png",
+              "sha256": "de87a8a87e76cc5ac33575d3c51ec1029109b7d2ed905f921831329240bd2630",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "2bf594e03b135e98b29f1a25b834187008482dfb96612962da15dbb2b5924302",
+                "offset": [
+                  73,
+                  121
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "Short sleeve tee reveals the ink. Cap, clear frames, gold wristwatch and dark cargo silhouette are recognizable.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "john-wick",
+      "name": "John Wick",
+      "archetype": "The Hustler",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "JOHN WICK NORMAL.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/JOHN WICK NORMAL.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAlA",
+          "dropboxHash": "42eb43eb29e924d9a1aa817e85cd46b79bd97af08fbefc58990c399868ef264c"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "JOHN WICK KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/JOHN WICK KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAkw",
+          "dropboxHash": "9718c62478cdfb77a20c1081d3e40705d9812b0323b7b21cfac033af4f3d4294"
+        },
+        "graphic": {
+          "folder": "Suspect Graphics",
+          "file": "JOHN WICK GRAPHIC.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Graphics/JOHN WICK GRAPHIC.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAng",
+          "dropboxHash": "860124565803ef6c757ea144e4431c02bb57d9be8aec3978b7c3c859ae191497"
+        },
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE HUSTLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE HUSTLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAcQ",
+          "dropboxHash": "2e055e737b5ee09e6dcd73dbad31ab1d77395eaa7401794e40ad7288ccf00ffc"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Medium warm skin, strong dark brows, short mustache and light chin stubble.",
+        "hair": "Short, combed dark hair with pale streaks toward the front.",
+        "bodyType": "Fit adult build. Standard card shows seated upper body and folded trouser silhouette.",
+        "clothing": "Dark hoodie and dark trousers in standard. Killer shows a light rolled-sleeve shirt, vest, tie and straps.",
+        "accessories": "Gold spade pendant, rings and watch, and a cigar in the standard card.",
+        "tattoosAndPiercings": "Distinct tattoos on exposed forearms.",
+        "personality": "Plans several turns ahead and converts opportunity into advantage, from the dossier."
+      },
+      "standardAppearance": "Relaxed dark hooded clothing, gold jewelry, cigar in hand and original cash context.",
+      "killerAppearance": "Smart dark vest and tie with white rolled sleeves, exposed tattooed forearms and gold watch.",
+      "equipment": {
+        "sourcePiece": "The Money Roll",
+        "guestListEquipment": null,
+        "physicalDimensions": null,
+        "dimensionBasis": "The directive requires a documented replacement. Source art establishes only the original game piece."
+      },
+      "authorizedExceptions": [
+        "Use the separately authorized Guest Łist replacement equipment when its specification is confirmed."
+      ],
+      "openSourceQuestions": [
+        "Replacement equipment is unresolved. The money roll remains reference art only."
+      ],
+      "creativeReconstruction": [
+        "Extended the seated silhouette with tapered casual dark trousers and understated leather street shoes. Reserved both hands for the later equipment pass."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "john-wick-standard-r01.png",
+          "sha256": "89b60154b1b823e56631ede8a36c2f5f65c07e173c674be9e43ba87b8a005a9f",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "54394e908f1953b1b193ce4160840554e1a6f34c828ebf75417c0ed6480baeae",
+            "offset": [
+              77,
+              119
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "approvalBlock": "Approval is waiting for the specified Guest Łist replacement equipment. This revision covers character appearance.",
+          "notes": [
+            "Open body pass with empty hands. The original money roll remains pinned separately as a reference.",
+            "Both hands are visible and the weight is asymmetrical. Final grip and display pose need the equipment decision."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Strong brows, swept dark hair with pale front streaks, short mustache and angular adult face follow the provided Hustler illustration."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Short, combed dark hair with pale streaks toward the front."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "The standard black hoodie has a down hood over slim tailored-casual trousers and dark low shoes. Lower-body extensions are adaptation work."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "The standard black hoodie has a down hood over slim tailored-casual trousers and dark low shoes."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "Source pendants, gold-tone wristwatch and exposed forearm ink remain visible; no gear was assigned as a replacement."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "Open body pass with empty hands. The original money roll remains pinned separately as a reference."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "Guest Łist equipment scale awaits the confirmed replacement prop."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Head and both soles visible. Ground line 93.98%."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Reviewed facial planes, joint silhouette, feet and visible fingers beside the source. Owner review remains open."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "Both hands are visible and the weight is asymmetrical. Final grip and display pose need the equipment decision."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Actual transparent PNG. Reviewed over a neutral tone and the gallery checkerboard."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Native figure pixels were placed on the shared canvas and ground line. Garments and silhouettes were checked against this fighter’s source."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Use this as finished appearance reference. Author internal anatomy, grips, overlaps and material separations after identity approval."
+            }
+          ]
+        }
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "john-wick-killer-k01.png",
+              "sha256": "28ac98288628fa488d91ef82adb320a3e3e59f7e008671d1024bb01c09ac1d44",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "770eba5c77a7d8007d534a2a8dcf916dca8f6d7a7b5ee719408bd55fe2c2ee4b",
+                "offset": [
+                  55,
+                  90
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "White rolled sleeves, tie, fitted vest and strap hardware match the card. The original forearm ink and gold watch remain.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ],
+              "approvalBlock": "The confirmed Guest Łist replacement equipment is still needed for this appearance."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "leda",
+      "name": "Leda",
+      "archetype": "The Hellcat",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "LEDA NORMAL.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/LEDA NORMAL.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAfw",
+          "dropboxHash": "4b4fbc69db973624e6430e91df9df8fce18add5b60815706f9275dbdec049b6b"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "LEDA KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/LEDA KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAfg",
+          "dropboxHash": "d8ca0a5d11ded20f511d415ccba065740e8ef6c46cb15f3738b7e9ea85539e25"
+        },
+        "graphic": {
+          "folder": "Suspect Graphics",
+          "file": "LEDA GRAPHIC.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Graphics/LEDA GRAPHIC.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAnA",
+          "dropboxHash": "ded2219f38171a0584c9883685db28956282e6d2cde1ffd98123bd685efa04c3"
+        },
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE HELLCAT.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE HELLCAT.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAeg",
+          "dropboxHash": "ce5c3796c93ce4e9c5f4750079a5582a6316a81a31d285a1dc2e6045d6143313"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Light to medium-light skin, defined brows, dark liner and a composed expression.",
+        "hair": "Long straight to loosely wavy near-black hair.",
+        "bodyType": "Slim adult silhouette, shoes and lower legs cropped in standard.",
+        "clothing": "Black cropped hoodie or jacket over a fitted dark top, dark short skirt and torn dark tights.",
+        "accessories": "Belt, hip chain and visible small jewelry; killer has a soft pink hood with rabbit ears.",
+        "tattoosAndPiercings": "Most exposed skin shows makeup and the source variation markings. Additional ink and piercings are unconfirmed.",
+        "personality": "Loyal, sharp-tongued and affectionate while also irreverent, from the dossier."
+      },
+      "standardAppearance": "All-black layers, crop silhouette, skirt and dark ripped tights.",
+      "killerAppearance": "Plush pink rabbit-eared hood and suit, torn and stained finish, separate rabbit mask in hand.",
+      "equipment": {
+        "sourcePiece": "The Bunny Mask",
+        "guestListEquipment": "Wearable rabbit mask with the original ears and bow",
+        "physicalDimensions": "About 15–18 cm across the human face shell, ears additional.",
+        "dimensionBasis": "Face-sized directive; width is a production estimate."
+      },
+      "authorizedExceptions": [],
+      "openSourceQuestions": [],
+      "creativeReconstruction": [
+        "Continued the cropped standard outfit into understated dark ankle boots and paired it with the separately carried rabbit mask."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "leda-standard-r01.png",
+          "sha256": "5f2f6714cda397cb2c537681748d29a1bc3c587ef3f192f04b5aa4f64522d38a",
+          "status": "revision-required",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "06287bf3db35f34d24f592617cf2345c548c71894635ce73a71c64c231924546",
+            "offset": [
+              56,
+              128
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "approvalBlock": "Brought the free hand out of the pocket without changing the face, mask or outfit.",
+          "notes": [
+            "Brought the free hand out of the pocket without changing the face, mask or outfit.",
+            "Earlier ImageGen draft retained for comparison."
+          ]
+        },
+        {
+          "id": "R02",
+          "file": "leda-standard-r02.png",
+          "sha256": "8860a01d7aa2aee0fac68553bedbe7b70c2ea64b5cb15a7a02b21ff26f2ecd72",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "ae7a9ad575dafe61f7a2401bfc9f5051edcaf91e2a2ad568e8ded0faa52e4b01",
+            "offset": [
+              51,
+              128
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "notes": [
+            "The pale rabbit mask with pink ears and bow is separated from her face and costume and carried by a visible edge or strap.",
+            "Free hand is outside the pocket in the revised pass. The mask needs a separate strap or grip drawing for Gate B.",
+            "Brought the free hand out of the pocket without changing the face, mask or outfit."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Long straight black hair, dark liner and composed brows read from the standard card."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Long straight to loosely wavy near-black hair."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "Cropped black hoodie, belted skirt and torn dark tights remain intact, with low ankle boots finishing the lower crop. Lower-body extensions are adaptation work."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "Cropped black hoodie, belted skirt and torn dark tights remain intact, with low ankle boots finishing the lower crop."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "Belt, hanging chain and original small jewelry stay understated."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "The pale rabbit mask with pink ears and bow is separated from her face and costume and carried by a visible edge or strap."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "Face-shell width tracks her own face width, consistent with a human-wearable 15–18 cm shell."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Head and both soles visible. Ground line 93.98%."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Reviewed facial planes, joint silhouette, feet and visible fingers beside the source. Owner review remains open."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "Free hand is outside the pocket in the revised pass. The mask needs a separate strap or grip drawing for Gate B."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Actual transparent PNG. Reviewed over a neutral tone and the gallery checkerboard."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Native figure pixels were placed on the shared canvas and ground line. Garments and silhouettes were checked against this fighter’s source."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Use this as finished appearance reference. Author internal anatomy, grips, overlaps and material separations after identity approval."
+            }
+          ]
+        }
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "leda-killer-k01.png",
+              "sha256": "83a4d984e6c2080857974b6014855ceae6e4b101a524fa2715fb28c40fd8874f",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "db1ecca3670a2452b20f45c7f2d479f8921e1fce9d89dfc41f52dfb830c4158e",
+                "offset": [
+                  62,
+                  109
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "Plush pink full-body outfit and floppy ears reproduce the Killer silhouette. The separate rabbit mask hangs from her hand.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "noah-buddy",
+      "name": "Noah Buddy",
+      "archetype": "The Ghost",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "NOAH BUDDY NORMAL .PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/NOAH BUDDY NORMAL .PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAgA",
+          "dropboxHash": "45d44d5f939e6af099484ad2722831512191e6956d3ae423e8f9ef699f4b7258"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "NOAH BUDDY KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/NOAH BUDDY KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAhA",
+          "dropboxHash": "62d708b389b6e6fa34ea244e104fd21e39eb528f86d4e6e5260e27cbbe62eb59"
+        },
+        "graphic": {
+          "folder": "Suspect Graphics",
+          "file": "NOAH BUDDY GRAPHIC.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Graphics/NOAH BUDDY GRAPHIC.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAlg",
+          "dropboxHash": "7ca71771bc61424aca30771113e941f3efc51f86a9476200b3d7c008dc7bb36c"
+        },
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE GHOST.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE GHOST.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAeQ",
+          "dropboxHash": "e8364cf6b532db6838e91f61cb1503b8615f616e296863d634d4948f71728229"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Eyes, brows and a narrow band of skin are visible. Mouth, jaw and most of the face are covered.",
+        "hair": "Hair almost entirely hidden under the hood.",
+        "bodyType": "Adult hooded silhouette, lower body largely hidden in both cards.",
+        "clothing": "Layered black technical jacket, raised hood and black face covering.",
+        "accessories": "Dark zipper pulls. The badge in the dossier is a distinct personal item.",
+        "tattoosAndPiercings": "Visible skin is limited. Tattoos, full facial geometry and piercings remain unconfirmed.",
+        "personality": "Off-grid and discreet, values information and silence, from the dossier."
+      },
+      "standardAppearance": "Clean dark layered hood and black mask with reserved stance.",
+      "killerAppearance": "Weathered, marked dark hood and mask with red-lit panels and a small visible waist ring.",
+      "equipment": {
+        "sourcePiece": "The Faceless ID",
+        "guestListEquipment": "Standard access badge",
+        "physicalDimensions": "Approx. 85.6 × 54 mm for the badge body.",
+        "dimensionBasis": "Directive; nominal standard ID-1 size excludes the clip and lanyard."
+      },
+      "authorizedExceptions": [],
+      "openSourceQuestions": [
+        "Keep the face concealed. The cards do not establish its hidden appearance."
+      ],
+      "creativeReconstruction": [
+        "Extended the concealed upper-body silhouette into dark technical trousers and plain trainers, preserving the facial wrap."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "noah-buddy-standard-r01.png",
+          "sha256": "a70627f09c91c25447aa00ebd62f0a31e8fe9f74df5ac2cdfc786e9d55d20fff",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "50e489856efb6d888db7b7d21b024497829dbbdc8abc79adf3f706ea73df8378",
+            "offset": [
+              72,
+              140
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "notes": [
+            "A standard rectangular badge is held up between readable fingers. The surface is muted and lacks legible personal text.",
+            "Both hands visible, slightly tucked chin, no push to an exaggerated tactical stance."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Visible brow and eyes are preserved. High hood and facial wrap keep the covered features concealed."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Hair almost entirely hidden under the hood."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "Layered technical jacket and dark hood, tapered trousers and understated trainers form an unobtrusive silhouette. Lower-body extensions are adaptation work."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "Layered technical jacket and dark hood, tapered trousers and understated trainers form an unobtrusive silhouette."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "The scratched badge and individual jacket fasteners are carried over. No unseen face markings were invented."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "A standard rectangular badge is held up between readable fingers. The surface is muted and lacks legible personal text."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "Badge body fits inside the palm with the clip separate, consistent with the usual 85.6 × 54 mm card dimension."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Head and both soles visible. Ground line 93.98%."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Reviewed facial planes, joint silhouette, feet and visible fingers beside the source. Owner review remains open."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "Both hands visible, slightly tucked chin, no push to an exaggerated tactical stance."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Actual transparent PNG. Reviewed over a neutral tone and the gallery checkerboard."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Native figure pixels were placed on the shared canvas and ground line. Garments and silhouettes were checked against this fighter’s source."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Use this as finished appearance reference. Author internal anatomy, grips, overlaps and material separations after identity approval."
+            }
+          ]
+        }
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "noah-buddy-killer-k01.png",
+              "sha256": "71b0960ec005b3349052e048cbc2a6f5dad1e2cca1c6791d036612dd9ea181bb",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "fb724420d3ff56dda719cc9e7bc120099b8da182716e9a3d6748682f948a5725",
+                "offset": [
+                  63,
+                  107
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "The face remains concealed beneath the marked hood and wrap. Badge remains an ordinary palm-sized object.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "squeaky",
+      "name": "Squeaky",
+      "archetype": "The Sleeper",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "SQUEAKY NORMAL.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/SQUEAKY NORMAL.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAiQ",
+          "dropboxHash": "e53601e463b4ae894a4d0648a39938dc91f2fde5fce98f07e2448a53d08650af"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "SQUEAKY KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/SQUEAKY KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAgw",
+          "dropboxHash": "372c8e6156adb407fa63667e49c93df6da18a77b982e4aed21b6428f02de564e"
+        },
+        "graphic": {
+          "folder": "Suspect Graphics",
+          "file": "SQUEAKY GRAPHIC.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Graphics/SQUEAKY GRAPHIC.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAnQ",
+          "dropboxHash": "bc090b5672c060bbc622513a24cb5e8af88f4aee682646a9861584c7cf9cb608"
+        },
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE SLEEPER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE SLEEPER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAfA",
+          "dropboxHash": "6e51962fff2fb29ad6000a0e5633957ebb109cf4281f32460ea2c8834bdb685e"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Deep brown skin, full lips and deliberate dark eye makeup.",
+        "hair": "Long, voluminous black curls with a side sweep.",
+        "bodyType": "Curvy adult silhouette. Lower body is partly shown in a reclining standard pose.",
+        "clothing": "Black deep-V sleeveless one-piece or matching tailored wide trousers in standard, glossy fitted trousers and jacket over burgundy in killer.",
+        "accessories": "Large hoops, small spade pendant and contrasting nail polish.",
+        "tattoosAndPiercings": "Ear piercings visible from hoops. No additional tattoos identified with confidence.",
+        "personality": "Quiet observer who listens and acts when the time is right, from the dossier."
+      },
+      "standardAppearance": "Relaxed black eveningwear with broad trouser drape and gold or metallic jewelry.",
+      "killerAppearance": "Burgundy top, black glossy belted trousers and jacket, original small ornate bottle in hand.",
+      "equipment": {
+        "sourcePiece": "The Poison Bottle",
+        "guestListEquipment": "Small decorative glass bottle",
+        "physicalDimensions": "About 6–9 cm tall including stopper.",
+        "dimensionBasis": "Palm-sized directive; height is a production estimate."
+      },
+      "authorizedExceptions": [],
+      "openSourceQuestions": [],
+      "creativeReconstruction": [
+        "Extended the reclining eveningwear into wide-legged dark tailoring and low closed-toe heels."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "squeaky-standard-r01.png",
+          "sha256": "70ab13e90b821c727c6ac4fade6106ad5b351e6f42618799f018f84c106a3005",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "6fcf64302601ee388ca7907db103a69cb350247ce3003ab0a5ea32e8e35b7890",
+            "offset": [
+              63,
+              104
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "notes": [
+            "Small burgundy glass bottle with faceted stopper, held by the fingers. Transparency and highlights communicate glass.",
+            "One hand holds the bottle clear of her hair and shoulder silhouette. The other rests visibly at her side."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Deep brown complexion, full lips, dark makeup, hoops and long curled hair retain the reference look."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Long, voluminous black curls with a side sweep."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "Black sleeveless eveningwear uses the source shape and extends into wide flowing dark trousers with restrained closed-toe heels. Lower-body extensions are adaptation work."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "Black sleeveless eveningwear uses the source shape and extends into wide flowing dark trousers with restrained closed-toe heels."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "The small necklace, hoop earrings and hands stay distinct. Extra decorative hardware was avoided."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "Small burgundy glass bottle with faceted stopper, held by the fingers. Transparency and highlights communicate glass."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "The bottle reads as a small decorative piece enclosed in one hand, consistent with the palm-sized 6–9 cm target."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Head and both soles visible. Ground line 93.98%."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Reviewed facial planes, joint silhouette, feet and visible fingers beside the source. Owner review remains open."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "One hand holds the bottle clear of her hair and shoulder silhouette. The other rests visibly at her side."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Actual transparent PNG. Reviewed over a neutral tone and the gallery checkerboard."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Native figure pixels were placed on the shared canvas and ground line. Garments and silhouettes were checked against this fighter’s source."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Use this as finished appearance reference. Author internal anatomy, grips, overlaps and material separations after identity approval."
+            }
+          ]
+        }
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "squeaky-killer-k01.png",
+              "sha256": "35c832496d3e6dbf9e416cc464805feccf208231646f302194108bc536cc86bf",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "70c842cdbf2a3ffc3a4727ba8dfa750302ad9f3b7a6d3fd5bb265d925bb24679",
+                "offset": [
+                  70,
+                  120
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "The base burgundy and glossy dark tailoring match the card, and the small decorative bottle sits between her fingers.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "taytrash",
+      "name": "Taytrash",
+      "archetype": "The Delinquent",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "TAYTRASH NORMAL.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/TAYTRASH NORMAL.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAjQ",
+          "dropboxHash": "cd5a7208dedca67897013650a0e68d40147870e18b0c2d1b24821c8d779c7cf0"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "TAYTRASH KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/TAYTRASH KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAhw",
+          "dropboxHash": "1f029e2dbeb12b898d10ca65f8ce69b971f5a64adc53e78f561b4897872c7ee1"
+        },
+        "graphic": {
+          "folder": "Suspect Graphics",
+          "file": "TAYTRASH GRAPHIC.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Graphics/TAYTRASH GRAPHIC.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAlQ",
+          "dropboxHash": "370d283855044803ea31c7e3e75d8bd9eab98c1a6a11fb1602f32d6080615b22"
+        },
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE DELINQUENT.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE DELINQUENT.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAew",
+          "dropboxHash": "0ce98f139b65542bc3c8b09090db92b6da7cb16b8a02ff7108c835d9f240657f"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Light to medium-light warm skin, strong brow, dense full brown beard and mustache.",
+        "hair": "Brown hair mostly covered by a worn dark baseball cap.",
+        "bodyType": "Broad-shouldered adult build. Lower legs and footwear are obscured.",
+        "clothing": "Dark worn work jacket with rolled sleeves, faded dark T-shirt and dark jeans.",
+        "accessories": "Ornate belt buckle, wallet chain and work gloves tucked at the waist; cigarette in source standard composition.",
+        "tattoosAndPiercings": "Tattooed forearms with distinct motifs. Preserve the visual placement.",
+        "personality": "Defiant and resourceful, questions authority and improvises, from the dossier."
+      },
+      "standardAppearance": "Cap, beard, worn dark jacket, arms crossed, ornate buckle and loose workwear.",
+      "killerAppearance": "Distressed dark T-shirt, cap and belt retained, marked tattooed arms, baseball bat held across shoulders.",
+      "equipment": {
+        "sourcePiece": "The Broken Cuffs",
+        "guestListEquipment": "Standard baseball bat",
+        "physicalDimensions": "Approx. 76–86 cm for a usual adult bat.",
+        "dimensionBasis": "Directive; standard bat length is a production estimate."
+      },
+      "authorizedExceptions": [
+        "Guest Łist uses the bat shown in the killer card. Broken cuffs are the original board-game piece."
+      ],
+      "openSourceQuestions": [],
+      "creativeReconstruction": [
+        "Extended the workwear outfit with straight aged jeans and worn brown work boots. Baseball bat follows the documented Guest Łist override."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "taytrash-standard-r01.png",
+          "sha256": "7a7bda62e44e08fcd8f02dd534cc6dfe48886d14df3a2cbc9a205429030f268a",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "2a17f8f81996194181db9969741487e8686542fb26042f97148a71be8144ccf2",
+            "offset": [
+              87,
+              121
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "notes": [
+            "One wooden baseball bat with a narrow gripped handle and full visible barrel. Original broken-cuff token remains in the reference tab.",
+            "The held bat is vertical with a natural finger wrap. The free hand hangs clear of the thigh."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Worn cap, heavy beard, strong brows and sun-worn expression follow the standard card."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Brown hair mostly covered by a worn dark baseball cap."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "Rolled faded work jacket, dark T-shirt, straight worn jeans and brown work boots preserve a workwear silhouette. Lower-body extensions are adaptation work."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "Rolled faded work jacket, dark T-shirt, straight worn jeans and brown work boots preserve a workwear silhouette."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "Ornate belt buckle, gloves, waist chain and visible forearm ink match the documented reference."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "One wooden baseball bat with a narrow gripped handle and full visible barrel. Original broken-cuff token remains in the reference tab."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "Bat spans approximately 45% of the standing figure height, consistent with a normal adult bat."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Head and both soles visible. Ground line 93.98%."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Reviewed facial planes, joint silhouette, feet and visible fingers beside the source. Owner review remains open."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "The held bat is vertical with a natural finger wrap. The free hand hangs clear of the thigh."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Actual transparent PNG. Reviewed over a neutral tone and the gallery checkerboard."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Native figure pixels were placed on the shared canvas and ground line. Garments and silhouettes were checked against this fighter’s source."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Use this as finished appearance reference. Author internal anatomy, grips, overlaps and material separations after identity approval."
+            }
+          ]
+        }
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "taytrash-killer-k01.png",
+              "sha256": "482931e316faa3cfe7157812a85622590cdbe90dba8955e720768d072badacfa",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "31dd0132b77dea0d459f08b7f01572ad925453b470ad0d95c0a4b22e82224bf6",
+                "offset": [
+                  71,
+                  109
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "Short sleeves reveal the ink, with cap and beard intact. The ordinary wooden bat is separately visible down to its tip.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "wescoastin",
+      "name": "Wescoastin",
+      "archetype": "The Maverick",
+      "references": {
+        "standard": {
+          "folder": "Suspect Cards",
+          "file": "WESCOASTIN NORMAL.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/WESCOASTIN NORMAL.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAjg",
+          "dropboxHash": "994c823b4f72bf6ea485dc152b5f33f3c40c9a60e85e85abd7b71b061ead716a"
+        },
+        "killer": {
+          "folder": "Suspect Cards",
+          "file": "WESCOASTIN KILLER.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Cards/WESCOASTIN KILLER.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAig",
+          "dropboxHash": "c3fb28f9cf4298491d50fb01f99224e1f19c47933bdc8c97ab6749da32380d61"
+        },
+        "graphic": {
+          "folder": "Suspect Graphics",
+          "file": "WESCOASTIN GRAPHIC.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Suspect Graphics/WESCOASTIN GRAPHIC.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAmw",
+          "dropboxHash": "e8f06afce7853315a80b89944961a570d55fafc352247d51e00be9200903c75b"
+        },
+        "equipment": {
+          "folder": "Game pieces",
+          "file": "THE MAVERICK.PNG",
+          "sourcePath": "/KILLEЯ AMØNG US/Game pieces/THE MAVERICK.PNG",
+          "sourceId": "id:ATyBGpM6wgwAAAAAAAAAdw",
+          "dropboxHash": "ce68304e32d39d4756549b403af0f7083a9c290a7813d2aad376a98d2a28d568"
+        }
+      },
+      "identity": {
+        "apparentAge": "Adult in supplied artwork",
+        "face": "Medium warm skin, angular jaw, dark aviator-style sunglasses, defined mustache and short goatee.",
+        "hair": "Dark closely clipped sides with a combed-back short top.",
+        "bodyType": "Lean adult silhouette with a fitted upper shape. Lower legs omitted in standard.",
+        "clothing": "Black high-collared coat over a light tee and dark draped layers.",
+        "accessories": "Dark dog-tag pendant, sunglasses, wrist jewelry and ear piercing visible.",
+        "tattoosAndPiercings": "Visible forearm tattoo sleeve; killer has exposed chest/neck markings.",
+        "personality": "Independent, makes their own rules and uses unpredictability, from the dossier."
+      },
+      "standardAppearance": "Black raised collar, light inner shirt and dark dog tags. Stance shown seated.",
+      "killerAppearance": "Dark red patterned blazer and open dark shirt, sunglasses and forearm ink retained.",
+      "equipment": {
+        "sourcePiece": "The Dog Tags",
+        "guestListEquipment": "Pair of worn metal dog tags",
+        "physicalDimensions": "About 5 × 3 cm per tag.",
+        "dimensionBasis": "Visual source; typical dog-tag scale is a production estimate."
+      },
+      "authorizedExceptions": [],
+      "openSourceQuestions": [
+        "The equipable role of the tags in Guest Łist combat remains open."
+      ],
+      "creativeReconstruction": [
+        "Extended the seated coat and tee silhouette with straight dark jeans and understated black street shoes."
+      ],
+      "revisions": [
+        {
+          "id": "R01",
+          "file": "wescoastin-standard-r01.png",
+          "sha256": "3303419245a1561c7754a64c774ed9d5e6b70ae1122a294db8313b11847e5da2",
+          "status": "pending",
+          "nativeResolution": "1024 × 1536 RGBA",
+          "canvasPlacement": {
+            "nativeSha256": "23cad52a0954af22ab62778e2ee8fb8b5e39db47cd64d9c67b614aefef789f84",
+            "offset": [
+              87,
+              110
+            ],
+            "baselineY": 1624,
+            "method": "One-to-one native pixels on transparent canvas"
+          },
+          "notes": [
+            "Two close, worn oval-corner dog tags hang at chest height as wearable equipment.",
+            "Relaxed hip and lean coat drape show both hands and both boot or shoe silhouettes clearly."
+          ],
+          "artisticChecks": [
+            {
+              "criterion": "Facial identity",
+              "finding": "Dark aviators, short combed-back hair, defined mustache and goatee follow the same adult reference face."
+            },
+            {
+              "criterion": "Hairstyle",
+              "finding": "Dark closely clipped sides with a combed-back short top."
+            },
+            {
+              "criterion": "Body proportions",
+              "finding": "High collar over a light tee, dark draped layer, straight dark jeans and understated street shoes preserve the personal silhouette. Lower-body extensions are adaptation work."
+            },
+            {
+              "criterion": "Clothing accuracy",
+              "finding": "High collar over a light tee, dark draped layer, straight dark jeans and understated street shoes preserve the personal silhouette."
+            },
+            {
+              "criterion": "Accessory accuracy",
+              "finding": "Bracelets and forearm ink stay independent from the dark coat and tee."
+            },
+            {
+              "criterion": "Equipment accuracy",
+              "finding": "Two close, worn oval-corner dog tags hang at chest height as wearable equipment."
+            },
+            {
+              "criterion": "Equipment dimensions",
+              "finding": "Each tag is a small chest pendant comparable to the 5 × 3 cm reference rather than a display token."
+            },
+            {
+              "criterion": "Full-body framing",
+              "finding": "Head and both soles visible. Ground line 93.98%."
+            },
+            {
+              "criterion": "Anatomical correctness",
+              "finding": "Reviewed facial planes, joint silhouette, feet and visible fingers beside the source. Owner review remains open."
+            },
+            {
+              "criterion": "Pose suitability",
+              "finding": "Relaxed hip and lean coat drape show both hands and both boot or shoe silhouettes clearly."
+            },
+            {
+              "criterion": "Background isolation",
+              "finding": "Actual transparent PNG. Reviewed over a neutral tone and the gallery checkerboard."
+            },
+            {
+              "criterion": "Roster consistency",
+              "finding": "Native figure pixels were placed on the shared canvas and ground line. Garments and silhouettes were checked against this fighter’s source."
+            },
+            {
+              "criterion": "Future rig compatibility",
+              "finding": "Use this as finished appearance reference. Author internal anatomy, grips, overlaps and material separations after identity approval."
+            }
+          ]
+        }
+      ],
+      "skinRevisions": {
+        "killer": {
+          "label": "Killer",
+          "revisions": [
+            {
+              "id": "K01",
+              "file": "wescoastin-killer-k01.png",
+              "sha256": "d0b75bfbd94ba8ed0b2d2ab8fa08104e8e6267940fdcb4f24835c5fe37130613",
+              "status": "pending",
+              "skinId": "killer",
+              "skinLabel": "Killer",
+              "nativeResolution": "1024 × 1536 RGBA",
+              "canvasPlacement": {
+                "nativeSha256": "e3f2a20b6e8dc5eb446ce6534f15784aaed3544d6b0397b2e186d4ef74cfb4fd",
+                "offset": [
+                  67,
+                  96
+                ],
+                "baselineY": 1624,
+                "method": "One-to-one native pixels on transparent canvas"
+              },
+              "notes": [
+                "Deep wine pattern, open dark shirt, forearm ink, aviators and the dog tags read as the same fighter.",
+                "Appearance candidate reviewed against the original Killer card and the matching Default master.",
+                "Independent art requires the skin-specific clip set before animation approval."
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

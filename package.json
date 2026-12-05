@@ -9,13 +9,25 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "check": "find src scripts tests -name \"*.js\" -exec node --check {} \\;",
-    "build": "wrangler deploy --dry-run"
+    "build": "wrangler deploy --dry-run",
+    "build:mini": "vite build --config miniapp/vite.config.ts",
+    "typecheck:mini": "tsc -p miniapp/tsconfig.json",
+    "lint:mini": "tsc -p miniapp/tsconfig.json --noUnusedLocals --noUnusedParameters",
+    "test:mini:e2e": "playwright test --config miniapp/playwright.config.ts"
   },
   "dependencies": {
+    "discord-interactions": "^4.3.0",
     "discord.js": "^14.22.1",
-    "discord-interactions": "^4.3.0"
+    "lucide-react": "^1.78.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
     "wrangler": "^4.0.0"
   }
 }
