@@ -3,6 +3,7 @@ import { dispatch } from "./discord/guest-list.js";
 import { reply } from "./discord/ui.js";
 import { publishChanged } from "./discord/messages.js";
 import { expireDue } from "./game/fights.js";
+import { syncNetworkEconomy } from "./game/network-economy.js";
 import { syncEvent, syncFightEvent } from "./game/tournaments.js";
 
 const MAX_INTERACTION_BYTES = 64 * 1024;
@@ -87,5 +88,7 @@ export default {
       catch (error) { logError("tournament_sync_failed",error); }
     }
     await publishChanged(env);
+    try { await syncNetworkEconomy(db,env); }
+    catch (error) { logError("network_economy_sync_failed",error); }
   }
 };
