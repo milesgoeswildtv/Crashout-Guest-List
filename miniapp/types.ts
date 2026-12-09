@@ -1,9 +1,10 @@
+import type {Appearance} from "./armory";
 export type Move = { category:"HIGH"|"MID"|"LOW";name:string;description:string };
-export type Clip = { kind:"gif"|"webp";src:string;durationMs?:number } | {
+export type Clip = {kind:"plate";src:string;frames:number;fps:number} | { kind:"gif"|"webp";src:string;durationMs?:number } | {
   kind:"sheet";src:string;frames:number;columns:number;width:number;height:number;fps:number
 };
 type Artwork = { portrait:string|null;fullBody:string|null;animation:Partial<Record<"idle"|"HIGH"|"MID"|"LOW",Clip>>|null;mirrorSafe:boolean };
-export type Fighter = Artwork & { id:string;name:string;weapon:string|null;biography:string|null;selectable:boolean;
+export type Fighter = Artwork & { family?:{fighter_id:string;weapon_id:string;display_name:string};armory?:Appearance;id:string;name:string;weapon:string|null;biography:string|null;selectable:boolean;
   skins:Record<string,Artwork & {label:string}>;skinId?:string;skinLabel?:string;moves:Move[] };
 export type Config = { development:boolean;telegram:boolean;discord:boolean;network:string;networkSignIn:boolean;botUsername:string|null;wagers:false;feed:false };
 export type RecordStats = { played:number;wins:number;losses:number;draws:number;knockouts:number;crowns:number };
@@ -12,7 +13,7 @@ export type Profile = { id:string;name:string;avatar:string|null;fighter:string|
   ledger:{delta:number;reason:string;created_at:number}[];discoverable:boolean;blocks:{id:string;name:string}[];starter:boolean;admin:boolean };
 export type Mode = "manual"|"automated";
 export type Round = { round:number;pick_a:Move["category"];pick_b:Move["category"];hp_a:number;hp_b:number;damage_a:number;damage_b:number;narration:string };
-export type Side = { id:string;name:string;character:string;skin:string;hp:number };
+export type Side = { armory?:Appearance; id:string;name:string;character:string;skin:string;hp:number };
 export type Fight = { id:string;state:string;mode:Mode;viewer:"a"|"b"|null;a:Side;b:Side;round:number;deadline:number;
   startingHealth:number;ownPick:Move["category"]|null;winner:string|null;reason:string|null;practice:boolean;rounds:Round[];commitment:string|null };
 export type Invite = { id:string;code?:string;name?:string;fighter:string;mode:Mode;expires:number;state:string };

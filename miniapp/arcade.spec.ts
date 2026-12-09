@@ -245,3 +245,28 @@ test("Generation II equips a skin and preserves it across the four animation slo
     await page.screenshot({path:join(process.env.MINIAPP_SCREENSHOTS,`${info.project.name}-killer-picker.png`),fullPage:true});
   }
 });
+
+test("armory interruption clears the previous equipment frame and restores idle",async({page})=>{
+  test.skip(process.env.MINIAPP_TEST_GENERATION_II!=="1");
+  const image="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"><path fill="magenta" d="M0 0h2v2H0z"/></svg>');
+  const pose={frame:0,sockets:{command:[.5,.5,0,1]},pieces:[{role:"companion",socket:"command",local:[0,0,0,1],width:.2,height:.2}]};
+  const idle=[{...pose,pieces:[]}],attack=[pose,{...pose,frame:23,pieces:[]}];
+  const clips={idle,HIGH:attack,MID:attack,LOW:attack};
+  await page.route("**/api/miniapp/armory?rig=gen2-wescoastin",r=>r.fulfill({json:{weapon:{id:"dev_tags",name:"Development-only tags",manifest:{images:{companion:image},tracks:{default:clips,killer:clips}}}}}));
+  await enter(page);
+  await page.getByRole("button",{name:/GUEST ŁIST Browse/}).click();
+  await page.getByRole("textbox",{name:"Find a fighter"}).fill("Wescoastin");
+  await page.getByRole("button",{name:"Wescoastin",exact:true}).click();
+  const art=page.locator(".dossier-art");
+  const pixel=()=>art.locator("canvas:visible").evaluate((node:HTMLCanvasElement)=>{
+    const p=node.getContext("2d")!.getImageData(Math.floor(node.width/2),Math.floor(node.height/2),1,1).data;
+    return Array.from(p.slice(0,3)).join(",");
+  });
+  await page.getByRole("button",{name:/^HIGH /}).click();
+  await expect.poll(pixel).toBe("255,0,255");
+  await page.getByRole("button",{name:/^LOW /}).click();
+  await expect(art.locator('[data-animation="HIGH"]')).toHaveCount(0);
+  await expect(art.locator('canvas[data-animation="idle"]')).toBeVisible();
+  await expect.poll(pixel).not.toBe("255,0,255");
+  await expect(art.locator("canvas")).toHaveCount(1);
+});

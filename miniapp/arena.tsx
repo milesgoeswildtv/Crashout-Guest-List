@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { drawLayers,loadLayers } from "./armory";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { ArrowLeft, ArrowRight, ChevronRight, Crosshair, Eye, Flag, Gauge, Pause, Play, RotateCcw, ScanLine, Share2, ShieldCheck, SkipForward, Swords, Timer, Trophy } from "lucide-react";
 import { api, useRead } from "./api";
@@ -24,50 +25,60 @@ export function Sprite({fighter,className="",portrait=false,lazy=false}:{fighter
 
 type Playback = { move:Move["category"]; sequence:number };
 
-function ClipPlayer({name,clip,category,fallback}:{name:string;clip:Clip;category:"idle"|Move["category"];fallback:ReactNode}) {
+function ClipPlayer({name,clip,category,fallback,fighter,frozen=false}:{frozen?:boolean;fighter:Fighter;name:string;clip:Clip;category:"idle"|Move["category"];fallback:ReactNode}) {
+  const appearanceKey=JSON.stringify(fighter.armory);
   const canvas=useRef<HTMLCanvasElement|null>(null);
   const [ready,setReady]=useState(false);
   const [finished,setFinished]=useState(false);
   const repeat=category==="idle";
   useEffect(()=>{
-    if (clip.kind!=="sheet") return;
-    const {frames,columns,width,height,fps}=clip;
+    if (clip.kind!=="sheet" && clip.kind!=="plate") return;
+    const {frames,fps}=clip;
+    const columns=clip.kind==="sheet"?clip.columns:1;
+    let width=clip.kind==="sheet"?clip.width:1,height=clip.kind==="sheet"?clip.height:1;
     if (![frames,columns,width,height,fps].every(Number.isInteger) || frames<1 || frames>240 ||
         columns<1 || width<1 || height<1 || width>1024 || height>1024 || fps<1 || fps>60) {setFinished(true);return;}
     const context=canvas.current?.getContext("2d");
     if (!context) {setFinished(true);return;}
+    const layers=loadLayers(appearanceKey ? JSON.parse(appearanceKey) : undefined,fighter.skinId??"default",category);
     const image=new Image();
     let animation=0,cancelled=false,previous=-1;
-    image.onload=()=>{
+    image.onload=async()=>{
+      try {
+        await Promise.all(layers.flatMap(layer=>[...layer.images.values()].map(asset=>asset.decode())));
+      } catch {if(!cancelled)setFinished(true);return;}
       if (cancelled) return;
-      if (image.naturalWidth<columns*width || image.naturalHeight<Math.ceil(frames/columns)*height) {setFinished(true);return;}
+      if(clip.kind==="plate"&&canvas.current){width=canvas.current.width=image.naturalWidth;height=canvas.current.height=image.naturalHeight;}
+      if (clip.kind==="sheet" && (image.naturalWidth<columns*width || image.naturalHeight<Math.ceil(frames/columns)*height)) {setFinished(true);return;}
       const start=performance.now();
       function draw(now:number) {
-        const count=Math.max(0,Math.floor((now-start)*fps/1000));
+        const count=frozen?0:Math.max(0,Math.floor((now-start)*fps/1000));
         const frame=repeat ? count%frames : Math.min(count,frames-1);
         if (frame!==previous) {
           context?.clearRect(0,0,width,height);
-          context?.drawImage(image,frame%columns*width,Math.floor(frame/columns)*height,width,height,0,0,width,height);
+          if(clip.kind==="plate")context?.drawImage(image,0,0,width,height);
+          else context?.drawImage(image,frame%columns*width,Math.floor(frame/columns)*height,width,height,0,0,width,height);
+          if(context) drawLayers(context,layers,frame,width,height);
           previous=frame;
         }
-        if (repeat || count<frames-1) animation=requestAnimationFrame(draw);
+        if (!frozen && (repeat || count<frames-1)) animation=requestAnimationFrame(draw);
       }
       draw(start);
       setReady(true);
     };
     image.onerror=()=>{if (!cancelled) setFinished(true);};
     image.src=clip.src;
-    return ()=>{cancelled=true;cancelAnimationFrame(animation);};
-  },[clip,repeat]);
+    return ()=>{cancelled=true;image.onload=null;image.onerror=null;cancelAnimationFrame(animation);};
+  },[clip,repeat,category,appearanceKey,fighter.skinId,frozen]);
   useEffect(()=>{
     if (repeat || !ready || finished) return;
-    const duration=clip.kind==="sheet" ? 1000*clip.frames/clip.fps : clip.durationMs ?? 750;
+    const duration="frames" in clip ? 1000*clip.frames/clip.fps : clip.durationMs ?? 750;
     const timer=setTimeout(()=>setFinished(true),duration);
     return()=>clearTimeout(timer);
   },[clip,finished,ready,repeat]);
   if (finished) return fallback;
   return <>{!ready && fallback}
-    {clip.kind==="sheet" ? <canvas ref={canvas} width={clip.width} height={clip.height} hidden={!ready}
+    {"frames" in clip ? <canvas ref={canvas} width={clip.kind==="sheet"?clip.width:1} height={clip.kind==="sheet"?clip.height:1} hidden={!ready}
       role="img" aria-label={name} data-animation={category}/> :
       <img src={clip.src} alt={name} hidden={!ready} draggable={false} data-animation={category}
         onLoad={()=>setReady(true)} onError={()=>setFinished(true)}/>}</>;
@@ -75,11 +86,26 @@ function ClipPlayer({name,clip,category,fallback}:{name:string;clip:Clip;categor
 
 export function FighterMotion({fighter,motion,playback}:{fighter?:Fighter;motion:boolean;playback?:Playback}) {
   const still=<Sprite fighter={fighter}/>;
-  if (!motion || !fighter) return still;
-  const idle=fighter.animation?.idle;
-  const resting=idle ? <ClipPlayer key={idle.src} name={fighter.name} clip={idle} category="idle" fallback={still}/> : still;
-  const attack=playback && fighter.animation?.[playback.move];
-  return attack && playback ? <ClipPlayer key={`${playback.move}:${playback.sequence}:${attack.src}`} name={fighter.name}
+  const skin=fighter?.skinId??"default";
+  const weapon=fighter?.armory?.weapon?.manifest;
+  const clean=weapon?.images["base_"+skin];
+  const source=clean??fighter?.fullBody;
+  const tracks=JSON.stringify([weapon?.tracks?.[skin],fighter?.armory?.vfx?.manifest.tracks?.[skin]]);
+  const stillClips=useMemo(()=>{
+    const result:Partial<Record<"idle"|Move["category"],Clip>>={};
+    if(!source)return result;
+    const layers=JSON.parse(tracks) as (Record<string,{frame:number}[]>|null)[];
+    for(const category of ["idle","HIGH","MID","LOW"] as const){
+      const frames=Math.max(0,...layers.flatMap(layer=>layer?.[category]?.map(p=>p.frame+1)??[]));
+      if(frames)result[category]={kind:"plate",src:source,frames,fps:24};
+    }
+    return result;
+  },[source,tracks]);
+  if (!fighter) return still;
+  const idle=fighter.animation?.idle??stillClips.idle;
+  const resting=idle && (motion||idle.kind==="plate") ? <ClipPlayer fighter={fighter} frozen={!motion} key={idle.src+":"+fighter.armory?.weapon?.id+":"+fighter.armory?.vfx?.id} name={fighter.name} clip={idle} category="idle" fallback={still}/> : still;
+  const attack=playback && (fighter.animation?.[playback.move]??stillClips[playback.move]);
+  return motion && attack && playback ? <ClipPlayer fighter={fighter} key={`${playback.move}:${playback.sequence}:${attack.src}`} name={fighter.name}
     clip={attack} category={playback.move} fallback={resting}/> : resting;
 }
 
@@ -166,8 +192,12 @@ export function FightScreen({id,fighters,back,lobby,practice,rematch,motion,hapt
 
   if (!fight) return <section className="sheet"><button className="quiet" onClick={back}><ArrowLeft/> Back</button>
     <h1>THE ARENA</h1><p>{error || "Loading the live fight…"}</p>{error && <button onClick={reload}>Reconnect</button>}</section>;
-  const left=withSkin(fighters.find(f=>f.id===fight.a.character),fight.a.skin);
-  const right=withSkin(fighters.find(f=>f.id===fight.b.character),fight.b.skin);
+  const sideLook=(side:Fight["a"])=>{
+    const base=fighters.find(f=>f.id===side.character);
+    const look=withSkin(base,side.armory?.character?.manifest.outfit ?? side.skin);
+    return look && {...look,armory:side.armory};
+  };
+  const left=sideLook(fight.a),right=sideLook(fight.b);
   const self=fight.viewer ? fight[fight.viewer] : null;
   const opponent=fight.viewer==="a" ? fight.b : fight.a;
   const acts=fight.viewer==="b" ? right?.moves : left?.moves;

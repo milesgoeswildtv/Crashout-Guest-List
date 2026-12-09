@@ -8,6 +8,8 @@ import { balance, claimStarter, inventory } from "../game/economy.js";
 import { history, leaderboard, totals } from "../game/records.js";
 import { audit } from "../game/admin.js";
 
+import { familyFor, matchAppearance, networkRequest, resolvedAppearance } from "../game/armory.js";
+
 const base = "/api/miniapp";
 const network = "https://crashout-network.pages.dev/";
 const json = (value,status=200,headers={}) => Response.json(value,{status,headers:{"cache-control":"no-store","x-content-type-options":"nosniff",...headers}});
@@ -120,6 +122,15 @@ export async function miniApp(request,env) {
       development && session.provider==="development" && Boolean(await db.prepare(
         "SELECT subject FROM mini_identities WHERE player_id=? AND provider='development' AND subject='player-one'").bind(id).first());
     if (write) await limit(db,`write:${id}`,45);
+    if (path==="/armory/link" && write) {
+      if (!/^[a-f0-9]{64}$/.test(body.token) || session.provider==="development") throw new ApiError(400,"link_invalid","Use a Network link code with a verified fighter account.");
+      try {await networkRequest(env,"complete-destination-link",{game_key:"guest-list",token:body.token,external_player_id:id});}
+      catch {throw new ApiError(409,"link_failed","Check the code, its expiry and your Network connection.");}
+      return json({linked:true});
+    }
+    if (path==="/armory" && !write && familyFor(url.searchParams.get("rig"))) {
+      return json(await resolvedAppearance(env,id,url.searchParams.get("rig")));
+    }
     if (path==="/session" && !write) return json({profile:await profile(db,id,admin)});
     if (path==="/logout" && write) {
       await db.prepare("DELETE FROM mini_sessions WHERE token_hash=?").bind(session.token_hash).run();
@@ -220,7 +231,12 @@ export async function miniApp(request,env) {
     if (match) {
       const fight = await accessibleFight(db,match[1],id,write);
       if (match[2] && !write) return json(await proofFor(db,fight));
-      return json(await (write ? fightAction(db,fight,id,body) : snapshot(db,fight,id)));
+      const view=await (write ? fightAction(db,fight,id,body) : snapshot(db,fight,id));
+      await Promise.all(["a","b"].map(async key=>{
+        const side=view[key];
+        if(side && familyFor(side.character)) side.armory=await matchAppearance(db,env,fight.id,key,side.id,side.character);
+      }));
+      return json(view);
     }
     if (path==="/tournaments" && !write) return json({events:await eventList(db,id)});
     if (path==="/tournaments" && write) return json(await createTournament(db,id,body,admin));

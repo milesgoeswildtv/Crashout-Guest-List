@@ -1,3 +1,4 @@
+import type {Appearance} from "./armory";
 import { useState } from "react";
 import type { Dispatch, FormEvent, SetStateAction } from "react";
 import { ArrowLeft, ArrowRight, Check, ChevronRight, Clipboard, Flag, Heart, Play, Radio, Search, Swords, Trophy, Users } from "lucide-react";
@@ -39,8 +40,12 @@ export function FighterScreen({fighter,profile,change,back,go,motion}:{fighter:F
   const favorite=profile.favorites.includes(fighter.id);
   const [preview,setPreview]=useState<{move:Move["category"];sequence:number}>();
   const equipped=profile.skins?.[fighter.id] ?? "default";
-  const [skin,setSkin]=useState(equipped),[saving,setSaving]=useState(false);
-  const look=withSkin(fighter,skin);
+  const [previewSkin,setSkin]=useState<string|null>(null),[saving,setSaving]=useState(false);
+  const appearance=useRead<Appearance>(fighter.family ? "/armory?rig="+encodeURIComponent(fighter.id) : "");
+  const [link,setLink]=useState(""),[linkStatus,setLinkStatus]=useState("");
+  const networkSkin=appearance.value?.character?.manifest.outfit;
+  const skin=previewSkin??networkSkin??equipped;
+  const look={...withSkin(fighter,skin),armory:appearance.value??undefined};
   const skinOptions=Object.entries(fighter.skins ?? {});
   const selectedMove=fighter.moves.find(move=>move.category===preview?.move);
   const pendingMove=skinOptions.length>1 ? "Move animation pending for this skin." : "Move animation pending.";
@@ -56,8 +61,8 @@ export function FighterScreen({fighter,profile,change,back,go,motion}:{fighter:F
       {skinOptions.length>1 && <fieldset className="skin-picker"><legend>Skin</legend><div className="action-row">
         {skinOptions.map(([id,option])=><button type="button" key={id} aria-pressed={look.skinId===id}
           disabled={saving} onClick={()=>{setSkin(id);setPreview(undefined);}}>{option.label}</button>)}
-        </div><button type="button" className="quiet" disabled={saving || look.skinId===equipped} onClick={()=>void saveSkin()}>
-          {saving ? "Equipping…" : look.skinId===equipped ? `${look.skinLabel} equipped` : `Equip ${look.skinLabel}`}
+        </div><button type="button" className="quiet" disabled={saving || !!networkSkin || look.skinId===equipped} onClick={()=>void saveSkin()}>
+          {networkSkin ? "Outfit equipped through Network" : saving ? "Equipping…" : look.skinId===equipped ? `${look.skinLabel} equipped` : `Equip ${look.skinLabel}`}
         </button></fieldset>}
       <div className="move-list">{fighter.moves.map(move=><button key={move.category} className="dossier-move"
         aria-pressed={selectedMove?.category===move.category}
@@ -67,6 +72,14 @@ export function FighterScreen({fighter,profile,change,back,go,motion}:{fighter:F
       </button>)}</div>
       {selectedMove && <p className="small">{selectedMove.description}</p>}
       {notice && <p className="muted small" role="status">{notice}</p>}
+      {fighter.family&&<fieldset><legend>Signature Armøry</legend>
+        <p>Outfit · {appearance.value?.character?.name??look.skinLabel??"DEFAULT"}</p>
+        <p>Weapon · {appearance.value?.weapon?.name??fighter.family.display_name+" · DEFAULT"}</p>
+        <p>Combat VFX · {appearance.value?.vfx?.name??"DEFAULT"}</p>
+        {fighter.family.fighter_id==="wescoastin"&&<p>Companion · {appearance.value?.weapon?.name??"DEFAULT"}</p>}
+        <a href="https://crashout-network.pages.dev/#shop/guest-list" target="_blank" rel="noreferrer">Preview and equip in the Network store</a>
+        <details><summary>Link Network account</summary><label>Network link code<input value={link} onChange={e=>setLink(e.target.value)} /></label>
+        <button disabled={!/^[a-f0-9]{64}$/.test(link)} onClick={async()=>{try{await api("/armory/link",{token:link});setLink("");setLinkStatus("Linked");appearance.reload();}catch(e){setLinkStatus(String(e));}}}>Link account</button><p role="status">{linkStatus}</p></details></fieldset>}
       {fighter.weapon && <p className="eyebrow">{fighter.weapon}</p>}{fighter.biography && <p>{fighter.biography}</p>}
       <div className="action-row"><button className="primary" disabled={profile.fighter===fighter.id}
         onClick={()=>void change("/fighter",{fighter:fighter.id})}>{profile.fighter===fighter.id ? "Equipped" : "Choose fighter"} <Check/></button>

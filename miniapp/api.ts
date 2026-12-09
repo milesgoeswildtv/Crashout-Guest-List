@@ -28,7 +28,7 @@ export function useRead<T>(path:string,interval=0) {
     const controller=new AbortController();
     let busy=false;
     async function load() {
-      if (busy || document.hidden) return;
+      if (!path || busy || document.hidden) return;
       busy=true;
       try { const next=await api<T>(path,undefined,controller.signal); if (!controller.signal.aborted) {setValue(next);setError("");} }
       catch (e) { if (!controller.signal.aborted) setError(e instanceof Error ? e.message : "Connection lost."); }
