@@ -1,3 +1,4 @@
+import { familyFor } from "../game/armory.js";
 import { rosterFor, character, fighterFor, roster, selectable, skinFor } from "../game/characters.js";
 import { getPlayer, register } from "../game/players.js";
 import { defaultRules, positions } from "../engine/combat.js";
@@ -33,7 +34,7 @@ const looks = f => Object.fromEntries(Object.entries(f.skins).map(([id,skin])=>[
 }]));
 
 export const catalog = (preview = false) => (preview ? [...rosterFor(true),...roster] : roster).map(f=>({
-  id:f.id,name:f.displayName,weapon:f.weapon ?? null,biography:f.biography,
+  id:f.id,name:f.displayName,family:familyFor(f.id),weapon:familyFor(f.id)?.display_name ?? f.weapon ?? null,biography:f.biography,
   selectable:selectable(f,preview),skins:looks(f),
   portrait:f.assets.portrait ?? null,fullBody:f.assets.fullBody ?? null,
   animation:f.assets.animations ?? null,mirrorSafe:f.assets.mirrorSafe===true,

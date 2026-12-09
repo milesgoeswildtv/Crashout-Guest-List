@@ -1,3 +1,4 @@
+import { familyFor } from "./armory.js";
 import manifest from "../../assets/manifest.json" with { type: "json" };
 import registry from "../../assets/characters.json" with { type: "json" };
 import generationTwo from "../../assets/generation-ii.json" with { type: "json" };
@@ -22,6 +23,7 @@ function makeFighter(id) {
     personality:null, biography:null, description:definition ? null : manifest.placeholder.label,
     visualIdentity:null, palette:[], signatureOutfit:null, cosmeticCompatibility:["profile","universal"],
     availability:"free", ...definition,
+    ...(familyFor(id) ? {weapon:familyFor(id).display_name,weaponId:familyFor(id).weapon_id} : {}),
     id, ageClassification:"adult", placeholder:!definition,
     assets,
     skins:definition?.skins ?? {default:{...assets,label:"Default"}},

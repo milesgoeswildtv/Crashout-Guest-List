@@ -1,0 +1,182 @@
+[
+  {
+    "fighter_id": "samoxic",
+    "rig_id": "gen2-sam",
+    "weapon_id": "samoxic_lighter",
+    "display_name": "FLASHPØINT",
+    "attachment_type": "handheld",
+    "sockets": [
+      "handR"
+    ],
+    "states": [
+      "closed",
+      "open",
+      "ignition"
+    ]
+  },
+  {
+    "fighter_id": "kasshole",
+    "rig_id": "gen2-kass",
+    "weapon_id": "kasshole_gloves",
+    "display_name": "SILENT AUTHØRITY",
+    "attachment_type": "gloves",
+    "sockets": [
+      "handL",
+      "handR"
+    ],
+    "states": [
+      "fitted"
+    ]
+  },
+  {
+    "fighter_id": "3eys",
+    "rig_id": "gen2-3eys",
+    "weapon_id": "3eys_dual_switchblades",
+    "display_name": "DØUBLE TRØUBLE",
+    "attachment_type": "dual",
+    "sockets": [
+      "handL",
+      "handR"
+    ],
+    "states": [
+      "closed",
+      "open"
+    ]
+  },
+  {
+    "fighter_id": "andu",
+    "rig_id": "gen2-andu",
+    "weapon_id": "andu_pocket_watch",
+    "display_name": "BØRROWED TIME",
+    "attachment_type": "chain",
+    "sockets": [
+      "chain",
+      "handR"
+    ],
+    "states": [
+      "idle",
+      "extension",
+      "return"
+    ]
+  },
+  {
+    "fighter_id": "greatlegs",
+    "rig_id": "gen2-greatlegs",
+    "weapon_id": "greatlegs_footwear",
+    "display_name": "KILLER HEELS",
+    "attachment_type": "footwear",
+    "sockets": [
+      "footL",
+      "footR"
+    ],
+    "states": [
+      "fitted"
+    ]
+  },
+  {
+    "fighter_id": "highsmokezz",
+    "rig_id": "gen2-highsmokezz",
+    "weapon_id": "highsmokezz_censer",
+    "display_name": "LAST RITES",
+    "attachment_type": "chain",
+    "sockets": [
+      "chain",
+      "handR"
+    ],
+    "states": [
+      "idle",
+      "extension",
+      "return"
+    ]
+  },
+  {
+    "fighter_id": "john_wick",
+    "rig_id": "gen2-john-wick",
+    "weapon_id": "john_wick_money_gun",
+    "display_name": "CASH ØUT",
+    "attachment_type": "projectile",
+    "sockets": [
+      "handR",
+      "projectile"
+    ],
+    "states": [
+      "idle",
+      "burst"
+    ]
+  },
+  {
+    "fighter_id": "leda",
+    "rig_id": "gen2-leda",
+    "weapon_id": "leda_bunny_gauntlets",
+    "display_name": "BAD BUNNY",
+    "attachment_type": "gauntlets",
+    "sockets": [
+      "wristL",
+      "wristR"
+    ],
+    "states": [
+      "idle",
+      "claws"
+    ]
+  },
+  {
+    "fighter_id": "noah_buddy",
+    "rig_id": "gen2-noah-buddy",
+    "weapon_id": "noah_buddy_cards",
+    "display_name": "DEAD HAND",
+    "attachment_type": "projectile",
+    "sockets": [
+      "handR",
+      "projectile"
+    ],
+    "states": [
+      "deck",
+      "throw"
+    ]
+  },
+  {
+    "fighter_id": "squeaky",
+    "rig_id": "gen2-squeaky",
+    "weapon_id": "squeaky_venom_whip",
+    "display_name": "FATAL ATTRACTIØN",
+    "attachment_type": "whip",
+    "sockets": [
+      "handR",
+      "chain"
+    ],
+    "states": [
+      "coiled",
+      "extended"
+    ]
+  },
+  {
+    "fighter_id": "taytrash",
+    "rig_id": "gen2-taytrash",
+    "weapon_id": "taytrash_baseball_bat",
+    "display_name": "PRØPERTY DAMAGE",
+    "attachment_type": "handheld",
+    "sockets": [
+      "handR"
+    ],
+    "states": [
+      "one_hand",
+      "two_hand"
+    ]
+  },
+  {
+    "fighter_id": "wescoastin",
+    "rig_id": "gen2-wescoastin",
+    "weapon_id": "wescoastin_dog_tags",
+    "display_name": "UNLEASHED",
+    "attachment_type": "companion",
+    "sockets": [
+      "rest",
+      "command"
+    ],
+    "states": [
+      "idle",
+      "enter",
+      "exit"
+    ]
+  }
+]
