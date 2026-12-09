@@ -68,6 +68,17 @@ async function active(db,id) {
   return {fights:fights.results,invites:invites.results,queue};
 }
 
+// Keep the external read bounded even if several monitors poll the same isolate.
+let readiness, expiresAt=0;
+function armoryReadiness(env) {
+  if (Date.now()>=expiresAt) {
+    expiresAt=Date.now()+30_000;
+    readiness=networkRequest(env,"guest-armory",{player:"system:armory-readiness",rig:"gen2-sam"})
+      .then(data=>!!data && typeof data==="object" && !Array.isArray(data)).catch(()=>false);
+  }
+  return readiness;
+}
+
 export async function miniApp(request,env) {
   const url = new URL(request.url);
   const path = url.pathname.slice(base.length);
@@ -81,6 +92,10 @@ export async function miniApp(request,env) {
     discord:configured && Boolean(env.MINIAPP_DISCORD_CLIENT_ID && env.MINIAPP_DISCORD_CLIENT_SECRET),
     network,wagers:false,feed:false,networkSignIn:false,botUsername:env.TELEGRAM_BOT_USERNAME ?? null
   });
+  if (path==="/armory/health" && method==="GET") {
+    const connected=await armoryReadiness(env);
+    return json({connected},connected?200:503);
+  }
   if (path==="/roster" && method==="GET") return json({fighters:catalog(preview)});
   if (!configured) return json({error:"arcade_setup",message:"Arcade sign-in is awaiting host configuration."},503);
   try {
